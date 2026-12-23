@@ -1,0 +1,29 @@
+# macOS & Editor junk
+.DS_Store
+._*
+__MACOSX/
+
+# Python caches & environments
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+
+# Rust build artifacts
+target/
+
+# Lean build artifacts
+.lake/
+
+# LaTeX auxiliary files
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Packaging & release archives
+dist/
+*.zip

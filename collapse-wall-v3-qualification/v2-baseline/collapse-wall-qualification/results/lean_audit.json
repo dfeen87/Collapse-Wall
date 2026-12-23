@@ -1,0 +1,84 @@
+{
+  "lean_file": "lean/CollapseWall.lean",
+  "exit_code": 0,
+  "warnings": 0,
+  "theorem_count": 10,
+  "all_standard_axioms": true,
+  "zero_sorry": true,
+  "declarations": [
+    {
+      "declaration": "CollapseWall.collapse_wall_provenance_forces_halt",
+      "axioms": [],
+      "has_sorry_ax": false,
+      "standard_only": true
+    },
+    {
+      "declaration": "CollapseWall.collapse_wall_dichotomy",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "has_sorry_ax": false,
+      "standard_only": true
+    },
+    {
+      "declaration": "CollapseWall.silent_window_contamination",
+      "axioms": [],
+      "has_sorry_ax": false,
+      "standard_only": true
+    },
+    {
+      "declaration": "CollapseWall.post_break_self_migration_impossible",
+      "axioms": [],
+      "has_sorry_ax": false,
+      "standard_only": true
+    },
+    {
+      "declaration": "CollapseWall.dead_epoch_absorbing",
+      "axioms": [
+        "propext"
+      ],
+      "has_sorry_ax": false,
+      "standard_only": true
+    },
+    {
+      "declaration": "CollapseWall.orthogonal_anchor_necessary",
+      "axioms": [],
+      "has_sorry_ax": false,
+      "standard_only": true
+    },
+    {
+      "declaration": "CollapseWall.orthogonal_anchor_sufficient",
+      "axioms": [
+        "propext"
+      ],
+      "has_sorry_ax": false,
+      "standard_only": true
+    },
+    {
+      "declaration": "CollapseWall.migrate_break_noncommute",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "has_sorry_ax": false,
+      "standard_only": true
+    },
+    {
+      "declaration": "CollapseWall.fallback_route_collapses",
+      "axioms": [
+        "propext"
+      ],
+      "has_sorry_ax": false,
+      "standard_only": true
+    },
+    {
+      "declaration": "CollapseWall.threshold_inflation_ineffective",
+      "axioms": [],
+      "has_sorry_ax": false,
+      "standard_only": true
+    }
+  ],
+  "raw_stdout": "'CollapseWall.collapse_wall_provenance_forces_halt' does not depend on any axioms\n'CollapseWall.collapse_wall_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CollapseWall.silent_window_contamination' does not depend on any axioms\n'CollapseWall.post_break_self_migration_impossible' does not depend on any axioms\n'CollapseWall.dead_epoch_absorbing' depends on axioms: [propext]\n'CollapseWall.orthogonal_anchor_necessary' does not depend on any axioms\n'CollapseWall.orthogonal_anchor_sufficient' depends on axioms: [propext]\n'CollapseWall.migrate_break_noncommute' depends on axioms: [propext, Quot.sound]\n'CollapseWall.fallback_route_collapses' depends on axioms: [propext]\n'CollapseWall.threshold_inflation_ineffective' does not depend on any axioms"
+}

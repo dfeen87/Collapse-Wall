@@ -1,0 +1,6 @@
+exhaustive: 2556 structures, 17591 policies; all assertions passed
+unreachable safe observations: (set(), {0}, (), set(), set())
+cover needed: ({0}, {0}, (0,), set(), set())
+safe need not maximize service: ({0}, {0}, (0,), {0}, set(), set())
+collision despite disjoint H,F: ({0, 1}, {0}, (0, 0), {0}, {1})
+explicit partial separation and total collision examples passed

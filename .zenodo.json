@@ -1,0 +1,43 @@
+{
+  "title": "The Collapse Wall: Preserving Authority and Provenance Under Cryptographic Failure",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "3.0.0",
+  "publication_date": "2026-12-22",
+  "creators": [
+    {
+      "name": "Feeney, Don Michael, Jr.",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0003-1350-4160"
+    }
+  ],
+  "description": "Version 3.0 frozen manuscript and reproducible formal and computational qualification suite for The Collapse Wall: Preserving Authority and Provenance Under Cryptographic Failure, combining preserved V2 baselines (Lean 4.19.0, Z3 5.5.0, deterministic BFS simulator, Section 4.1 observation-separation checks) with V3 extensions (20 Lean 4.19.0 Init-only declarations, 8 Z3 5.5.0 obligations and 4 negative mutation checks, quantitative TV/anchoring and asynchronous N-executor fleet simulators, and a live RFC 8032 Ed25519 + NIST FIPS 204 ML-DSA-65 Rust execution harness).",
+  "keywords": [
+    "Cryptographic collapse",
+    "temporal authorization",
+    "epoch separation",
+    "post-quantum migration",
+    "governed recovery",
+    "orthogonal anchoring",
+    "fail-closed governance",
+    "formal verification"
+  ],
+  "license": "CC-BY-4.0",
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25505922",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25301291",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/dfeen87/Collapse-Wall",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

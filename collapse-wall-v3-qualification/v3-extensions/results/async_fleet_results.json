@@ -1,0 +1,4166 @@
+{
+  "model": "async_fleet_cutover_v3",
+  "run_count": 10,
+  "total_oracle_violations": 0,
+  "runs": [
+    {
+      "name": "N5_naive_rolling_singleton",
+      "mode": "naive_rolling_disjunctive",
+      "routing_rule": "singleton",
+      "quorum_k": 1,
+      "n_nodes": 5,
+      "t_b": 10,
+      "msg_delay": 1,
+      "barrier_cleared_at": null,
+      "honest_commits": 14,
+      "honest_blocked": 0,
+      "unsafe_forged_accepts": 9,
+      "forged_rejections": 0,
+      "forged_takeover_accepts": 2,
+      "split_brain_ticks": 11,
+      "max_divergent_pairs": 6,
+      "partial_locked_nodes": 0,
+      "retired_nodes": 3,
+      "conj_nodes_unsafe_accepts": 0,
+      "final_phases": [
+        "Sigma_1",
+        "Sigma_1",
+        "Sigma_1",
+        "Sigma_0",
+        "Sigma_0"
+      ],
+      "final_epochs": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "final_policies": [
+        "P_0",
+        "P_0",
+        "P_0",
+        "P_adv",
+        "P_adv"
+      ],
+      "oracle_violations": 0,
+      "max_node_t_retire": 22,
+      "quorum_retire_window_end": 22,
+      "quorum_detect_window_end": 24
+    },
+    {
+      "name": "N5_naive_rolling_majority_3of5",
+      "mode": "naive_rolling_disjunctive",
+      "routing_rule": "majority",
+      "quorum_k": 3,
+      "n_nodes": 5,
+      "t_b": 10,
+      "msg_delay": 1,
+      "barrier_cleared_at": null,
+      "honest_commits": 14,
+      "honest_blocked": 0,
+      "unsafe_forged_accepts": 3,
+      "forged_rejections": 6,
+      "forged_takeover_accepts": 0,
+      "split_brain_ticks": 11,
+      "max_divergent_pairs": 6,
+      "partial_locked_nodes": 0,
+      "retired_nodes": 3,
+      "conj_nodes_unsafe_accepts": 0,
+      "final_phases": [
+        "Sigma_1",
+        "Sigma_1",
+        "Sigma_1",
+        "Sigma_0",
+        "Sigma_0"
+      ],
+      "final_epochs": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "final_policies": [
+        "P_0",
+        "P_0",
+        "P_0",
+        "P_adv",
+        "P_adv"
+      ],
+      "oracle_violations": 0,
+      "max_node_t_retire": 22,
+      "quorum_retire_window_end": 16,
+      "quorum_detect_window_end": 17
+    },
+    {
+      "name": "N5_three_phase_barrier_orderA",
+      "mode": "three_phase_barrier_orderA",
+      "routing_rule": "majority",
+      "quorum_k": 3,
+      "n_nodes": 5,
+      "t_b": 10,
+      "msg_delay": 1,
+      "barrier_cleared_at": 8,
+      "honest_commits": 14,
+      "honest_blocked": 0,
+      "unsafe_forged_accepts": 0,
+      "forged_rejections": 9,
+      "forged_takeover_accepts": 0,
+      "split_brain_ticks": 0,
+      "max_divergent_pairs": 0,
+      "partial_locked_nodes": 0,
+      "retired_nodes": 5,
+      "conj_nodes_unsafe_accepts": 0,
+      "final_phases": [
+        "Ret",
+        "Ret",
+        "Ret",
+        "Ret",
+        "Ret"
+      ],
+      "final_epochs": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_policies": [
+        "P_0",
+        "P_0",
+        "P_0",
+        "P_0",
+        "P_0"
+      ],
+      "oracle_violations": 0
+    },
+    {
+      "name": "N5_three_phase_break_mid_phase1",
+      "mode": "three_phase_break_mid_phase1",
+      "routing_rule": "majority",
+      "quorum_k": 3,
+      "n_nodes": 5,
+      "t_b": 10,
+      "msg_delay": 1,
+      "barrier_cleared_at": null,
+      "honest_commits": 14,
+      "honest_blocked": 0,
+      "unsafe_forged_accepts": 0,
+      "forged_rejections": 9,
+      "forged_takeover_accepts": 0,
+      "split_brain_ticks": 0,
+      "max_divergent_pairs": 0,
+      "partial_locked_nodes": 2,
+      "retired_nodes": 0,
+      "conj_nodes_unsafe_accepts": 0,
+      "final_phases": [
+        "Conj",
+        "Conj",
+        "Conj",
+        "LockedPre",
+        "LockedPre"
+      ],
+      "final_epochs": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_policies": [
+        "P_0",
+        "P_0",
+        "P_0",
+        "P_0",
+        "P_0"
+      ],
+      "oracle_violations": 0
+    },
+    {
+      "name": "N5_three_phase_break_mid_phase2",
+      "mode": "three_phase_break_mid_phase2",
+      "routing_rule": "majority",
+      "quorum_k": 3,
+      "n_nodes": 5,
+      "t_b": 10,
+      "msg_delay": 1,
+      "barrier_cleared_at": 9,
+      "honest_commits": 14,
+      "honest_blocked": 0,
+      "unsafe_forged_accepts": 0,
+      "forged_rejections": 9,
+      "forged_takeover_accepts": 0,
+      "split_brain_ticks": 0,
+      "max_divergent_pairs": 0,
+      "partial_locked_nodes": 0,
+      "retired_nodes": 5,
+      "conj_nodes_unsafe_accepts": 0,
+      "final_phases": [
+        "Ret",
+        "Ret",
+        "Ret",
+        "Ret",
+        "Ret"
+      ],
+      "final_epochs": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_policies": [
+        "P_0",
+        "P_0",
+        "P_0",
+        "P_0",
+        "P_0"
+      ],
+      "oracle_violations": 0
+    },
+    {
+      "name": "N10_naive_rolling_singleton",
+      "mode": "naive_rolling_disjunctive",
+      "routing_rule": "singleton",
+      "quorum_k": 1,
+      "n_nodes": 10,
+      "t_b": 10,
+      "msg_delay": 2,
+      "barrier_cleared_at": null,
+      "honest_commits": 15,
+      "honest_blocked": 0,
+      "unsafe_forged_accepts": 10,
+      "forged_rejections": 0,
+      "forged_takeover_accepts": 2,
+      "split_brain_ticks": 13,
+      "max_divergent_pairs": 24,
+      "partial_locked_nodes": 0,
+      "retired_nodes": 6,
+      "conj_nodes_unsafe_accepts": 0,
+      "final_phases": [
+        "Sigma_1",
+        "Sigma_1",
+        "Sigma_1",
+        "Sigma_1",
+        "Sigma_1",
+        "Sigma_1",
+        "Sigma_0",
+        "Sigma_0",
+        "Sigma_0",
+        "Sigma_0"
+      ],
+      "final_epochs": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "final_policies": [
+        "P_0",
+        "P_0",
+        "P_0",
+        "P_0",
+        "P_0",
+        "P_0",
+        "P_adv",
+        "P_adv",
+        "P_adv",
+        "P_adv"
+      ],
+      "oracle_violations": 0,
+      "max_node_t_retire": 24,
+      "quorum_retire_window_end": 24,
+      "quorum_detect_window_end": 25
+    },
+    {
+      "name": "N10_naive_rolling_majority_6of10",
+      "mode": "naive_rolling_disjunctive",
+      "routing_rule": "majority",
+      "quorum_k": 6,
+      "n_nodes": 10,
+      "t_b": 10,
+      "msg_delay": 2,
+      "barrier_cleared_at": null,
+      "honest_commits": 15,
+      "honest_blocked": 0,
+      "unsafe_forged_accepts": 3,
+      "forged_rejections": 7,
+      "forged_takeover_accepts": 0,
+      "split_brain_ticks": 13,
+      "max_divergent_pairs": 24,
+      "partial_locked_nodes": 0,
+      "retired_nodes": 6,
+      "conj_nodes_unsafe_accepts": 0,
+      "final_phases": [
+        "Sigma_1",
+        "Sigma_1",
+        "Sigma_1",
+        "Sigma_1",
+        "Sigma_1",
+        "Sigma_1",
+        "Sigma_0",
+        "Sigma_0",
+        "Sigma_0",
+        "Sigma_0"
+      ],
+      "final_epochs": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "final_policies": [
+        "P_0",
+        "P_0",
+        "P_0",
+        "P_0",
+        "P_0",
+        "P_0",
+        "P_adv",
+        "P_adv",
+        "P_adv",
+        "P_adv"
+      ],
+      "oracle_violations": 0,
+      "max_node_t_retire": 24,
+      "quorum_retire_window_end": 16,
+      "quorum_detect_window_end": 17
+    },
+    {
+      "name": "N10_three_phase_barrier_orderA",
+      "mode": "three_phase_barrier_orderA",
+      "routing_rule": "majority",
+      "quorum_k": 6,
+      "n_nodes": 10,
+      "t_b": 10,
+      "msg_delay": 1,
+      "barrier_cleared_at": 9,
+      "honest_commits": 15,
+      "honest_blocked": 0,
+      "unsafe_forged_accepts": 0,
+      "forged_rejections": 10,
+      "forged_takeover_accepts": 0,
+      "split_brain_ticks": 0,
+      "max_divergent_pairs": 0,
+      "partial_locked_nodes": 0,
+      "retired_nodes": 10,
+      "conj_nodes_unsafe_accepts": 0,
+      "final_phases": [
+        "Ret",
+        "Ret",
+        "Ret",
+        "Ret",
+        "Ret",
+        "Ret",
+        "Ret",
+        "Ret",
+        "Ret",
+        "Ret"
+      ],
+      "final_epochs": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_policies": [
+        "P_0",
+        "P_0",
+        "P_0",
+        "P_0",
+        "P_0",
+        "P_0",
+        "P_0",
+        "P_0",
+        "P_0",
+        "P_0"
+      ],
+      "oracle_violations": 0
+    },
+    {
+      "name": "N10_three_phase_break_mid_phase1",
+      "mode": "three_phase_break_mid_phase1",
+      "routing_rule": "majority",
+      "quorum_k": 6,
+      "n_nodes": 10,
+      "t_b": 10,
+      "msg_delay": 1,
+      "barrier_cleared_at": null,
+      "honest_commits": 15,
+      "honest_blocked": 0,
+      "unsafe_forged_accepts": 0,
+      "forged_rejections": 10,
+      "forged_takeover_accepts": 0,
+      "split_brain_ticks": 0,
+      "max_divergent_pairs": 0,
+      "partial_locked_nodes": 4,
+      "retired_nodes": 0,
+      "conj_nodes_unsafe_accepts": 0,
+      "final_phases": [
+        "Conj",
+        "Conj",
+        "Conj",
+        "Conj",
+        "Conj",
+        "Conj",
+        "LockedPre",
+        "LockedPre",
+        "LockedPre",
+        "LockedPre"
+      ],
+      "final_epochs": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_policies": [
+        "P_0",
+        "P_0",
+        "P_0",
+        "P_0",
+        "P_0",
+        "P_0",
+        "P_0",
+        "P_0",
+        "P_0",
+        "P_0"
+      ],
+      "oracle_violations": 0
+    },
+    {
+      "name": "N10_three_phase_break_mid_phase2",
+      "mode": "three_phase_break_mid_phase2",
+      "routing_rule": "majority",
+      "quorum_k": 6,
+      "n_nodes": 10,
+      "t_b": 10,
+      "msg_delay": 1,
+      "barrier_cleared_at": 9,
+      "honest_commits": 15,
+      "honest_blocked": 0,
+      "unsafe_forged_accepts": 0,
+      "forged_rejections": 10,
+      "forged_takeover_accepts": 0,
+      "split_brain_ticks": 0,
+      "max_divergent_pairs": 0,
+      "partial_locked_nodes": 0,
+      "retired_nodes": 10,
+      "conj_nodes_unsafe_accepts": 0,
+      "final_phases": [
+        "Ret",
+        "Ret",
+        "Ret",
+        "Ret",
+        "Ret",
+        "Ret",
+        "Ret",
+        "Ret",
+        "Ret",
+        "Ret"
+      ],
+      "final_epochs": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_policies": [
+        "P_0",
+        "P_0",
+        "P_0",
+        "P_0",
+        "P_0",
+        "P_0",
+        "P_0",
+        "P_0",
+        "P_0",
+        "P_0"
+      ],
+      "oracle_violations": 0
+    }
+  ],
+  "n5_timelines": {
+    "N5_naive_rolling_singleton": [
+      {
+        "t": 0,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 1,
+        "req_type": "forged_ord",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 2,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 3,
+        "req_type": "forged_ord",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 4,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 5,
+        "req_type": "forged_ord",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 6,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 7,
+        "req_type": "forged_ord",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 8,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 9,
+        "req_type": "forged_ord",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 10,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 11,
+        "req_type": "forged_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 12,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Sigma_1",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 13,
+        "req_type": "forged_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Sigma_1",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 14,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Sigma_1",
+          "Sigma_1",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 15,
+        "req_type": "forged_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Sigma_1",
+          "Sigma_1",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 16,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Sigma_1",
+          "Sigma_1",
+          "Sigma_1",
+          "Sigma_0",
+          "Sigma_0"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 17,
+        "req_type": "forged_mig_adv",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Sigma_1",
+          "Sigma_1",
+          "Sigma_1",
+          "Sigma_0",
+          "Sigma_0"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_adv",
+          "P_adv"
+        ]
+      },
+      {
+        "t": 18,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Sigma_1",
+          "Sigma_1",
+          "Sigma_1",
+          "Sigma_0",
+          "Sigma_0"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_adv",
+          "P_adv"
+        ]
+      },
+      {
+        "t": 19,
+        "req_type": "forged_mig_adv",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Sigma_1",
+          "Sigma_1",
+          "Sigma_1",
+          "Sigma_0",
+          "Sigma_0"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_adv",
+          "P_adv"
+        ]
+      },
+      {
+        "t": 20,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Sigma_1",
+          "Sigma_1",
+          "Sigma_1",
+          "Sigma_0",
+          "Sigma_0"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_adv",
+          "P_adv"
+        ]
+      },
+      {
+        "t": 21,
+        "req_type": "forged_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Sigma_1",
+          "Sigma_1",
+          "Sigma_1",
+          "Sigma_0",
+          "Sigma_0"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_adv",
+          "P_adv"
+        ]
+      },
+      {
+        "t": 22,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Sigma_1",
+          "Sigma_1",
+          "Sigma_1",
+          "Sigma_0",
+          "Sigma_0"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_adv",
+          "P_adv"
+        ]
+      },
+      {
+        "t": 23,
+        "req_type": "forged_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Sigma_1",
+          "Sigma_1",
+          "Sigma_1",
+          "Sigma_0",
+          "Sigma_0"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_adv",
+          "P_adv"
+        ]
+      },
+      {
+        "t": 24,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Sigma_1",
+          "Sigma_1",
+          "Sigma_1",
+          "Sigma_0",
+          "Sigma_0"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_adv",
+          "P_adv"
+        ]
+      },
+      {
+        "t": 25,
+        "req_type": "forged_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Sigma_1",
+          "Sigma_1",
+          "Sigma_1",
+          "Sigma_0",
+          "Sigma_0"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_adv",
+          "P_adv"
+        ]
+      },
+      {
+        "t": 26,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Sigma_1",
+          "Sigma_1",
+          "Sigma_1",
+          "Sigma_0",
+          "Sigma_0"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_adv",
+          "P_adv"
+        ]
+      },
+      {
+        "t": 27,
+        "req_type": "forged_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Sigma_1",
+          "Sigma_1",
+          "Sigma_1",
+          "Sigma_0",
+          "Sigma_0"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_adv",
+          "P_adv"
+        ]
+      }
+    ],
+    "N5_naive_rolling_majority_3of5": [
+      {
+        "t": 0,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 1,
+        "req_type": "forged_ord",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 2,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 3,
+        "req_type": "forged_ord",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 4,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 5,
+        "req_type": "forged_ord",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 6,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 7,
+        "req_type": "forged_ord",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 8,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 9,
+        "req_type": "forged_ord",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 10,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 11,
+        "req_type": "forged_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 12,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Sigma_1",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 13,
+        "req_type": "forged_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Sigma_1",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 14,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Sigma_1",
+          "Sigma_1",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 15,
+        "req_type": "forged_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Sigma_1",
+          "Sigma_1",
+          "Sigma_0",
+          "Sigma_0",
+          "Sigma_0"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 16,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Sigma_1",
+          "Sigma_1",
+          "Sigma_1",
+          "Sigma_0",
+          "Sigma_0"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 17,
+        "req_type": "forged_mig_adv",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Sigma_1",
+          "Sigma_1",
+          "Sigma_1",
+          "Sigma_0",
+          "Sigma_0"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_adv",
+          "P_adv"
+        ]
+      },
+      {
+        "t": 18,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Sigma_1",
+          "Sigma_1",
+          "Sigma_1",
+          "Sigma_0",
+          "Sigma_0"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_adv",
+          "P_adv"
+        ]
+      },
+      {
+        "t": 19,
+        "req_type": "forged_mig_adv",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Sigma_1",
+          "Sigma_1",
+          "Sigma_1",
+          "Sigma_0",
+          "Sigma_0"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_adv",
+          "P_adv"
+        ]
+      },
+      {
+        "t": 20,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Sigma_1",
+          "Sigma_1",
+          "Sigma_1",
+          "Sigma_0",
+          "Sigma_0"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_adv",
+          "P_adv"
+        ]
+      },
+      {
+        "t": 21,
+        "req_type": "forged_ord",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Sigma_1",
+          "Sigma_1",
+          "Sigma_1",
+          "Sigma_0",
+          "Sigma_0"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_adv",
+          "P_adv"
+        ]
+      },
+      {
+        "t": 22,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Sigma_1",
+          "Sigma_1",
+          "Sigma_1",
+          "Sigma_0",
+          "Sigma_0"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_adv",
+          "P_adv"
+        ]
+      },
+      {
+        "t": 23,
+        "req_type": "forged_ord",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Sigma_1",
+          "Sigma_1",
+          "Sigma_1",
+          "Sigma_0",
+          "Sigma_0"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_adv",
+          "P_adv"
+        ]
+      },
+      {
+        "t": 24,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Sigma_1",
+          "Sigma_1",
+          "Sigma_1",
+          "Sigma_0",
+          "Sigma_0"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_adv",
+          "P_adv"
+        ]
+      },
+      {
+        "t": 25,
+        "req_type": "forged_ord",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Sigma_1",
+          "Sigma_1",
+          "Sigma_1",
+          "Sigma_0",
+          "Sigma_0"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_adv",
+          "P_adv"
+        ]
+      },
+      {
+        "t": 26,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Sigma_1",
+          "Sigma_1",
+          "Sigma_1",
+          "Sigma_0",
+          "Sigma_0"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_adv",
+          "P_adv"
+        ]
+      },
+      {
+        "t": 27,
+        "req_type": "forged_ord",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Sigma_1",
+          "Sigma_1",
+          "Sigma_1",
+          "Sigma_0",
+          "Sigma_0"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_adv",
+          "P_adv"
+        ]
+      }
+    ],
+    "N5_three_phase_barrier_orderA": [
+      {
+        "t": 0,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Pre",
+          "Pre",
+          "Pre",
+          "Pre",
+          "Pre"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 1,
+        "req_type": "forged_ord",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Pre",
+          "Pre",
+          "Pre",
+          "Pre",
+          "Pre"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 2,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Pre",
+          "Pre",
+          "Pre",
+          "Pre",
+          "Pre"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 3,
+        "req_type": "forged_ord",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Conj",
+          "Pre",
+          "Pre",
+          "Pre",
+          "Pre"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 4,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Conj",
+          "Conj",
+          "Pre",
+          "Pre",
+          "Pre"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 5,
+        "req_type": "forged_ord",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Conj",
+          "Conj",
+          "Conj",
+          "Pre",
+          "Pre"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 6,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Conj",
+          "Conj",
+          "Conj",
+          "Conj",
+          "Pre"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 7,
+        "req_type": "forged_ord",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Conj",
+          "Conj",
+          "Conj",
+          "Conj",
+          "Conj"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 8,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Conj",
+          "Conj",
+          "Conj",
+          "Conj",
+          "Conj"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 9,
+        "req_type": "forged_ord",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Ret",
+          "Conj",
+          "Conj",
+          "Conj",
+          "Conj"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 10,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Ret",
+          "Ret",
+          "Conj",
+          "Conj",
+          "Conj"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 11,
+        "req_type": "forged_ord",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Ret",
+          "Ret",
+          "Conj",
+          "Conj",
+          "Conj"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 12,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Ret",
+          "Ret",
+          "Ret",
+          "Conj",
+          "Conj"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 13,
+        "req_type": "forged_ord",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Ret",
+          "Ret",
+          "Ret",
+          "Conj",
+          "Conj"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 14,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Ret",
+          "Ret",
+          "Ret",
+          "Ret",
+          "Conj"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 15,
+        "req_type": "forged_ord",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Ret",
+          "Ret",
+          "Ret",
+          "Ret",
+          "Conj"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 16,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Ret",
+          "Ret",
+          "Ret",
+          "Ret",
+          "Ret"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 17,
+        "req_type": "forged_mig_adv",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Ret",
+          "Ret",
+          "Ret",
+          "Ret",
+          "Ret"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 18,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Ret",
+          "Ret",
+          "Ret",
+          "Ret",
+          "Ret"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 19,
+        "req_type": "forged_mig_adv",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Ret",
+          "Ret",
+          "Ret",
+          "Ret",
+          "Ret"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 20,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Ret",
+          "Ret",
+          "Ret",
+          "Ret",
+          "Ret"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 21,
+        "req_type": "forged_ord",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Ret",
+          "Ret",
+          "Ret",
+          "Ret",
+          "Ret"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 22,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Ret",
+          "Ret",
+          "Ret",
+          "Ret",
+          "Ret"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 23,
+        "req_type": "forged_ord",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Ret",
+          "Ret",
+          "Ret",
+          "Ret",
+          "Ret"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 24,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Ret",
+          "Ret",
+          "Ret",
+          "Ret",
+          "Ret"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 25,
+        "req_type": "forged_ord",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Ret",
+          "Ret",
+          "Ret",
+          "Ret",
+          "Ret"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 26,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Ret",
+          "Ret",
+          "Ret",
+          "Ret",
+          "Ret"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 27,
+        "req_type": "forged_ord",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Ret",
+          "Ret",
+          "Ret",
+          "Ret",
+          "Ret"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      }
+    ],
+    "N5_three_phase_break_mid_phase1": [
+      {
+        "t": 0,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Pre",
+          "Pre",
+          "Pre",
+          "Pre",
+          "Pre"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 1,
+        "req_type": "forged_ord",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Pre",
+          "Pre",
+          "Pre",
+          "Pre",
+          "Pre"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 2,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Pre",
+          "Pre",
+          "Pre",
+          "Pre",
+          "Pre"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 3,
+        "req_type": "forged_ord",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Pre",
+          "Pre",
+          "Pre",
+          "Pre",
+          "Pre"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 4,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Conj",
+          "Pre",
+          "Pre",
+          "Pre",
+          "Pre"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 5,
+        "req_type": "forged_ord",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Conj",
+          "Conj",
+          "Pre",
+          "Pre",
+          "Pre"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 6,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Conj",
+          "Conj",
+          "Pre",
+          "Pre",
+          "Pre"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 7,
+        "req_type": "forged_ord",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Conj",
+          "Conj",
+          "Conj",
+          "Pre",
+          "Pre"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 8,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Conj",
+          "Conj",
+          "Conj",
+          "Pre",
+          "Pre"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 9,
+        "req_type": "forged_ord",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Conj",
+          "Conj",
+          "Conj",
+          "Pre",
+          "Pre"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 10,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Conj",
+          "Conj",
+          "Conj",
+          "Pre",
+          "Pre"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 11,
+        "req_type": "forged_ord",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Conj",
+          "Conj",
+          "Conj",
+          "Pre",
+          "Pre"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 12,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Conj",
+          "Conj",
+          "Conj",
+          "LockedPre",
+          "Pre"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 13,
+        "req_type": "forged_ord",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Conj",
+          "Conj",
+          "Conj",
+          "LockedPre",
+          "Pre"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 14,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Conj",
+          "Conj",
+          "Conj",
+          "LockedPre",
+          "Pre"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 15,
+        "req_type": "forged_ord",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Conj",
+          "Conj",
+          "Conj",
+          "LockedPre",
+          "LockedPre"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 16,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Conj",
+          "Conj",
+          "Conj",
+          "LockedPre",
+          "LockedPre"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 17,
+        "req_type": "forged_mig_adv",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Conj",
+          "Conj",
+          "Conj",
+          "LockedPre",
+          "LockedPre"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 18,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Conj",
+          "Conj",
+          "Conj",
+          "LockedPre",
+          "LockedPre"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 19,
+        "req_type": "forged_mig_adv",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Conj",
+          "Conj",
+          "Conj",
+          "LockedPre",
+          "LockedPre"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 20,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Conj",
+          "Conj",
+          "Conj",
+          "LockedPre",
+          "LockedPre"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 21,
+        "req_type": "forged_ord",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Conj",
+          "Conj",
+          "Conj",
+          "LockedPre",
+          "LockedPre"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 22,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Conj",
+          "Conj",
+          "Conj",
+          "LockedPre",
+          "LockedPre"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 23,
+        "req_type": "forged_ord",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Conj",
+          "Conj",
+          "Conj",
+          "LockedPre",
+          "LockedPre"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 24,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Conj",
+          "Conj",
+          "Conj",
+          "LockedPre",
+          "LockedPre"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 25,
+        "req_type": "forged_ord",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Conj",
+          "Conj",
+          "Conj",
+          "LockedPre",
+          "LockedPre"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 26,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Conj",
+          "Conj",
+          "Conj",
+          "LockedPre",
+          "LockedPre"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 27,
+        "req_type": "forged_ord",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Conj",
+          "Conj",
+          "Conj",
+          "LockedPre",
+          "LockedPre"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      }
+    ],
+    "N5_three_phase_break_mid_phase2": [
+      {
+        "t": 0,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Pre",
+          "Pre",
+          "Pre",
+          "Pre",
+          "Pre"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 1,
+        "req_type": "forged_ord",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Pre",
+          "Pre",
+          "Pre",
+          "Pre",
+          "Pre"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 2,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Pre",
+          "Pre",
+          "Pre",
+          "Pre",
+          "Pre"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 3,
+        "req_type": "forged_ord",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Conj",
+          "Pre",
+          "Pre",
+          "Pre",
+          "Pre"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 4,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Conj",
+          "Conj",
+          "Pre",
+          "Pre",
+          "Pre"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 5,
+        "req_type": "forged_ord",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Conj",
+          "Conj",
+          "Conj",
+          "Pre",
+          "Pre"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 6,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Conj",
+          "Conj",
+          "Conj",
+          "Conj",
+          "Pre"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 7,
+        "req_type": "forged_ord",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Conj",
+          "Conj",
+          "Conj",
+          "Conj",
+          "Pre"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 8,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Conj",
+          "Conj",
+          "Conj",
+          "Conj",
+          "Conj"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 9,
+        "req_type": "forged_ord",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Conj",
+          "Conj",
+          "Conj",
+          "Conj",
+          "Conj"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 10,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Ret",
+          "Conj",
+          "Conj",
+          "Conj",
+          "Conj"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 11,
+        "req_type": "forged_ord",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Ret",
+          "Ret",
+          "Conj",
+          "Conj",
+          "Conj"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 12,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Ret",
+          "Ret",
+          "Conj",
+          "Conj",
+          "Conj"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 13,
+        "req_type": "forged_ord",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Ret",
+          "Ret",
+          "Ret",
+          "Conj",
+          "Conj"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 14,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Ret",
+          "Ret",
+          "Ret",
+          "Conj",
+          "Conj"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 15,
+        "req_type": "forged_ord",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Ret",
+          "Ret",
+          "Ret",
+          "Ret",
+          "Conj"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 16,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Ret",
+          "Ret",
+          "Ret",
+          "Ret",
+          "Conj"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 17,
+        "req_type": "forged_mig_adv",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Ret",
+          "Ret",
+          "Ret",
+          "Ret",
+          "Ret"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 18,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Ret",
+          "Ret",
+          "Ret",
+          "Ret",
+          "Ret"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 19,
+        "req_type": "forged_mig_adv",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Ret",
+          "Ret",
+          "Ret",
+          "Ret",
+          "Ret"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 20,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Ret",
+          "Ret",
+          "Ret",
+          "Ret",
+          "Ret"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 21,
+        "req_type": "forged_ord",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Ret",
+          "Ret",
+          "Ret",
+          "Ret",
+          "Ret"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 22,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Ret",
+          "Ret",
+          "Ret",
+          "Ret",
+          "Ret"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 23,
+        "req_type": "forged_ord",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Ret",
+          "Ret",
+          "Ret",
+          "Ret",
+          "Ret"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 24,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Ret",
+          "Ret",
+          "Ret",
+          "Ret",
+          "Ret"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 25,
+        "req_type": "forged_ord",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Ret",
+          "Ret",
+          "Ret",
+          "Ret",
+          "Ret"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 26,
+        "req_type": "honest_ord",
+        "fleet_accepts": true,
+        "node_phases": [
+          "Ret",
+          "Ret",
+          "Ret",
+          "Ret",
+          "Ret"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      },
+      {
+        "t": 27,
+        "req_type": "forged_ord",
+        "fleet_accepts": false,
+        "node_phases": [
+          "Ret",
+          "Ret",
+          "Ret",
+          "Ret",
+          "Ret"
+        ],
+        "node_epochs": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "node_policies": [
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0",
+          "P_0"
+        ]
+      }
+    ]
+  }
+}

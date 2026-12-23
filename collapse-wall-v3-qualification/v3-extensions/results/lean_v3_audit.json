@@ -1,0 +1,169 @@
+{
+  "lean_file": "v3-extensions/lean/CollapseWallV3.lean",
+  "exit_code": 0,
+  "warnings": 0,
+  "theorem_count": 20,
+  "all_standard_axioms": true,
+  "zero_sorry": true,
+  "declarations": [
+    {
+      "declaration": "CollapseWallV3.quantitative_frontier_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "has_sorry_ax": false,
+      "standard_only": true
+    },
+    {
+      "declaration": "CollapseWallV3.tv_equiv_event_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "has_sorry_ax": false,
+      "standard_only": true
+    },
+    {
+      "declaration": "CollapseWallV3.tv_optimal_event_attains",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "has_sorry_ax": false,
+      "standard_only": true
+    },
+    {
+      "declaration": "CollapseWallV3.tv_zero_recovers_collapse_wall",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "has_sorry_ax": false,
+      "standard_only": true
+    },
+    {
+      "declaration": "CollapseWallV3.tv_zero_iff_pointwise_eq",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "has_sorry_ax": false,
+      "standard_only": true
+    },
+    {
+      "declaration": "CollapseWallV3.thm6_fail_open_lower_bound",
+      "axioms": [
+        "propext"
+      ],
+      "has_sorry_ax": false,
+      "standard_only": true
+    },
+    {
+      "declaration": "CollapseWallV3.thm6_fail_open_exact_under_H62",
+      "axioms": [
+        "propext"
+      ],
+      "has_sorry_ax": false,
+      "standard_only": true
+    },
+    {
+      "declaration": "CollapseWallV3.thm6_threshold_suite_break_invariant",
+      "axioms": [
+        "propext"
+      ],
+      "has_sorry_ax": false,
+      "standard_only": true
+    },
+    {
+      "declaration": "CollapseWallV3.conjunctive_frechet_bound",
+      "axioms": [
+        "propext"
+      ],
+      "has_sorry_ax": false,
+      "standard_only": true
+    },
+    {
+      "declaration": "CollapseWallV3.conjunctive_independent_product",
+      "axioms": [],
+      "has_sorry_ax": false,
+      "standard_only": true
+    },
+    {
+      "declaration": "CollapseWallV3.subset_break_propagation_destroys_product",
+      "axioms": [
+        "propext"
+      ],
+      "has_sorry_ax": false,
+      "standard_only": true
+    },
+    {
+      "declaration": "CollapseWallV3.dependent_anchor_destroys_product",
+      "axioms": [],
+      "has_sorry_ax": false,
+      "standard_only": true
+    },
+    {
+      "declaration": "CollapseWallV3.straggler_window_fallback_collapse",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "has_sorry_ax": false,
+      "standard_only": true
+    },
+    {
+      "declaration": "CollapseWallV3.singleton_admissibility_recovers_max_retire",
+      "axioms": [],
+      "has_sorry_ax": false,
+      "standard_only": true
+    },
+    {
+      "declaration": "CollapseWallV3.strict_quorum_closes_before_max_retire",
+      "axioms": [
+        "propext"
+      ],
+      "has_sorry_ax": false,
+      "standard_only": true
+    },
+    {
+      "declaration": "CollapseWallV3.asymmetric_detection_split_brain",
+      "axioms": [],
+      "has_sorry_ax": false,
+      "standard_only": true
+    },
+    {
+      "declaration": "CollapseWallV3.barrier_eliminates_s0_only_route",
+      "axioms": [
+        "propext"
+      ],
+      "has_sorry_ax": false,
+      "standard_only": true
+    },
+    {
+      "declaration": "CollapseWallV3.phase2_barrier_eliminates_straggler",
+      "axioms": [
+        "propext"
+      ],
+      "has_sorry_ax": false,
+      "standard_only": true
+    },
+    {
+      "declaration": "CollapseWallV3.empty_quorum_breaks_theorem8",
+      "axioms": [],
+      "has_sorry_ax": false,
+      "standard_only": true
+    },
+    {
+      "declaration": "CollapseWallV3.mid_phase1_break_partial_lock",
+      "axioms": [],
+      "has_sorry_ax": false,
+      "standard_only": true
+    }
+  ],
+  "raw_stdout": "'CollapseWallV3.quantitative_frontier_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CollapseWallV3.tv_equiv_event_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CollapseWallV3.tv_optimal_event_attains' depends on axioms: [propext, Quot.sound]\n'CollapseWallV3.tv_zero_recovers_collapse_wall' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CollapseWallV3.tv_zero_iff_pointwise_eq' depends on axioms: [propext, Quot.sound]\n'CollapseWallV3.thm6_fail_open_lower_bound' depends on axioms: [propext]\n'CollapseWallV3.thm6_fail_open_exact_under_H62' depends on axioms: [propext]\n'CollapseWallV3.thm6_threshold_suite_break_invariant' depends on axioms: [propext]\n'CollapseWallV3.conjunctive_frechet_bound' depends on axioms: [propext]\n'CollapseWallV3.conjunctive_independent_product' does not depend on any axioms\n'CollapseWallV3.subset_break_propagation_destroys_product' depends on axioms: [propext]\n'CollapseWallV3.dependent_anchor_destroys_product' does not depend on any axioms\n'CollapseWallV3.straggler_window_fallback_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CollapseWallV3.singleton_admissibility_recovers_max_retire' does not depend on any axioms\n'CollapseWallV3.strict_quorum_closes_before_max_retire' depends on axioms: [propext]\n'CollapseWallV3.asymmetric_detection_split_brain' does not depend on any axioms\n'CollapseWallV3.barrier_eliminates_s0_only_route' depends on axioms: [propext]\n'CollapseWallV3.phase2_barrier_eliminates_straggler' depends on axioms: [propext]\n'CollapseWallV3.empty_quorum_breaks_theorem8' does not depend on any axioms\n'CollapseWallV3.mid_phase1_break_partial_lock' does not depend on any axioms"
+}

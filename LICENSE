@@ -1,6 +1,18 @@
+Dual License for Collapse-Wall (Version 3.0)
+==============================================
+
+This repository is licensed under a dual-license structure separating executable
+software/formalizations from the manuscript, figures, and documentation:
+
+1. Software, Formal Proofs, Scripts, and Tests — MIT License
+------------------------------------------------------------
+Applies to all Lean 4 source files (*.lean), Z3/SMT scripts, Python simulators,
+test suites, Rust cryptographic harness sources (Cargo.toml, Cargo.lock, *.rs),
+shell scripts (*.sh), and CI/packaging automation.
+
 MIT License
 
-Copyright (c) 2026 D.M.F.
+Copyright (c) 2026 Don Michael Feeney, Jr. (D.M.F.)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,3 +31,19 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+
+2. Manuscript, Figures, Documentation, and Audit Prose — CC BY 4.0
+------------------------------------------------------------------
+Applies to The_Collapse_Wall_v3.0.pdf, generated publication figures (*.png, *.pdf
+under figures/), manuscript LaTeX sources/tables (*.tex, main.txt), audit and
+resolution prose (CORRESPONDENCE_AUDIT_V3.md, POST_AUDIT_RESOLUTION.md), and
+documentation files (README.md, CONTRIBUTING.md, SECURITY.md).
+
+Licensed under the Creative Commons Attribution 4.0 International Public License
+(CC BY 4.0). You are free to share and adapt the material for any purpose,
+provided appropriate credit is given, a link to the license is provided, and
+any changes are indicated.
+
+Full legal text: https://creativecommons.org/licenses/by/4.0/legalcode
+Human-readable summary: https://creativecommons.org/licenses/by/4.0/

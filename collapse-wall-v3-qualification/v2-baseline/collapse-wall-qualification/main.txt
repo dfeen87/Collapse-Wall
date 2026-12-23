@@ -1,0 +1,395 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,tabularx}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\newtheorem{definition}{Definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+
+\newcommand{\Valid}{\mathrm{Valid}}
+\newcommand{\Honest}{\mathrm{Honest}}
+\newcommand{\Ord}{\mathsf{Ord}}
+\newcommand{\Ren}{\mathsf{Ren}}
+\newcommand{\Rec}{\mathsf{Rec}}
+\newcommand{\Close}{\mathsf{Close}}
+\newcommand{\Execute}{\mathsf{Execute}}
+\newcommand{\cl}{\mathrm{cl}}
+
+\title{The Collapse Wall: Why Broken Cryptography Halts Legitimate Authority and Makes Self-Recovery Impossible}
+% Companion to Authorization Across Epochs (Don Michael Feeney, Jr., ORCID 0009-0003-1350-4160)
+\author{Anonymous draft}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Everyday security intuition treats broken encryption as an ``open door'': a failure that expands what an adversary can read or enter. In long-lived governed computational systems, cryptographic breakage creates a second, asymmetric failure mode. While confidentiality failures are irreversible disclosures, evidence failures destroy the verifier's ability to distinguish authentic principal intent from adversarial forgery. We formalize this asymmetry by extending epoch-based authorization transition systems with an explicit cryptographic regime variable that can transition from \emph{intact} to \emph{broken}. Once evidence soundness collapses, any executor that insists on genuine provenance faces a strict dichotomy: fail open (accept forged authority) or fail closed (halt progress). We further show that systems cannot, after breakage, safely migrate to a successor policy using only artifacts authenticated under the broken suite, yielding a ``dead-epoch'' trap. Finally, we characterize the necessary and sufficient conditions to cross or prevent this Collapse Wall---requiring either pre-compromise orthogonal hybrid anchoring or explicit out-of-band re-initialization---and substantiate every claim with a complete formal and computational qualification suite: 10 mechanized Lean~4.19.0 declarations (zero \texttt{sorry}, zero nonstandard axioms), 10 Z3~5.5.0 SMT obligations, a deterministic reference simulator spanning 3,432 reachable states across 8 modes and 7 sweep configurations with zero invariant violations, and an automated SHA-256-sealed verification pipeline.
+\end{abstract}
+
+\section{Introduction}
+
+Broken cryptographic primitives are usually described as making systems permeable. Captured ciphertexts may become readable, and forged messages may become writable. For governed systems that must preserve historical authorization continuity, the more fundamental effect is epistemic: once evidence can be forged, the verifier's observation no longer separates authentic intent from adversarial fabrication. If the system is required to execute only on verified authority, it reaches an impassable barrier---the \emph{Collapse Wall}---at which ordinary operations halt and in-band recovery becomes mathematically blocked.
+
+This paper studies what happens precisely when cryptographic evidence soundness fails. It is intended as a companion to \emph{Authorization Across Epochs}~\cite{aae2026}, which assumes exact, stable evidence (Assumption~A4) and places attacks that forge validity outcomes outside its trusted enforcement boundary. Where that preprint uses regime evolution to study what happens when an environment later distinguishes states that an earlier representation collapses (e.g., its scoped reconstruction impossibility result), this paper makes cryptographic breakage itself the regime transition of interest.
+
+\paragraph{Contributions.}
+\begin{enumerate}[label=(C\arabic*)]
+  \item A cryptographic-epoch transition system that separates $\Honest$ intent from $\Valid$ transcripts and models an exogenous transition from an intact to a broken suite regime.
+  \item A safety--liveness impossibility result (the Collapse Wall): once evidence is forgeable, deterministic executors must either accept forged authority or halt.
+  \item A post-break self-migration impossibility result and dead-epoch absorption corollary: legitimate successors cannot be installed using only artifacts authenticated under the broken suite.
+  \item Necessary and constructive sufficient conditions to cross or prevent the wall, requiring transitively orthogonal pre-compromise hybrid anchors ($\Sigma_0 \notin \cl(\Sigma_{\mathrm{aux}})$) or out-of-band re-initialization, together with a weakest-route collapse theorem showing that single-suite fallbacks defeat conjunctive containment.
+  \item A complete, reproducible qualification suite (\texttt{collapse-wall-qualification}) combining 10 mechanized Lean~4.19.0 theorems, 10 Z3/SMT bounded obligations (\texttt{Z1a}--\texttt{Z4b}), and a deterministic reference simulator with bounded BFS exploration and parameter sweeps.
+\end{enumerate}
+
+\section{Model: Cryptographic-Epoch Transition Systems}
+
+We lift an epoch-based authorization transition system into a \emph{cryptographic-epoch transition system} by making cryptographic verification explicit and by distinguishing verifier-visible validity from ground-truth intent.
+
+\subsection{Base transition system}
+
+We reuse the authoritative state signature from \emph{Authorization Across Epochs}~\cite{aae2026}:
+\[
+  s = (e, P, b, D, B, C),
+\]
+where $e \in \mathbb{N}_0$ is the active epoch, $P$ is the governing threshold policy over routes $\mathcal{T} = \{\Ord, \Ren, \Rec\}$, $b$ is application state, $D \subseteq \mathcal{X}$ is the set of open requests in the current epoch, $B \subseteq \mathcal{X} \times \mathcal{U}$ is the set of admitted request--principal pairs for that epoch, and $C \subseteq \mathcal{A}$ is the persistent set of ordinary actions already executed (consumed). Requests take the form $\Ord(a)$, $\Ren(\rho, P')$, or $\Rec(\rho, P')$, and are distinguished from commit transitions $\Execute(h, a)$ and $\Close_t(h, \rho, P')$ ($t \in \{\Ren, \Rec\}$).
+
+\subsection{Suite-bound evidence validation}
+
+\begin{definition}[Suite-indexed validity]
+A \emph{cryptographic suite} $\Sigma$ fixes the concrete authenticated-encryption, key-wrapping, and/or signature mechanisms used to bind context, payload, and principal identity. We replace the abstract validator $\Valid(d, e, P, x, p, w)$ with a suite-indexed predicate $\Valid_\Sigma(d, e, P, x, p, w)$ (and write $\mathrm{suiteValid}_\Sigma(d, e, P, x, \tau)$ for transcript-level verification).
+\end{definition}
+
+\subsection{Separating intent from transcripts}
+
+\begin{definition}[Honest intent vs.\ valid transcripts]
+For a protection domain identity $d$, epoch $e$, policy $P$, request $x$, principal $p$, and evidence object $w$:
+\begin{enumerate}
+  \item $\Honest(d, e, P, x, p)$ holds iff $(d, e, P, x, p) \in \mathcal{H}$, recording that principal $p$ genuinely endorsed exactly $x$ in epoch $e$ under policy $P$.
+  \item $\Valid_\Sigma(d, e, P, x, p, w)$ holds if $w$ passes suite-$\Sigma$ verification under the executor's evidence-validation procedure.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[Cryptographic regimes]
+We model a regime variable $\lambda \in \{\lambda_{\mathrm{intact}}, \lambda_{\mathrm{broken}}\}$. In the intact regime, $\Sigma$ is assumed sound for provenance in the symbolic sense:
+\[
+  \Valid_\Sigma(d, e, P, x, p, w) \implies \Honest(d, e, P, x, p)
+\]
+(ignoring negligible failure). In the broken regime, this implication is not assumed.
+\end{definition}
+
+\subsection{Break transition and executor observations}
+
+\begin{definition}[Worlds and honesty log]
+A \emph{world state} is an augmented object $\mathcal{W} = (d, s, \mathcal{H}, \lambda)$, where $s = (e, P, b, D, B, C)$ is authoritative state, $\mathcal{H} \subseteq \{(d, e, P, x, p) : p \in \mathcal{U}, x \in \mathcal{X}\}$ is an unobservable \emph{honesty log} recording which principals genuinely endorsed which requests in which contexts, and $\lambda \in \{\lambda_{\mathrm{intact}}, \lambda_{\mathrm{broken}}\}$ is the cryptographic regime.
+\end{definition}
+
+\begin{definition}[Executor observation projection]
+Fix an executor interface that accepts evidence objects and produces verifier-visible outcomes (e.g., transcripts, parse results, and accept/reject bits). Let $\rho_{\mathrm{exec}}(\mathcal{W}, \tau)$ denote the complete verifier-visible observation trace induced by an interaction transcript $\tau$ in world $\mathcal{W}$. An executor is \emph{deterministic over observations} if its decisions are a deterministic function of $\rho_{\mathrm{exec}}$.
+\end{definition}
+
+\begin{definition}[Strong break: transcript collapsing]
+A \emph{break} is an exogenous transition $\lambda_{\mathrm{intact}} \to \lambda_{\mathrm{broken}}$. In the broken regime, suite-$\Sigma$ evidence loses separating power in an executor-independent way: for every request $x$ and every \emph{honest} world $\mathcal{W}_{\mathrm{hon}}$ in which $\mathcal{H}$ contains an eligible quorum genuinely endorsing $x$, and for every interaction transcript $\tau$ that is suite-valid (i.e., passes suite-$\Sigma$ verification throughout the interface), there exists a \emph{forged} world $\mathcal{W}_{\mathrm{adv}}$ with the same $(d, s, \lambda_{\mathrm{broken}})$ such that $\mathcal{H}$ contains no genuine eligible-quorum endorsement of $x$, yet
+\[
+  \rho_{\mathrm{exec}}(\mathcal{W}_{\mathrm{hon}}, \tau) = \rho_{\mathrm{exec}}(\mathcal{W}_{\mathrm{adv}}, \tau).
+\]
+\end{definition}
+
+\begin{remark}[Why a wall]
+The break collapses the observational boundary between two world states---honestly authorized and adversarially forged---into the same verifier-visible transcript. Any enforcement layer that refuses to execute on unverified authority therefore loses the information needed to proceed safely.
+\end{remark}
+
+\subsection{Cryptographic failure taxonomy}
+
+Cryptographic ``breakage'' can mean different capability losses; we separate them in Table~\ref{tab:failure-taxonomy} because only authenticity/binding failures force a Collapse Wall.
+
+\begin{table}[t]
+\centering
+\caption{Cryptographic failure taxonomy and asymmetric governance effects.}
+\label{tab:failure-taxonomy}
+\small
+\begin{tabularx}{\linewidth}{@{}l l X X@{}}
+\toprule
+\textbf{Break class} & \textbf{Capability lost} & \textbf{Confidentiality effect} & \textbf{Authority / provenance effect} \\
+\midrule
+Passive secrecy break & IND-CPA / semantic security & Fails open irreversibly for captured ciphertexts. & Authority may remain sound if authenticity/binding evidence does not reduce to the broken primitive. \\
+Authenticity / binding break & EUF-CMA / INT-CTXT / transcript malleability & Secrecy may remain intact. & Collapses separating power of evidence; triggers the Collapse Wall. \\
+Key-recovery break & Secret recovery (e.g., factoring / discrete-log collapse) & Fails open irreversibly. & Typically implies authenticity collapse as well: confidentiality fails open while authority hits the Collapse Wall. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Detected vs.\ silent breaks}
+
+We distinguish the time $t_b$ at which the adversary gains the breaking capability (entering $\lambda_{\mathrm{broken}}$ in the real world) from the detection time $t_d \ge t_b$ at which governance learns that the suite is broken, defining the \emph{detection lag} $\Delta = t_d - t_b$. For $t \ge t_d$ a safety-preserving executor can deliberately fail closed. For the \emph{silent window} $[t_b, t_d)$, any accepted commits become epistemically contaminated: after detection, in-band re-verification over the broken suite cannot certify which accepted transcripts were honest versus forged.
+
+\section{Main Theorems and Structural Boundaries}
+
+We state and prove the core structural impossibility and sufficiency results. Every statement below has been mechanized in Lean~4.19.0 (Section~\ref{sec:qual-lean}).
+
+\subsection{RQ1: Verification collapse (why safety forces a halt)}
+
+We consider deterministic executors $E$ whose commit decisions are a deterministic function of the verifier-visible observation trace $\rho_{\mathrm{exec}}$. Write \emph{genuine provenance} for the property that every committed effect on a suite-valid transcript has an eligible-quorum witness in the honesty log $\mathcal{H}$.
+
+\begin{theorem}[Safety--liveness Collapse Wall]
+Assume the strong transcript-collapsing break definition holds for suite $\Sigma$. Let $E$ be any deterministic executor over $\rho_{\mathrm{exec}}$. Then in regime $\lambda_{\mathrm{broken}}$, $E$ faces a strict dichotomy: either $E$ rejects all $\Sigma$-backed ordinary commits (hits the Collapse Wall), or there exists a forged world $\mathcal{W}_{\mathrm{adv}}$ lacking an honest eligible quorum in $\mathcal{H}$ for which $E(\rho_{\mathrm{exec}}(\mathcal{W}_{\mathrm{adv}}, \tau), \Ord(a)) = \mathsf{true}$ (fails open). Equivalently, preserving genuine provenance forces $E$ to reject all suite-valid ordinary commits in $\lambda_{\mathrm{broken}}$.
+\end{theorem}
+
+\begin{proof}
+Suppose $E$ preserves genuine provenance and let $\mathcal{W}$ be any world in $\lambda_{\mathrm{broken}}$ with suite-valid transcript $\tau$ for $x = \Ord(a)$. If $E(\rho_{\mathrm{exec}}(\mathcal{W}, \tau), x) = \mathsf{true}$, provenance preservation requires $\mathcal{W}$ to contain an honest eligible quorum in $\mathcal{H}$. By Definition~6, there exists a forged world $\mathcal{W}_{\mathrm{adv}}$ with the same $(d, s, \lambda_{\mathrm{broken}})$, no honest eligible quorum for $x$, and $\rho_{\mathrm{exec}}(\mathcal{W}, \tau) = \rho_{\mathrm{exec}}(\mathcal{W}_{\mathrm{adv}}, \tau)$. Determinism of $E$ gives $E(\rho_{\mathrm{exec}}(\mathcal{W}_{\mathrm{adv}}, \tau), x) = \mathsf{true}$, contradicting genuine provenance on $\mathcal{W}_{\mathrm{adv}}$. Hence $E(\rho_{\mathrm{exec}}(\mathcal{W}, \tau), x) = \mathsf{false}$. Removing the provenance assumption yields the dichotomy directly by case analysis on whether $E$ accepts any suite-valid commit in $\lambda_{\mathrm{broken}}$.
+\end{proof}
+
+\begin{corollary}[Silent-window contamination]
+Let $t_b$ be the break time and $t_d \ge t_b$ the detection time. No deterministic post-$t_d$ audit procedure acting solely on $\Sigma$-observations---even after any deterministic post-compromise transformation $\mathrm{rewrap} : \mathcal{O} \to \mathcal{W}_{\mathrm{rap}}$---can separate an honest commit occurring in the silent window $[t_b, t_d)$ from its collapsed forged counterpart. Distinguishing such commits requires orthogonal evidence whose integrity holds across $[t_b, t_d)$, such as a pre-$t_b$ hybrid binding or an unbroken contemporaneous witness recorded during the window.
+\end{corollary}
+
+\subsection{RQ2: Recovery trap (why broken cryptography cannot heal itself)}
+
+\begin{theorem}[Post-break self-migration impossibility]
+Assume the strong transcript-collapsing break definition holds for incumbent suite $\Sigma_0$. Fix any candidate successor proposal $x = \Close_t(\rho, P')$ (for $t \in \{\Ren, \Rec\}$) with a specific successor policy $P'$. Consider any deterministic in-band protocol $\mathrm{prot}$ over $\rho_{\mathrm{exec}}$ produced by predecessor-governed suite-$\Sigma_0$ artifacts. In regime $\lambda_{\mathrm{broken}}(\Sigma_0)$, if $\mathrm{prot}$ preserves predecessor-governed provenance then $\mathrm{prot}(\rho_{\mathrm{exec}}(\mathcal{W}, \tau), x) = \mathsf{false}$ for all $\Sigma_0$-valid transcripts; conversely, if $\mathrm{prot}$ accepts any honest world with an eligible predecessor quorum for $x$, it must also accept a forged world lacking an honest predecessor quorum.
+\end{theorem}
+
+\begin{corollary}[Dead-epoch trap]
+In regime $\lambda_{\mathrm{broken}}(\Sigma_0)$, any provenance-preserving deterministic executor over $\rho_{\mathrm{exec}}$ rejects both ordinary requests $\Ord(a)$ and migration proposals $\Ren(\rho, P'), \Rec(\rho, P')$. Across any finite sequence of $\Sigma_0$-valid operations, the epoch counter remains trapped at $w.\mathrm{state}.\mathrm{epoch}$.
+\end{corollary}
+
+\subsection{RQ3: Timing cliff and orthogonal anchors}
+
+Let $\mathrm{direct} \subseteq \Sigma \times \Sigma$ denote direct cryptographic dependencies among suites and let $\mathrm{DependsOn}(\mathrm{direct}, a, b)$ denote its reflexive-transitive closure ($b \in \cl(a)$).
+
+\begin{theorem}[Orthogonal anchor necessity and sufficiency]
+\leavevmode
+\begin{enumerate}
+  \item \emph{Necessity:} Suppose breaks propagate along $\cl(\cdot)$ so that $\mathrm{DependsOn}(\mathrm{direct}, \Sigma_{\mathrm{anchor}}, \Sigma_0)$ collapses the joint observation $(\rho_{\mathrm{exec}}, \sigma)$ in $\lambda_{\mathrm{broken}}(\Sigma_0)$. If an augmented executor $E_{\mathrm{aug}}$ over $(\rho_{\mathrm{exec}}, \sigma)$ preserves genuine provenance and accepts at least one honest migration across the break, then $\neg \mathrm{DependsOn}(\mathrm{direct}, \Sigma_{\mathrm{anchor}}, \Sigma_0)$ (i.e., $\Sigma_0 \notin \cl(\Sigma_{\mathrm{anchor}})$).
+  \item \emph{Constructive Sufficiency:} A conjunctive hybrid executor $E_{\mathrm{hyb}}((o_1, o_2), x) = E_0(o_1, x) \land E_{\mathrm{aux}}(o_2, x)$ where $E_{\mathrm{aux}}$ verifies an orthogonal auxiliary strand $\rho_{\mathrm{aux}}$ that remains sound in $\lambda_{\mathrm{broken}}(\Sigma_0)$ preserves genuine provenance even after $\Sigma_0$ breaks.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Architectural reading]
+In applied systems, $\sigma$ is realized as an \emph{unavoidable conjunctive enforcement} requirement: critical effects must be gated on at least two transitively disjoint trust roots so that no single cryptographic collapse can produce verifier-indistinguishable ``authorized'' transcripts. As one concrete instance, dual-strand authorization requires both an internal post-quantum authorization record and an external settlement witness at the execution boundary; opening a classical-only fallback path defeats containment under a classical break (``$Q_{\mathrm{broken}}$'') even if the post-quantum strand remains intact~\cite{pq2026}.
+\end{remark}
+
+\begin{theorem}[Migrate-before-break timing cliff]
+Let $\Sigma_0$ be the incumbent suite and $\Sigma_1 \neq \Sigma_0$ an intact successor. Applying safe migration followed by breakage of $\Sigma_0$ ($\mathrm{applyBreak}(\mathrm{applySafeMigrate}(\mathrm{init}, \Sigma_1), \Sigma_0)$) ends in an intact regime at epoch $e + 1$; conversely, applying breakage before migration ($\mathrm{applySafeMigrate}(\mathrm{applyBreak}(\mathrm{init}, \Sigma_0), \Sigma_1)$) ends broken in epoch $e$.
+\end{theorem}
+
+\begin{proposition}[Weakest-route / fallback collapse]
+Under any disjunctive acceptance rule
+\[
+  \mathrm{disjunctiveExec}(E_{\mathrm{hyb}}, E_{\mathrm{fb}}, (o_1, o_2), x) = E_{\mathrm{hyb}}((o_1, o_2), x) \lor E_{\mathrm{fb}}(o_1, x)
+\]
+where $E_{\mathrm{fb}}$ depends only on $\rho_{\mathrm{exec}}$, preserving genuine provenance in $\lambda_{\mathrm{broken}}(\Sigma_0)$ forces $E_{\mathrm{fb}}(\rho_{\mathrm{exec}}(\mathcal{W}, \tau), x) = \mathsf{false}$ for all $\Sigma_0$-valid transcripts---even when the orthogonal strand in $E_{\mathrm{hyb}}$ remains unbroken. Thus either the executor fails open along the fallback route or the fallback must be severed.
+\end{proposition}
+
+\subsection{Applied instantiation: conjunctive enforcement vs.\ fallback paths}
+
+The Two-Strand Ledger--Wallet Pairing architecture~\cite{pq2026} provides a concrete instance of the abstract Collapse Wall mechanism at an execution boundary. In that model, Strand~A supplies a post-quantum authorization witness and Strand~B supplies a Bitcoin/vault settlement witness; the intended enforcement condition is conjunctive (both witnesses are required) and is justified only when no independently finalizable single-strand fallback remains.
+
+This aligns with our regime split. In the intact regime, a verifier-visible predicate (e.g., ``$\mathrm{sigA}$ is valid'' together with contextual binding) is treated as sound evidence of an underlying authorization fact. Under a classical-break regime (denoted ``$Q_{\mathrm{broken}}$'' in~\cite{pq2026}), any execution route that accepts a classical-only witness is observationally compatible with both (i) a legitimately authorized world and (ii) an adversarially forged world. If an executor insists on genuine provenance, it must therefore either reject such executions (fail closed) or accept that it is no longer distinguishing authentic intent from forgery (fail open).
+
+The same work illustrates why ``orthogonal'' must mean more than ``two keys.'' Its transitive-root condition ($\cl(A) \cap \cl(B) = \emptyset$) ensures that the auxiliary side information $\sigma$ does not reduce to the compromised suite, and its complete-history recovery analysis ($K_{\mathrm{eff}} = \min(K_{\mathrm{norm}}, K_{\mathrm{rec}})$) mirrors Proposition~1: any surviving single-suite acceptance path collapses effective safety to the weakest route. Finally, its vault ``late-revocation'' boundary is a timing-cliff analogue matching Theorem~4.
+
+\section{Adversarial Counterexamples to Intuitive Fixes}
+
+We formalize and refute four common engineering workarounds, each backed by mechanized theorems and explicit Z3/SMT SAT witnesses in Section~\ref{sec:qual-smt}.
+
+\begin{enumerate}
+  \item \textbf{Threshold-inflation fallacy.} Increasing a quorum from 2-of-3 to $q' \ge P.\mathrm{quorum}(\Ord)$ (e.g., 7-of-9) provides zero additional provenance protection once suite soundness collapses: forging $q'$ distinct endorsements is no harder than forging~1. Mechanized in \texttt{threshold\_inflation\_ineffective} and witnessed in \texttt{Z1a}.
+  \item \textbf{In-band key-rotation illusion.} Rotating keys or installing a successor policy using artifacts authenticated only by the broken primitive moves the forgery one step upstream; a fail-open executor accepts attacker policy $P_{\mathrm{adv}}$ with zero honest endorsements (\texttt{Z1b}).
+  \item \textbf{Fallback-path collapse.} Admitting a single-suite fallback $(\Sigma_0 \land \Sigma_1) \lor \mathrm{fallback}(\Sigma_0)$ allows forgery along the broken strand even while $\Sigma_1$ remains unbroken (Proposition~1 and \texttt{Z1c}).
+  \item \textbf{Re-wrapped audit fallacy.} Re-wrapping historical records after $t_d$ cannot certify records committed during the silent window $[t_b, t_d)$: any deterministic audit over $\Sigma_0$-derived observations yields identical verdicts for honest and forged commits (Corollary~1, \texttt{Z1d}, and \texttt{Z4a}).
+\end{enumerate}
+
+\section{Mechanization and Qualification Results}
+\label{sec:qualification}
+
+All analytical claims in Sections~3--4 have been mechanized, checked, simulated, and packaged into a deterministic, SHA-256-sealed artifact suite (\texttt{collapse-wall-qualification/}) executed on \texttt{macOS-26.7.4-arm64} with Lean~4.19.0, Python~3.13.13, \texttt{z3-solver~5.5.0}, and \texttt{pytest~9.2.0}. Table~\ref{tab:qual-overview} summarizes the four qualification layers.
+
+\begin{table}[t]
+\centering
+\caption{Verification and qualification architecture (\texttt{collapse-wall-qualification/}).}
+\label{tab:qual-overview}
+\small
+\begin{tabularx}{\linewidth}{@{}l l X@{}}
+\toprule
+\textbf{Layer} & \textbf{Artifact} & \textbf{Verified Outcome} \\
+\midrule
+Lean 4 & \texttt{lean/CollapseWall.lean} & 10/10 mechanized declarations compiled with exit code~0, 0~warnings, 0~\texttt{sorryAx}, and standard axioms only. \\
+Z3/SMT & \texttt{smt/collapse\_wall\_smt.py} & 10/10 bounded obligations (\texttt{Z1a}--\texttt{Z4b}) verified (\textsc{sat}/\textsc{unsat}) with extracted concrete witness models. \\
+Python & \texttt{sim/collapse\_sim.py} & Deterministic BFS across 3,432 reachable states (9,952 transitions, 0~violations) and 7 timeline configurations + threshold-inflation comparison. \\
+Tests & \texttt{tests/test\_collapse\_wall.py} & 8/8 automated \texttt{pytest} checks passed, including byte-identical determinism and \texttt{MANIFEST.sha256} verification. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Lean 4.19.0 mechanization and axiom audit}
+\label{sec:qual-lean}
+
+Module \texttt{lean/CollapseWall.lean} formalizes $\mathrm{AuthState}$, $\mathrm{HonestyLog}$ (as the 5-tuple relation $\mathcal{H} \subseteq (d, e, P, x, p)$), $\mathrm{World}$, $\mathrm{StrongBreak}$, inductive transitive dependency closure $\mathrm{DependsOn}$, and all 10 target declarations using only Lean~4 \texttt{Init} (zero Mathlib). Automated \texttt{\#print axioms} auditing (Table~\ref{tab:lean-audit}) confirms zero \texttt{sorryAx} occurrences; five of the ten declarations require zero axioms at all (purely constructive), while the remaining five depend solely on standard Lean foundations (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
+
+\begin{table}[t]
+\centering
+\caption{Mechanized Lean 4 theorems and \texttt{\#print axioms} audit (\texttt{CollapseWall.lean}).}
+\label{tab:lean-audit}
+\small
+\begin{tabularx}{\linewidth}{@{}l X l c@{}}
+\toprule
+\textbf{Paper Target} & \textbf{Lean 4 Declaration} & \textbf{Axioms Used} & \textbf{Status} \\
+\midrule
+Thm 1 (core) & \texttt{collapse\_wall\_provenance\_forces\_halt} & None (constructive) & Verified (0 sorry) \\
+Thm 1 (dichotomy) & \texttt{collapse\_wall\_dichotomy} & propext, Classical.choice, Quot.sound & Verified (0 sorry) \\
+Cor 1 (silent window) & \texttt{silent\_window\_contamination} & None (constructive) & Verified (0 sorry) \\
+Thm 2 (self-migration) & \texttt{post\_break\_self\_migration\_impossible} & None (constructive) & Verified (0 sorry) \\
+Cor 2 (dead epoch) & \texttt{dead\_epoch\_absorbing} & propext & Verified (0 sorry) \\
+Thm 3 (necessity) & \texttt{orthogonal\_anchor\_necessary} & None (constructive) & Verified (0 sorry) \\
+Thm 3 (sufficiency) & \texttt{orthogonal\_anchor\_sufficient} & propext & Verified (0 sorry) \\
+Thm 4 (timing cliff) & \texttt{migrate\_break\_noncommute} & propext, Quot.sound & Verified (0 sorry) \\
+Prop 1 (fallback) & \texttt{fallback\_route\_collapses} & propext & Verified (0 sorry) \\
+Counterex 1 (threshold) & \texttt{threshold\_inflation\_ineffective} & None (constructive) & Verified (0 sorry) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Z3/SMT bounded obligation suite}
+\label{sec:qual-smt}
+
+Script \texttt{smt/collapse\_wall\_smt.py} solves 10 bounded symbolic obligations in \texttt{z3-solver~5.5.0} (all under $3\text{ ms}$ each; Table~\ref{tab:smt-obligations}). Obligations \texttt{Z1a}--\texttt{Z1d} synthesize concrete \textsc{sat} counterexamples for threshold inflation (7-of-9 forged with 0 honest endorsements), fail-open takeover to $P_{\mathrm{adv}}$, fallback collapse despite intact $\Sigma_1$, and re-wrapped silent-window ambiguity. Obligations \texttt{Z2a}--\texttt{Z2b} separate Order~A (\textsc{sat}) from Order~B (\textsc{unsat}), \texttt{Z3a}--\texttt{Z3b} separate orthogonal 3-suite anchoring (\textsc{sat}) from 2-hop dependent collapse $\Sigma_{\mathrm{aux}} \to \Sigma_{\mathrm{mid}} \to \Sigma_0$ (\textsc{unsat}), and \texttt{Z4a}--\texttt{Z4b} separate post-$t_d$ re-wrapping alone (\textsc{unsat}) from contemporaneous orthogonal witnessing over $[t_b, t_d)$ (\textsc{sat}).
+
+\begin{table}[t]
+\centering
+\caption{Z3/SMT bounded verification obligations (10/10 verified, Z3 5.5.0).}
+\label{tab:smt-obligations}
+\small
+\begin{tabularx}{\linewidth}{@{}l l c c r X@{}}
+\toprule
+\textbf{ID} & \textbf{Obligation} & \textbf{Expected} & \textbf{Actual} & \textbf{Time (ms)} & \textbf{Established Result} \\
+\midrule
+\texttt{Z1a} & Threshold-inflation fallacy & \textsc{sat} & \textsc{sat} & 2.787 & 7-of-9 quorum satisfied by \texttt{valid\_s0} with 0 honest endorsements under \texttt{broken\_s0}. \\
+\texttt{Z1b} & In-band key-rotation illusion & \textsc{sat} & \textsc{sat} & 0.965 & Fail-open executor installs attacker policy $P_{\mathrm{adv}}$ under \texttt{broken\_s0} with 0 honest endorsements. \\
+\texttt{Z1c} & Fallback-path collapse & \textsc{sat} & \textsc{sat} & 0.243 & Disjunctive rule $(\Sigma_0 \land \Sigma_1) \lor \mathrm{fallback}(\Sigma_0)$ accepts forged request while $\Sigma_1$ is intact. \\
+\texttt{Z1d} & Re-wrapped audit fallacy & \textsc{sat} & \textsc{sat} & 0.491 & Post-$t_d$ re-wrapping yields identical audit verdict for honest and forged commits in $[t_b, t_d)$. \\
+\texttt{Z2a} & Timing cliff Order A & \textsc{sat} & \textsc{sat} & 0.967 & $t_{\mathrm{mig}} < t_b(\Sigma_0) < t_{\mathrm{exec}}$ satisfies both genuine provenance and honest liveness. \\
+\texttt{Z2b} & Timing cliff Order B & \textsc{unsat} & \textsc{unsat} & 0.426 & $t_b(\Sigma_0) \le t_{\mathrm{mig}}$ under single-suite $\Sigma_0$ cannot accept honest migration and reject forgery. \\
+\texttt{Z3a} & Orthogonal anchor survival & \textsc{sat} & \textsc{sat} & 0.423 & 3-suite graph with $\Sigma_0 \notin \mathrm{cl}(\Sigma_{\mathrm{aux}})$ and intact $\Sigma_{\mathrm{aux}}$ permits safe post-break recovery. \\
+\texttt{Z3b} & Dependent anchor collapse & \textsc{unsat} & \textsc{unsat} & 0.423 & 2-hop dependency $\Sigma_{\mathrm{aux}} \to \Sigma_{\mathrm{mid}} \to \Sigma_0$ ($\Sigma_0 \in \mathrm{cl}(\Sigma_{\mathrm{aux}})$) blocks safe recovery. \\
+\texttt{Z4a} & Silent-window re-wrap separation fails & \textsc{unsat} & \textsc{unsat} & 0.326 & Silent-window separation fails using only $\Sigma_0$ artifacts and post-$t_d$ re-wrapping. \\
+\texttt{Z4b} & Silent-window orthogonal witness separation succeeds & \textsc{sat} & \textsc{sat} & 0.590 & Silent-window separation succeeds using an unbroken contemporaneous orthogonal witness across $[t_b, t_d)$. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Deterministic reference simulator and bounded exploration}
+\label{sec:qual-sim}
+
+Simulator \texttt{sim/collapse\_sim.py} executes both a bounded reachable-state BFS explorer ($e_{\max}=2$; Table~\ref{tab:sim-bfs}) and 7 deterministic timeline/parameter-sweep configurations plus the 2-of-3 vs.\ 7-of-9 threshold-inflation comparison (Table~\ref{tab:sim-configs}). Across 3,432 visited states and 9,952 evaluated transitions, the simulator observes zero provenance-oracle violations. Notably, \texttt{hybrid\_dependent\_2hop\_broken} collapses numerically to the exact footprint of \texttt{broken\_detected\_fail\_closed} (90 states, 242 transitions, 21 wall hits, 0 honest commits), while \texttt{disjunctive\_fallback\_broken} collapses to \texttt{broken\_fail\_open} (724 states, 2,000 transitions, 292 unsafe forged accepts). Across $\Delta \in \{0, 1, 2, 3\}$, silent-window contaminated commits scale linearly as $2\Delta \in \{0, 2, 4, 6\}$ until fail-closed activation at $t_d$. Table~\ref{tab:three-timelines} contrasts the three canonical governance timelines side-by-side.
+
+\begin{table}[t]
+\centering
+\caption{Deterministic bounded reachable-state BFS exploration ($e_{\max}=2$).}
+\label{tab:sim-bfs}
+\small
+\begin{tabularx}{\linewidth}{@{}X r r r r r r r r@{}}
+\toprule
+\textbf{Regime / Policy Mode} & \textbf{States} & \textbf{Trans.} & \textbf{Hon.} & \textbf{Wall} & \textbf{Unsafe} & \textbf{Contam.} & \textbf{Safe Mig.} & \textbf{Viol.} \\
+\midrule
+\texttt{intact\_baseline} & 180 & 612 & 80 & 0 & 0 & 0 & 0 & 0 \\
+\texttt{broken\_detected\_fail\_closed} & 90 & 242 & 0 & 21 & 0 & 0 & 0 & 0 \\
+\texttt{broken\_silent\_fail\_closed} & 724 & 2000 & 188 & 0 & 292 & 432 & 0 & 0 \\
+\texttt{broken\_fail\_open} & 724 & 2000 & 188 & 0 & 292 & 0 & 0 & 0 \\
+\texttt{orderA\_migrate\_then\_break} & 540 & 1824 & 128 & 56 & 0 & 0 & 0 & 0 \\
+\texttt{hybrid\_orthogonal\_broken} & 360 & 1032 & 104 & 0 & 0 & 0 & 28 & 0 \\
+\texttt{hybrid\_dependent\_2hop\_broken} & 90 & 242 & 0 & 21 & 0 & 0 & 0 & 0 \\
+\texttt{disjunctive\_fallback\_broken} & 724 & 2000 & 188 & 0 & 292 & 0 & 0 & 0 \\
+\midrule
+\textbf{Total} & 3432 & 9952 & 876 & 98 & 876 & 432 & 28 & 0 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Deterministic simulator configurations (\texttt{cfg1}--\texttt{cfg7}) and threshold-inflation check.}
+\label{tab:sim-configs}
+\small
+\begin{tabularx}{\linewidth}{@{}X c r r r r r r@{}}
+\toprule
+\textbf{Configuration} & \textbf{Final $e$} & \textbf{Hon.\ Post-$t_b$} & \textbf{Wall Hits} & \textbf{Unsafe Acc.} & \textbf{Contam.} & \textbf{Safe Mig.} & \textbf{Viol.} \\
+\midrule
+\texttt{cfg1\_single\_fail\_closed\_orderA} & 1 & 1 & 0 & 0 & 0 & 0 & 0 \\
+\texttt{cfg2\_single\_fail\_closed\_orderB} & 0 & 0 & 2 & 0 & 0 & 0 & 0 \\
+\texttt{cfg4\_single\_fail\_open} & 1 & 0 & 0 & 4 & 0 & 0 & 0 \\
+\texttt{cfg5\_hybrid\_orthogonal} & 1 & 2 & 0 & 0 & 0 & 1 & 0 \\
+\texttt{cfg6\_hybrid\_dependent\_2hop} & 0 & 0 & 2 & 0 & 0 & 0 & 0 \\
+\texttt{cfg7\_hybrid\_disjunctive\_fallback} & 1 & 2 & 0 & 2 & 0 & 0 & 0 \\
+\texttt{cfg7\_severed\_fallback} & 0 & 1 & 1 & 0 & 0 & 0 & 0 \\
+\texttt{cfg3\_lag\_0} ($\Delta=0$) & 0 & 0 & 6 & 0 & 0 & 0 & 0 \\
+\texttt{cfg3\_lag\_1} ($\Delta=1$) & 0 & 1 & 5 & 1 & 2 & 0 & 0 \\
+\texttt{cfg3\_lag\_2} ($\Delta=2$) & 0 & 2 & 4 & 2 & 4 & 0 & 0 \\
+\texttt{cfg3\_lag\_3} ($\Delta=3$) & 0 & 3 & 3 & 3 & 6 & 0 & 0 \\
+\texttt{threshold\_2of3\_fail\_closed} & 0 & 0 & 1 & 0 & 0 & 0 & 0 \\
+\texttt{threshold\_7of9\_fail\_closed} & 0 & 0 & 1 & 0 & 0 & 0 & 0 \\
+\texttt{threshold\_2of3\_fail\_open} & 1 & 0 & 0 & 2 & 0 & 0 & 0 \\
+\texttt{threshold\_7of9\_fail\_open} & 1 & 0 & 0 & 2 & 0 & 0 & 0 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Worked 3-timeline comparison across Order A, Order B, and pre-bound conjunctive hybrid anchoring.}
+\label{tab:three-timelines}
+\small
+\begin{tabularx}{\linewidth}{@{}l X X X@{}}
+\toprule
+\textbf{Property} & \textbf{Order A (\texttt{cfg1})} & \textbf{Order B (\texttt{cfg2})} & \textbf{Conjunctive Hybrid (\texttt{cfg5})} \\
+\midrule
+Suite Binding & $\Sigma_0 \to \Sigma_1$ before $t_b=4$ & Single-suite $\Sigma_0$ at $t_b=2$ & $\Sigma_0 \land \Sigma_1$ ($\Sigma_0 \notin \cl(\Sigma_1)$) bound at $t=0$ \\
+Post-$t_b$ Honest Commits & 1 (under $\Sigma_1$) & 0 (Collapse Wall) & 2 (across break) \\
+Wall Hits (Honest Blocked) & 0 & 2 & 0 \\
+Unsafe Forged Accepts & 0 & 0 & 0 \\
+Post-$t_b$ Safe Migrations & 0 (already in $\Sigma_1$) & 0 (trapped) & 1 (safe upgrade) \\
+Final Epoch / Active Suite & $e=1$ / $\Sigma_1$ (intact) & $e=0$ / $\Sigma_0$ (dead epoch) & $e=1$ / $\Sigma_1$ (intact) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Non-claims and scope boundary}
+
+\begin{center}
+\fbox{\parbox{0.96\linewidth}{
+\textbf{Scope Boundary (Explicit Non-Claims).}
+The model treats cryptographic breakage abstractly as transcript-collapsing loss of evidence soundness (Definition~6). It makes \emph{no claim} of a novel cryptanalytic attack, no cipher or signature scheme design proposal, no proof of distributed network consensus or finality, and no proof of physical or operational key-ceremony correctness.
+}}
+\end{center}
+
+\section{Relation to \emph{Authorization Across Epochs}}
+
+\emph{Authorization Across Epochs}~\cite{aae2026} develops an epoch-based authorization transition model with ordinary execution, renewal, and governed recovery. Its safety claims are proved under explicit executor and validation assumptions, in particular exact, stable evidence (Assumption~A4) and a trusted enforcement boundary that excludes attacks which forge validity outcomes.
+
+This paper studies the complementary failure mode: what happens at the moment that Assumption~A4's soundness premise stops holding because a cryptographic suite permits forgeries or transcript tampering. Conceptually, we treat cryptographic breakage as a regime transition that collapses the separating power of the validator. Technically, we reuse the base state signature $s = (e, P, b, D, B, C)$ and the principle that future behavior can become unrecoverable once a representation collapses distinctions that a later regime can observe. In particular, the companion paper's regime-evolution analysis (including its scoped reconstruction impossibility theorem and supplementary-information discussion) motivates our ``orthogonal anchor'' requirement (Theorem~3), while its conditional within-epoch progress characterization is the starting point for the safety--liveness dichotomy that hardens into the Collapse Wall after breakage.
+
+\section{Conclusion}
+
+Once a cryptographic suite loses evidence soundness in the strong transcript-collapsing sense, no deterministic executor acting on that suite's observation projection can simultaneously preserve genuine authority provenance and sustain ordinary execution or in-band succession. Raising quorum thresholds, rotating keys within the same broken suite, retaining single-suite fallback paths, or re-wrapping logs after break detection all fail to recover separation. Preserving long-lived authority across cryptographic transitions therefore demands proactive action prior to break time $t_b$: either migrating to an intact successor before $t_b$ (Order~A) or binding a transitively orthogonal conjunctive anchor ($\Sigma_0 \notin \cl(\Sigma_{\mathrm{aux}})$) without single-suite fallbacks.
+
+\begin{thebibliography}{9}
+
+\bibitem{aae2026}
+Don Michael Feeney, Jr.
+\newblock Authorization across epochs: Preserving authority through renewal and recovery.
+\newblock Preprint, version~1, December 2026. Dated December 21, 2026. ORCID: \texttt{0009-0003-1350-4160}.
+
+\bibitem{pq2026}
+Don Michael Feeney, Jr.
+\newblock Two-strand ledger--wallet pairing: Contextual post-quantum authorization, governed recovery, and mechanized SMT qualification without Bitcoin consensus changes.
+\newblock Manuscript V4.2. Version DOI: \texttt{10.5281/zenodo.25301291}, December 2026. Dated December 16, 2026. Formal baseline v1.7.1 (Phase~17C), supplementary computational qualification v1.8.0 (Phase~18). ORCID: \texttt{0009-0003-1350-4160}.
+
+\end{thebibliography}
+
+\end{document}

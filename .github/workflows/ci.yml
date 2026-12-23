@@ -1,0 +1,211 @@
+name: Collapse Wall V3 Verification & Hygiene
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  verify-qualification-suite:
+    name: Verify V2+V3 Qualification Suite (Ubuntu)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Cache Lean 4.19.0 (elan)
+        uses: actions/cache@v4
+        with:
+          path: ~/.elan
+          key: ${{ runner.os }}-elan-lean-4.19.0
+
+      - name: Install Lean 4.19.0 via elan
+        run: |
+          if [ ! -x "$HOME/.elan/bin/lean" ]; then
+            curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.19.0
+          fi
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/lean" --version
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install Python qualification dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install z3-solver==5.5.0 pytest==9.2.0 matplotlib==3.11.1
+
+      - name: Install Rust stable toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: collapse-wall-v3-qualification/v3-extensions/harness
+
+      - name: Ensure shasum, sha256sum, and zip tools are available
+        run: |
+          if ! command -v shasum >/dev/null 2>&1 || ! command -v zip >/dev/null 2>&1; then
+            sudo apt-get update && sudo apt-get install -y perl zip unzip
+          fi
+          command -v shasum
+          command -v sha256sum
+          command -v zip
+
+      - name: Package clean-room Zenodo archive for bundle verification
+        run: bash scripts/package_zenodo_zip.sh
+
+      - name: Run full V2 + V3 qualification suite
+        run: |
+          cd collapse-wall-v3-qualification
+          CW_V3_ZIP="$GITHUB_WORKSPACE/dist/collapse-wall-v3-qualification.zip" ./reproduce_v3.sh
+
+      - name: Verify SHA256SUMS (100% match, 0 missing, 0 unhashed)
+        run: |
+          python3 - collapse-wall-v3-qualification <<'PYEOF'
+          import hashlib
+          import sys
+          from pathlib import Path
+
+          root = Path(sys.argv[1])
+          manifest = root / "SHA256SUMS"
+          if not manifest.is_file():
+              raise SystemExit("SHA256SUMS missing")
+
+          expected = {}
+          for line in manifest.read_text(encoding="utf-8").splitlines():
+              stripped = line.strip()
+              if not stripped:
+                  continue
+              digest, rel = stripped.split("  ", 1)
+              expected[rel] = digest
+
+          actual = {}
+          for p in sorted(root.rglob("*")):
+              if not p.is_file():
+                  continue
+              rel = p.relative_to(root).as_posix()
+              if rel == "SHA256SUMS":
+                  continue
+              actual[rel] = hashlib.sha256(p.read_bytes()).hexdigest()
+
+          missing = sorted(set(expected) - set(actual))
+          extra = sorted(set(actual) - set(expected))
+          mismatched = sorted(k for k in expected if actual.get(k) != expected[k])
+
+          if missing or extra or mismatched:
+              print(f"Missing hashed files: {missing}", file=sys.stderr)
+              print(f"Unhashed extra files: {extra}", file=sys.stderr)
+              print(f"Checksum mismatches: {mismatched}", file=sys.stderr)
+              raise SystemExit(1)
+
+          print(f"Verified {len(actual)}/{len(expected)} SHA256SUMS entries: 0 missing, 0 unhashed, 0 mismatched.")
+          PYEOF
+
+  repo-hygiene-and-metadata:
+    name: Repository Hygiene, Metadata & Packaging
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install PyYAML for CITATION.cff validation
+        run: python -m pip install --upgrade pip pyyaml
+
+      - name: Validate .zenodo.json, CITATION.cff, and PDF integrity
+        run: |
+          python3 - <<'PYEOF'
+          import hashlib
+          import json
+          from pathlib import Path
+          import yaml
+
+          zenodo = json.loads(Path(".zenodo.json").read_text(encoding="utf-8"))
+          for key in ("title", "upload_type", "publication_type", "version", "publication_date", "creators", "license", "related_identifiers"):
+              assert key in zenodo and zenodo[key], f"Missing/empty .zenodo.json field: {key}"
+          assert zenodo["version"] == "3.0.0"
+          assert zenodo["license"] == "CC-BY-4.0"
+
+          cff = yaml.safe_load(Path("CITATION.cff").read_text(encoding="utf-8"))
+          for key in ("cff-version", "title", "version", "authors"):
+              assert key in cff and cff[key], f"Missing/empty CITATION.cff field: {key}"
+          assert cff["version"] == "3.0.0"
+
+          pdf_path = Path("The_Collapse_Wall_v3.0.pdf")
+          assert pdf_path.is_file(), "The_Collapse_Wall_v3.0.pdf missing"
+          header = pdf_path.read_bytes()[:5]
+          assert header == b"%PDF-", f"Invalid PDF header: {header!r}"
+          pdf_sha = hashlib.sha256(pdf_path.read_bytes()).hexdigest()
+          print(f".zenodo.json OK, CITATION.cff OK, PDF header OK (SHA-256: {pdf_sha})")
+          PYEOF
+
+      - name: Verify all local Markdown links and image paths in README.md and POST_AUDIT_RESOLUTION.md
+        run: |
+          python3 - <<'PYEOF'
+          import re
+          from pathlib import Path
+
+          link_re = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
+          for doc in (Path("README.md"), Path("POST_AUDIT_RESOLUTION.md")):
+              text = doc.read_text(encoding="utf-8")
+              checked = 0
+              for raw_target in link_re.findall(text):
+                  target = raw_target.strip().split()[0]
+                  if target.startswith(("http://", "https://", "mailto:", "#")):
+                      continue
+                  target_path = Path(target.split("#", 1)[0])
+                  assert target_path.exists(), f"Broken local link in {doc}: {raw_target}"
+                  checked += 1
+              print(f"Verified {checked} local links/images in {doc}.")
+          PYEOF
+
+      - name: Scan all tracked text files for hardcoded local machine paths
+        run: |
+          python3 - <<'PYEOF'
+          import re
+          import subprocess
+          from pathlib import Path
+
+          patterns = [
+              re.compile("/" + "Users/" + r"[A-Za-z0-9._-]+"),
+              re.compile("/" + "home/" + r"don[A-Za-z0-9._-]*"),
+              re.compile("/" + "home/" + r"[A-Za-z0-9._-]+"),
+              re.compile("Dons-" + "MacBook" + r"[A-Za-z0-9._-]*"),
+              re.compile(r"[A-Za-z]:\\\\" + "Users\\\\" + r"[A-Za-z0-9._-]+"),
+          ]
+          exts = {".md", ".json", ".py", ".lean", ".rs", ".sh", ".yml", ".yaml", ".cff", ".tex", ".toml", ".txt"}
+          tracked = subprocess.check_output(["git", "ls-files"], text=True).splitlines()
+
+          leaks = []
+          for rel in tracked:
+              p = Path(rel)
+              if p.suffix not in exts:
+                  continue
+              text = p.read_bytes().decode("utf-8", errors="ignore")
+              for pat in patterns:
+                  m = pat.search(text)
+                  if m:
+                      leaks.append((rel, m.group(0)))
+
+          assert not leaks, f"Hardcoded local machine paths detected: {leaks}"
+          print(f"Scanned {len(tracked)} tracked paths: 0 hardcoded local machine paths found.")
+          PYEOF
+
+      - name: Ensure zip/unzip/shasum are installed and test package_zenodo_zip.sh end-to-end
+        run: |
+          if ! command -v shasum >/dev/null 2>&1 || ! command -v zip >/dev/null 2>&1; then
+            sudo apt-get update && sudo apt-get install -y perl zip unzip
+          fi
+          bash scripts/package_zenodo_zip.sh
+          test -f dist/collapse-wall-v3-qualification.zip

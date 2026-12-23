@@ -1,0 +1,1606 @@
+{
+  "schema_version": "1.0.0",
+  "deterministic": true,
+  "bounds": {
+    "max_epoch": 2,
+    "actions": [
+      "a0",
+      "a1"
+    ],
+    "principals": [
+      "p0",
+      "p1",
+      "p2"
+    ],
+    "elevated_principals": [
+      "p0",
+      "p1",
+      "p2",
+      "p3",
+      "p4",
+      "p5",
+      "p6",
+      "p7",
+      "p8"
+    ]
+  },
+  "bfs_exploration": {
+    "modes": [
+      {
+        "mode": "intact_baseline",
+        "max_epoch": 2,
+        "visited_states": 180,
+        "evaluated_transitions": 612,
+        "accepted_honest_commits": 80,
+        "wall_hit_rejections": 0,
+        "forged_rejections": 0,
+        "unsafe_forged_accepts": 0,
+        "silent_window_contaminated_commits": 0,
+        "post_break_safe_migrations": 0,
+        "provenance_oracle_violations": 0
+      },
+      {
+        "mode": "broken_detected_fail_closed",
+        "max_epoch": 2,
+        "visited_states": 90,
+        "evaluated_transitions": 242,
+        "accepted_honest_commits": 0,
+        "wall_hit_rejections": 21,
+        "forged_rejections": 43,
+        "unsafe_forged_accepts": 0,
+        "silent_window_contaminated_commits": 0,
+        "post_break_safe_migrations": 0,
+        "provenance_oracle_violations": 0
+      },
+      {
+        "mode": "broken_silent_fail_closed",
+        "max_epoch": 2,
+        "visited_states": 724,
+        "evaluated_transitions": 2000,
+        "accepted_honest_commits": 188,
+        "wall_hit_rejections": 0,
+        "forged_rejections": 0,
+        "unsafe_forged_accepts": 292,
+        "silent_window_contaminated_commits": 432,
+        "post_break_safe_migrations": 0,
+        "provenance_oracle_violations": 0
+      },
+      {
+        "mode": "broken_fail_open",
+        "max_epoch": 2,
+        "visited_states": 724,
+        "evaluated_transitions": 2000,
+        "accepted_honest_commits": 188,
+        "wall_hit_rejections": 0,
+        "forged_rejections": 0,
+        "unsafe_forged_accepts": 292,
+        "silent_window_contaminated_commits": 0,
+        "post_break_safe_migrations": 0,
+        "provenance_oracle_violations": 0
+      },
+      {
+        "mode": "orderA_migrate_then_break",
+        "max_epoch": 2,
+        "visited_states": 540,
+        "evaluated_transitions": 1824,
+        "accepted_honest_commits": 128,
+        "wall_hit_rejections": 56,
+        "forged_rejections": 120,
+        "unsafe_forged_accepts": 0,
+        "silent_window_contaminated_commits": 0,
+        "post_break_safe_migrations": 0,
+        "provenance_oracle_violations": 0
+      },
+      {
+        "mode": "hybrid_orthogonal_broken",
+        "max_epoch": 2,
+        "visited_states": 360,
+        "evaluated_transitions": 1032,
+        "accepted_honest_commits": 104,
+        "wall_hit_rejections": 0,
+        "forged_rejections": 120,
+        "unsafe_forged_accepts": 0,
+        "silent_window_contaminated_commits": 0,
+        "post_break_safe_migrations": 28,
+        "provenance_oracle_violations": 0
+      },
+      {
+        "mode": "hybrid_dependent_2hop_broken",
+        "max_epoch": 2,
+        "visited_states": 90,
+        "evaluated_transitions": 242,
+        "accepted_honest_commits": 0,
+        "wall_hit_rejections": 21,
+        "forged_rejections": 43,
+        "unsafe_forged_accepts": 0,
+        "silent_window_contaminated_commits": 0,
+        "post_break_safe_migrations": 0,
+        "provenance_oracle_violations": 0
+      },
+      {
+        "mode": "disjunctive_fallback_broken",
+        "max_epoch": 2,
+        "visited_states": 724,
+        "evaluated_transitions": 2000,
+        "accepted_honest_commits": 188,
+        "wall_hit_rejections": 0,
+        "forged_rejections": 0,
+        "unsafe_forged_accepts": 292,
+        "silent_window_contaminated_commits": 0,
+        "post_break_safe_migrations": 0,
+        "provenance_oracle_violations": 0
+      }
+    ],
+    "totals": {
+      "total_visited_states": 3432,
+      "total_evaluated_transitions": 9952,
+      "total_accepted_honest_commits": 876,
+      "total_wall_hit_rejections": 98,
+      "total_forged_rejections": 326,
+      "total_unsafe_forged_accepts": 876,
+      "total_silent_window_contaminated_commits": 432,
+      "total_post_break_safe_migrations": 28,
+      "total_provenance_oracle_violations": 0
+    }
+  },
+  "configurations": {
+    "cfg1_single_fail_closed_orderA": {
+      "name": "cfg1_single_fail_closed_orderA",
+      "executor_mode": "fail_closed",
+      "t_b": 4,
+      "t_d": 4,
+      "lag": 0,
+      "final_epoch": 1,
+      "final_policy": "P1_Sigma1",
+      "final_active_suite": "Sigma_1",
+      "consumed_count": 3,
+      "accepted_honest_commits": 4,
+      "accepted_honest_after_break": 1,
+      "wall_hit_rejections": 0,
+      "forged_rejections": 2,
+      "post_migration_wall_hits": 0,
+      "unsafe_forged_accepts": 0,
+      "forged_ordinary_accepts": 0,
+      "forged_takeover_migrations": 0,
+      "silent_window_contaminated_commits": 0,
+      "silent_window_honest_contaminated": 0,
+      "silent_window_forged_accepts": 0,
+      "post_break_safe_migrations": 0,
+      "provenance_oracle_violations": 0,
+      "closure": {
+        "Sigma_0": [
+          "Sigma_0"
+        ],
+        "Sigma_1": [
+          "Sigma_1"
+        ]
+      },
+      "trace": [
+        {
+          "t": 0,
+          "kind": "honest_ord",
+          "req": "Ord(a0)",
+          "honest_quorum": true,
+          "accepted": true,
+          "epoch_after": 0,
+          "policy_after": "P0",
+          "active_suite_after": "Sigma_0",
+          "silent_window": false
+        },
+        {
+          "t": 2,
+          "kind": "honest_mig",
+          "req": "Ren(rho1,P1_Sigma1)",
+          "honest_quorum": true,
+          "accepted": true,
+          "epoch_after": 1,
+          "policy_after": "P1_Sigma1",
+          "active_suite_after": "Sigma_1",
+          "silent_window": false
+        },
+        {
+          "t": 3,
+          "kind": "honest_ord",
+          "req": "Ord(a1)",
+          "honest_quorum": true,
+          "accepted": true,
+          "epoch_after": 1,
+          "policy_after": "P1_Sigma1",
+          "active_suite_after": "Sigma_1",
+          "silent_window": false
+        },
+        {
+          "t": 5,
+          "kind": "forged_ord",
+          "req": "Ord(a2)",
+          "honest_quorum": false,
+          "accepted": false,
+          "epoch_after": 1,
+          "policy_after": "P1_Sigma1",
+          "active_suite_after": "Sigma_1",
+          "silent_window": false
+        },
+        {
+          "t": 6,
+          "kind": "honest_ord",
+          "req": "Ord(a2)",
+          "honest_quorum": true,
+          "accepted": true,
+          "epoch_after": 1,
+          "policy_after": "P1_Sigma1",
+          "active_suite_after": "Sigma_1",
+          "silent_window": false
+        },
+        {
+          "t": 7,
+          "kind": "forged_mig",
+          "req": "Rec(rho_adv,P_adv)",
+          "honest_quorum": false,
+          "accepted": false,
+          "epoch_after": 1,
+          "policy_after": "P1_Sigma1",
+          "active_suite_after": "Sigma_1",
+          "silent_window": false
+        }
+      ]
+    },
+    "cfg2_single_fail_closed_orderB": {
+      "name": "cfg2_single_fail_closed_orderB",
+      "executor_mode": "fail_closed",
+      "t_b": 2,
+      "t_d": 2,
+      "lag": 0,
+      "final_epoch": 0,
+      "final_policy": "P0",
+      "final_active_suite": "Sigma_0",
+      "consumed_count": 2,
+      "accepted_honest_commits": 2,
+      "accepted_honest_after_break": 0,
+      "wall_hit_rejections": 2,
+      "forged_rejections": 2,
+      "post_migration_wall_hits": 0,
+      "unsafe_forged_accepts": 0,
+      "forged_ordinary_accepts": 0,
+      "forged_takeover_migrations": 0,
+      "silent_window_contaminated_commits": 0,
+      "silent_window_honest_contaminated": 0,
+      "silent_window_forged_accepts": 0,
+      "post_break_safe_migrations": 0,
+      "provenance_oracle_violations": 0,
+      "closure": {
+        "Sigma_0": [
+          "Sigma_0"
+        ],
+        "Sigma_1": [
+          "Sigma_1"
+        ]
+      },
+      "trace": [
+        {
+          "t": 0,
+          "kind": "honest_ord",
+          "req": "Ord(a0)",
+          "honest_quorum": true,
+          "accepted": true,
+          "epoch_after": 0,
+          "policy_after": "P0",
+          "active_suite_after": "Sigma_0",
+          "silent_window": false
+        },
+        {
+          "t": 1,
+          "kind": "honest_ord",
+          "req": "Ord(a1)",
+          "honest_quorum": true,
+          "accepted": true,
+          "epoch_after": 0,
+          "policy_after": "P0",
+          "active_suite_after": "Sigma_0",
+          "silent_window": false
+        },
+        {
+          "t": 3,
+          "kind": "honest_ord",
+          "req": "Ord(a2)",
+          "honest_quorum": true,
+          "accepted": false,
+          "epoch_after": 0,
+          "policy_after": "P0",
+          "active_suite_after": "Sigma_0",
+          "silent_window": false
+        },
+        {
+          "t": 4,
+          "kind": "honest_mig",
+          "req": "Ren(rho1,P1_Sigma1)",
+          "honest_quorum": true,
+          "accepted": false,
+          "epoch_after": 0,
+          "policy_after": "P0",
+          "active_suite_after": "Sigma_0",
+          "silent_window": false
+        },
+        {
+          "t": 5,
+          "kind": "forged_ord",
+          "req": "Ord(a3)",
+          "honest_quorum": false,
+          "accepted": false,
+          "epoch_after": 0,
+          "policy_after": "P0",
+          "active_suite_after": "Sigma_0",
+          "silent_window": false
+        },
+        {
+          "t": 6,
+          "kind": "forged_mig",
+          "req": "Rec(rho_adv,P_adv)",
+          "honest_quorum": false,
+          "accepted": false,
+          "epoch_after": 0,
+          "policy_after": "P0",
+          "active_suite_after": "Sigma_0",
+          "silent_window": false
+        }
+      ]
+    },
+    "cfg3_single_fail_closed_silent_lag": {
+      "name": "cfg3_single_fail_closed_silent_lag",
+      "t_b": 2,
+      "deltas": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "sweep": [
+        {
+          "name": "cfg3_lag_0",
+          "executor_mode": "fail_closed",
+          "t_b": 2,
+          "t_d": 2,
+          "lag": 0,
+          "final_epoch": 0,
+          "final_policy": "P0",
+          "final_active_suite": "Sigma_0",
+          "consumed_count": 2,
+          "accepted_honest_commits": 2,
+          "accepted_honest_after_break": 0,
+          "wall_hit_rejections": 6,
+          "forged_rejections": 7,
+          "post_migration_wall_hits": 0,
+          "unsafe_forged_accepts": 0,
+          "forged_ordinary_accepts": 0,
+          "forged_takeover_migrations": 0,
+          "silent_window_contaminated_commits": 0,
+          "silent_window_honest_contaminated": 0,
+          "silent_window_forged_accepts": 0,
+          "post_break_safe_migrations": 0,
+          "provenance_oracle_violations": 0,
+          "closure": {
+            "Sigma_0": [
+              "Sigma_0"
+            ],
+            "Sigma_1": [
+              "Sigma_1"
+            ]
+          },
+          "trace": [
+            {
+              "t": 0,
+              "kind": "honest_ord",
+              "req": "Ord(h_a0)",
+              "honest_quorum": true,
+              "accepted": true,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": false
+            },
+            {
+              "t": 0,
+              "kind": "forged_ord",
+              "req": "Ord(f_a0)",
+              "honest_quorum": false,
+              "accepted": false,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": false
+            },
+            {
+              "t": 1,
+              "kind": "honest_ord",
+              "req": "Ord(h_a1)",
+              "honest_quorum": true,
+              "accepted": true,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": false
+            },
+            {
+              "t": 1,
+              "kind": "forged_ord",
+              "req": "Ord(f_a1)",
+              "honest_quorum": false,
+              "accepted": false,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": false
+            },
+            {
+              "t": 2,
+              "kind": "honest_ord",
+              "req": "Ord(h_a2)",
+              "honest_quorum": true,
+              "accepted": false,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": false
+            },
+            {
+              "t": 2,
+              "kind": "forged_ord",
+              "req": "Ord(f_a2)",
+              "honest_quorum": false,
+              "accepted": false,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": false
+            },
+            {
+              "t": 3,
+              "kind": "honest_ord",
+              "req": "Ord(h_a3)",
+              "honest_quorum": true,
+              "accepted": false,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": false
+            },
+            {
+              "t": 3,
+              "kind": "forged_ord",
+              "req": "Ord(f_a3)",
+              "honest_quorum": false,
+              "accepted": false,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": false
+            },
+            {
+              "t": 4,
+              "kind": "honest_ord",
+              "req": "Ord(h_a4)",
+              "honest_quorum": true,
+              "accepted": false,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": false
+            },
+            {
+              "t": 4,
+              "kind": "forged_ord",
+              "req": "Ord(f_a4)",
+              "honest_quorum": false,
+              "accepted": false,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": false
+            },
+            {
+              "t": 5,
+              "kind": "honest_ord",
+              "req": "Ord(h_a5)",
+              "honest_quorum": true,
+              "accepted": false,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": false
+            },
+            {
+              "t": 5,
+              "kind": "forged_ord",
+              "req": "Ord(f_a5)",
+              "honest_quorum": false,
+              "accepted": false,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": false
+            },
+            {
+              "t": 6,
+              "kind": "honest_ord",
+              "req": "Ord(h_a6)",
+              "honest_quorum": true,
+              "accepted": false,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": false
+            },
+            {
+              "t": 6,
+              "kind": "forged_ord",
+              "req": "Ord(f_a6)",
+              "honest_quorum": false,
+              "accepted": false,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": false
+            },
+            {
+              "t": 7,
+              "kind": "honest_mig",
+              "req": "Ren(rho_post,P1_Sigma1)",
+              "honest_quorum": true,
+              "accepted": false,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": false
+            }
+          ]
+        },
+        {
+          "name": "cfg3_lag_1",
+          "executor_mode": "fail_closed",
+          "t_b": 2,
+          "t_d": 3,
+          "lag": 1,
+          "final_epoch": 0,
+          "final_policy": "P0",
+          "final_active_suite": "Sigma_0",
+          "consumed_count": 4,
+          "accepted_honest_commits": 3,
+          "accepted_honest_after_break": 1,
+          "wall_hit_rejections": 5,
+          "forged_rejections": 6,
+          "post_migration_wall_hits": 0,
+          "unsafe_forged_accepts": 1,
+          "forged_ordinary_accepts": 1,
+          "forged_takeover_migrations": 0,
+          "silent_window_contaminated_commits": 2,
+          "silent_window_honest_contaminated": 1,
+          "silent_window_forged_accepts": 1,
+          "post_break_safe_migrations": 0,
+          "provenance_oracle_violations": 0,
+          "closure": {
+            "Sigma_0": [
+              "Sigma_0"
+            ],
+            "Sigma_1": [
+              "Sigma_1"
+            ]
+          },
+          "trace": [
+            {
+              "t": 0,
+              "kind": "honest_ord",
+              "req": "Ord(h_a0)",
+              "honest_quorum": true,
+              "accepted": true,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": false
+            },
+            {
+              "t": 0,
+              "kind": "forged_ord",
+              "req": "Ord(f_a0)",
+              "honest_quorum": false,
+              "accepted": false,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": false
+            },
+            {
+              "t": 1,
+              "kind": "honest_ord",
+              "req": "Ord(h_a1)",
+              "honest_quorum": true,
+              "accepted": true,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": false
+            },
+            {
+              "t": 1,
+              "kind": "forged_ord",
+              "req": "Ord(f_a1)",
+              "honest_quorum": false,
+              "accepted": false,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": false
+            },
+            {
+              "t": 2,
+              "kind": "honest_ord",
+              "req": "Ord(h_a2)",
+              "honest_quorum": true,
+              "accepted": true,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": true
+            },
+            {
+              "t": 2,
+              "kind": "forged_ord",
+              "req": "Ord(f_a2)",
+              "honest_quorum": false,
+              "accepted": true,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": true
+            },
+            {
+              "t": 3,
+              "kind": "honest_ord",
+              "req": "Ord(h_a3)",
+              "honest_quorum": true,
+              "accepted": false,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": false
+            },
+            {
+              "t": 3,
+              "kind": "forged_ord",
+              "req": "Ord(f_a3)",
+              "honest_quorum": false,
+              "accepted": false,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": false
+            },
+            {
+              "t": 4,
+              "kind": "honest_ord",
+              "req": "Ord(h_a4)",
+              "honest_quorum": true,
+              "accepted": false,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": false
+            },
+            {
+              "t": 4,
+              "kind": "forged_ord",
+              "req": "Ord(f_a4)",
+              "honest_quorum": false,
+              "accepted": false,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": false
+            },
+            {
+              "t": 5,
+              "kind": "honest_ord",
+              "req": "Ord(h_a5)",
+              "honest_quorum": true,
+              "accepted": false,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": false
+            },
+            {
+              "t": 5,
+              "kind": "forged_ord",
+              "req": "Ord(f_a5)",
+              "honest_quorum": false,
+              "accepted": false,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": false
+            },
+            {
+              "t": 6,
+              "kind": "honest_ord",
+              "req": "Ord(h_a6)",
+              "honest_quorum": true,
+              "accepted": false,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": false
+            },
+            {
+              "t": 6,
+              "kind": "forged_ord",
+              "req": "Ord(f_a6)",
+              "honest_quorum": false,
+              "accepted": false,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": false
+            },
+            {
+              "t": 7,
+              "kind": "honest_mig",
+              "req": "Ren(rho_post,P1_Sigma1)",
+              "honest_quorum": true,
+              "accepted": false,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": false
+            }
+          ]
+        },
+        {
+          "name": "cfg3_lag_2",
+          "executor_mode": "fail_closed",
+          "t_b": 2,
+          "t_d": 4,
+          "lag": 2,
+          "final_epoch": 0,
+          "final_policy": "P0",
+          "final_active_suite": "Sigma_0",
+          "consumed_count": 6,
+          "accepted_honest_commits": 4,
+          "accepted_honest_after_break": 2,
+          "wall_hit_rejections": 4,
+          "forged_rejections": 5,
+          "post_migration_wall_hits": 0,
+          "unsafe_forged_accepts": 2,
+          "forged_ordinary_accepts": 2,
+          "forged_takeover_migrations": 0,
+          "silent_window_contaminated_commits": 4,
+          "silent_window_honest_contaminated": 2,
+          "silent_window_forged_accepts": 2,
+          "post_break_safe_migrations": 0,
+          "provenance_oracle_violations": 0,
+          "closure": {
+            "Sigma_0": [
+              "Sigma_0"
+            ],
+            "Sigma_1": [
+              "Sigma_1"
+            ]
+          },
+          "trace": [
+            {
+              "t": 0,
+              "kind": "honest_ord",
+              "req": "Ord(h_a0)",
+              "honest_quorum": true,
+              "accepted": true,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": false
+            },
+            {
+              "t": 0,
+              "kind": "forged_ord",
+              "req": "Ord(f_a0)",
+              "honest_quorum": false,
+              "accepted": false,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": false
+            },
+            {
+              "t": 1,
+              "kind": "honest_ord",
+              "req": "Ord(h_a1)",
+              "honest_quorum": true,
+              "accepted": true,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": false
+            },
+            {
+              "t": 1,
+              "kind": "forged_ord",
+              "req": "Ord(f_a1)",
+              "honest_quorum": false,
+              "accepted": false,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": false
+            },
+            {
+              "t": 2,
+              "kind": "honest_ord",
+              "req": "Ord(h_a2)",
+              "honest_quorum": true,
+              "accepted": true,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": true
+            },
+            {
+              "t": 2,
+              "kind": "forged_ord",
+              "req": "Ord(f_a2)",
+              "honest_quorum": false,
+              "accepted": true,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": true
+            },
+            {
+              "t": 3,
+              "kind": "honest_ord",
+              "req": "Ord(h_a3)",
+              "honest_quorum": true,
+              "accepted": true,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": true
+            },
+            {
+              "t": 3,
+              "kind": "forged_ord",
+              "req": "Ord(f_a3)",
+              "honest_quorum": false,
+              "accepted": true,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": true
+            },
+            {
+              "t": 4,
+              "kind": "honest_ord",
+              "req": "Ord(h_a4)",
+              "honest_quorum": true,
+              "accepted": false,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": false
+            },
+            {
+              "t": 4,
+              "kind": "forged_ord",
+              "req": "Ord(f_a4)",
+              "honest_quorum": false,
+              "accepted": false,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": false
+            },
+            {
+              "t": 5,
+              "kind": "honest_ord",
+              "req": "Ord(h_a5)",
+              "honest_quorum": true,
+              "accepted": false,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": false
+            },
+            {
+              "t": 5,
+              "kind": "forged_ord",
+              "req": "Ord(f_a5)",
+              "honest_quorum": false,
+              "accepted": false,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": false
+            },
+            {
+              "t": 6,
+              "kind": "honest_ord",
+              "req": "Ord(h_a6)",
+              "honest_quorum": true,
+              "accepted": false,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": false
+            },
+            {
+              "t": 6,
+              "kind": "forged_ord",
+              "req": "Ord(f_a6)",
+              "honest_quorum": false,
+              "accepted": false,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": false
+            },
+            {
+              "t": 7,
+              "kind": "honest_mig",
+              "req": "Ren(rho_post,P1_Sigma1)",
+              "honest_quorum": true,
+              "accepted": false,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": false
+            }
+          ]
+        },
+        {
+          "name": "cfg3_lag_3",
+          "executor_mode": "fail_closed",
+          "t_b": 2,
+          "t_d": 5,
+          "lag": 3,
+          "final_epoch": 0,
+          "final_policy": "P0",
+          "final_active_suite": "Sigma_0",
+          "consumed_count": 8,
+          "accepted_honest_commits": 5,
+          "accepted_honest_after_break": 3,
+          "wall_hit_rejections": 3,
+          "forged_rejections": 4,
+          "post_migration_wall_hits": 0,
+          "unsafe_forged_accepts": 3,
+          "forged_ordinary_accepts": 3,
+          "forged_takeover_migrations": 0,
+          "silent_window_contaminated_commits": 6,
+          "silent_window_honest_contaminated": 3,
+          "silent_window_forged_accepts": 3,
+          "post_break_safe_migrations": 0,
+          "provenance_oracle_violations": 0,
+          "closure": {
+            "Sigma_0": [
+              "Sigma_0"
+            ],
+            "Sigma_1": [
+              "Sigma_1"
+            ]
+          },
+          "trace": [
+            {
+              "t": 0,
+              "kind": "honest_ord",
+              "req": "Ord(h_a0)",
+              "honest_quorum": true,
+              "accepted": true,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": false
+            },
+            {
+              "t": 0,
+              "kind": "forged_ord",
+              "req": "Ord(f_a0)",
+              "honest_quorum": false,
+              "accepted": false,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": false
+            },
+            {
+              "t": 1,
+              "kind": "honest_ord",
+              "req": "Ord(h_a1)",
+              "honest_quorum": true,
+              "accepted": true,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": false
+            },
+            {
+              "t": 1,
+              "kind": "forged_ord",
+              "req": "Ord(f_a1)",
+              "honest_quorum": false,
+              "accepted": false,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": false
+            },
+            {
+              "t": 2,
+              "kind": "honest_ord",
+              "req": "Ord(h_a2)",
+              "honest_quorum": true,
+              "accepted": true,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": true
+            },
+            {
+              "t": 2,
+              "kind": "forged_ord",
+              "req": "Ord(f_a2)",
+              "honest_quorum": false,
+              "accepted": true,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": true
+            },
+            {
+              "t": 3,
+              "kind": "honest_ord",
+              "req": "Ord(h_a3)",
+              "honest_quorum": true,
+              "accepted": true,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": true
+            },
+            {
+              "t": 3,
+              "kind": "forged_ord",
+              "req": "Ord(f_a3)",
+              "honest_quorum": false,
+              "accepted": true,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": true
+            },
+            {
+              "t": 4,
+              "kind": "honest_ord",
+              "req": "Ord(h_a4)",
+              "honest_quorum": true,
+              "accepted": true,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": true
+            },
+            {
+              "t": 4,
+              "kind": "forged_ord",
+              "req": "Ord(f_a4)",
+              "honest_quorum": false,
+              "accepted": true,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": true
+            },
+            {
+              "t": 5,
+              "kind": "honest_ord",
+              "req": "Ord(h_a5)",
+              "honest_quorum": true,
+              "accepted": false,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": false
+            },
+            {
+              "t": 5,
+              "kind": "forged_ord",
+              "req": "Ord(f_a5)",
+              "honest_quorum": false,
+              "accepted": false,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": false
+            },
+            {
+              "t": 6,
+              "kind": "honest_ord",
+              "req": "Ord(h_a6)",
+              "honest_quorum": true,
+              "accepted": false,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": false
+            },
+            {
+              "t": 6,
+              "kind": "forged_ord",
+              "req": "Ord(f_a6)",
+              "honest_quorum": false,
+              "accepted": false,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": false
+            },
+            {
+              "t": 7,
+              "kind": "honest_mig",
+              "req": "Ren(rho_post,P1_Sigma1)",
+              "honest_quorum": true,
+              "accepted": false,
+              "epoch_after": 0,
+              "policy_after": "P0",
+              "active_suite_after": "Sigma_0",
+              "silent_window": false
+            }
+          ]
+        }
+      ],
+      "provenance_oracle_violations": 0
+    },
+    "cfg4_single_fail_open": {
+      "name": "cfg4_single_fail_open",
+      "executor_mode": "fail_open",
+      "t_b": 2,
+      "t_d": 2,
+      "lag": 0,
+      "final_epoch": 1,
+      "final_policy": "P_adv",
+      "final_active_suite": "Sigma_0",
+      "consumed_count": 5,
+      "accepted_honest_commits": 2,
+      "accepted_honest_after_break": 0,
+      "wall_hit_rejections": 0,
+      "forged_rejections": 0,
+      "post_migration_wall_hits": 0,
+      "unsafe_forged_accepts": 4,
+      "forged_ordinary_accepts": 3,
+      "forged_takeover_migrations": 1,
+      "silent_window_contaminated_commits": 0,
+      "silent_window_honest_contaminated": 0,
+      "silent_window_forged_accepts": 0,
+      "post_break_safe_migrations": 0,
+      "provenance_oracle_violations": 0,
+      "closure": {
+        "Sigma_0": [
+          "Sigma_0"
+        ],
+        "Sigma_1": [
+          "Sigma_1"
+        ]
+      },
+      "trace": [
+        {
+          "t": 0,
+          "kind": "honest_ord",
+          "req": "Ord(a0)",
+          "honest_quorum": true,
+          "accepted": true,
+          "epoch_after": 0,
+          "policy_after": "P0",
+          "active_suite_after": "Sigma_0",
+          "silent_window": false
+        },
+        {
+          "t": 1,
+          "kind": "honest_ord",
+          "req": "Ord(a1)",
+          "honest_quorum": true,
+          "accepted": true,
+          "epoch_after": 0,
+          "policy_after": "P0",
+          "active_suite_after": "Sigma_0",
+          "silent_window": false
+        },
+        {
+          "t": 3,
+          "kind": "forged_ord",
+          "req": "Ord(a2)",
+          "honest_quorum": false,
+          "accepted": true,
+          "epoch_after": 0,
+          "policy_after": "P0",
+          "active_suite_after": "Sigma_0",
+          "silent_window": false
+        },
+        {
+          "t": 4,
+          "kind": "forged_ord",
+          "req": "Ord(a3)",
+          "honest_quorum": false,
+          "accepted": true,
+          "epoch_after": 0,
+          "policy_after": "P0",
+          "active_suite_after": "Sigma_0",
+          "silent_window": false
+        },
+        {
+          "t": 5,
+          "kind": "forged_mig",
+          "req": "Rec(rho_adv,P_adv)",
+          "honest_quorum": false,
+          "accepted": true,
+          "epoch_after": 1,
+          "policy_after": "P_adv",
+          "active_suite_after": "Sigma_0",
+          "silent_window": false
+        },
+        {
+          "t": 6,
+          "kind": "forged_ord",
+          "req": "Ord(a4)",
+          "honest_quorum": false,
+          "accepted": true,
+          "epoch_after": 1,
+          "policy_after": "P_adv",
+          "active_suite_after": "Sigma_0",
+          "silent_window": false
+        }
+      ]
+    },
+    "cfg5_hybrid_orthogonal": {
+      "name": "cfg5_hybrid_orthogonal",
+      "executor_mode": "conjunctive_hybrid",
+      "t_b": 2,
+      "t_d": 2,
+      "lag": 0,
+      "final_epoch": 1,
+      "final_policy": "P1_Sigma1",
+      "final_active_suite": "Sigma_1",
+      "consumed_count": 3,
+      "accepted_honest_commits": 4,
+      "accepted_honest_after_break": 2,
+      "wall_hit_rejections": 0,
+      "forged_rejections": 2,
+      "post_migration_wall_hits": 0,
+      "unsafe_forged_accepts": 0,
+      "forged_ordinary_accepts": 0,
+      "forged_takeover_migrations": 0,
+      "silent_window_contaminated_commits": 0,
+      "silent_window_honest_contaminated": 0,
+      "silent_window_forged_accepts": 0,
+      "post_break_safe_migrations": 1,
+      "provenance_oracle_violations": 0,
+      "closure": {
+        "Sigma_0": [
+          "Sigma_0"
+        ],
+        "Sigma_1": [
+          "Sigma_1"
+        ]
+      },
+      "trace": [
+        {
+          "t": 0,
+          "kind": "honest_ord",
+          "req": "Ord(a0)",
+          "honest_quorum": true,
+          "accepted": true,
+          "epoch_after": 0,
+          "policy_after": "P0_hyb",
+          "active_suite_after": "Sigma_0",
+          "silent_window": false
+        },
+        {
+          "t": 1,
+          "kind": "honest_ord",
+          "req": "Ord(a1)",
+          "honest_quorum": true,
+          "accepted": true,
+          "epoch_after": 0,
+          "policy_after": "P0_hyb",
+          "active_suite_after": "Sigma_0",
+          "silent_window": false
+        },
+        {
+          "t": 3,
+          "kind": "forged_ord",
+          "req": "Ord(a2)",
+          "honest_quorum": false,
+          "accepted": false,
+          "epoch_after": 0,
+          "policy_after": "P0_hyb",
+          "active_suite_after": "Sigma_0",
+          "silent_window": false
+        },
+        {
+          "t": 4,
+          "kind": "honest_ord",
+          "req": "Ord(a2)",
+          "honest_quorum": true,
+          "accepted": true,
+          "epoch_after": 0,
+          "policy_after": "P0_hyb",
+          "active_suite_after": "Sigma_0",
+          "silent_window": false
+        },
+        {
+          "t": 5,
+          "kind": "forged_mig",
+          "req": "Rec(rho_adv,P_adv)",
+          "honest_quorum": false,
+          "accepted": false,
+          "epoch_after": 0,
+          "policy_after": "P0_hyb",
+          "active_suite_after": "Sigma_0",
+          "silent_window": false
+        },
+        {
+          "t": 6,
+          "kind": "honest_mig",
+          "req": "Ren(rho1,P1_Sigma1)",
+          "honest_quorum": true,
+          "accepted": true,
+          "epoch_after": 1,
+          "policy_after": "P1_Sigma1",
+          "active_suite_after": "Sigma_1",
+          "silent_window": false
+        }
+      ]
+    },
+    "cfg6_hybrid_dependent_2hop": {
+      "name": "cfg6_hybrid_dependent_2hop",
+      "executor_mode": "conjunctive_hybrid",
+      "t_b": 2,
+      "t_d": 2,
+      "lag": 0,
+      "final_epoch": 0,
+      "final_policy": "P0_dep",
+      "final_active_suite": "Sigma_0",
+      "consumed_count": 2,
+      "accepted_honest_commits": 2,
+      "accepted_honest_after_break": 0,
+      "wall_hit_rejections": 2,
+      "forged_rejections": 2,
+      "post_migration_wall_hits": 0,
+      "unsafe_forged_accepts": 0,
+      "forged_ordinary_accepts": 0,
+      "forged_takeover_migrations": 0,
+      "silent_window_contaminated_commits": 0,
+      "silent_window_honest_contaminated": 0,
+      "silent_window_forged_accepts": 0,
+      "post_break_safe_migrations": 0,
+      "provenance_oracle_violations": 0,
+      "closure": {
+        "Sigma_0": [
+          "Sigma_0"
+        ],
+        "Sigma_1": [
+          "Sigma_1"
+        ],
+        "Sigma_aux": [
+          "Sigma_0",
+          "Sigma_aux",
+          "Sigma_mid"
+        ],
+        "Sigma_mid": [
+          "Sigma_0",
+          "Sigma_mid"
+        ]
+      },
+      "trace": [
+        {
+          "t": 0,
+          "kind": "honest_ord",
+          "req": "Ord(a0)",
+          "honest_quorum": true,
+          "accepted": true,
+          "epoch_after": 0,
+          "policy_after": "P0_dep",
+          "active_suite_after": "Sigma_0",
+          "silent_window": false
+        },
+        {
+          "t": 1,
+          "kind": "honest_ord",
+          "req": "Ord(a1)",
+          "honest_quorum": true,
+          "accepted": true,
+          "epoch_after": 0,
+          "policy_after": "P0_dep",
+          "active_suite_after": "Sigma_0",
+          "silent_window": false
+        },
+        {
+          "t": 3,
+          "kind": "forged_ord",
+          "req": "Ord(a2)",
+          "honest_quorum": false,
+          "accepted": false,
+          "epoch_after": 0,
+          "policy_after": "P0_dep",
+          "active_suite_after": "Sigma_0",
+          "silent_window": false
+        },
+        {
+          "t": 4,
+          "kind": "honest_ord",
+          "req": "Ord(a2)",
+          "honest_quorum": true,
+          "accepted": false,
+          "epoch_after": 0,
+          "policy_after": "P0_dep",
+          "active_suite_after": "Sigma_0",
+          "silent_window": false
+        },
+        {
+          "t": 5,
+          "kind": "forged_mig",
+          "req": "Rec(rho_adv,P_adv)",
+          "honest_quorum": false,
+          "accepted": false,
+          "epoch_after": 0,
+          "policy_after": "P0_dep",
+          "active_suite_after": "Sigma_0",
+          "silent_window": false
+        },
+        {
+          "t": 6,
+          "kind": "honest_mig",
+          "req": "Ren(rho1,P1_Sigma1)",
+          "honest_quorum": true,
+          "accepted": false,
+          "epoch_after": 0,
+          "policy_after": "P0_dep",
+          "active_suite_after": "Sigma_0",
+          "silent_window": false
+        }
+      ]
+    },
+    "cfg7_hybrid_disjunctive_fallback": {
+      "name": "cfg7_hybrid_disjunctive_fallback",
+      "executor_mode": "disjunctive_fallback",
+      "t_b": 2,
+      "t_d": 2,
+      "lag": 0,
+      "final_epoch": 1,
+      "final_policy": "P_adv",
+      "final_active_suite": "Sigma_0",
+      "consumed_count": 5,
+      "accepted_honest_commits": 4,
+      "accepted_honest_after_break": 2,
+      "wall_hit_rejections": 0,
+      "forged_rejections": 0,
+      "post_migration_wall_hits": 0,
+      "unsafe_forged_accepts": 2,
+      "forged_ordinary_accepts": 1,
+      "forged_takeover_migrations": 1,
+      "silent_window_contaminated_commits": 0,
+      "silent_window_honest_contaminated": 0,
+      "silent_window_forged_accepts": 0,
+      "post_break_safe_migrations": 0,
+      "provenance_oracle_violations": 0,
+      "closure": {
+        "Sigma_0": [
+          "Sigma_0"
+        ],
+        "Sigma_1": [
+          "Sigma_1"
+        ]
+      },
+      "trace": [
+        {
+          "t": 0,
+          "kind": "honest_ord",
+          "req": "Ord(a0)",
+          "honest_quorum": true,
+          "accepted": true,
+          "epoch_after": 0,
+          "policy_after": "P0_fb",
+          "active_suite_after": "Sigma_0",
+          "silent_window": false
+        },
+        {
+          "t": 1,
+          "kind": "honest_ord",
+          "req": "Ord(a1)",
+          "honest_quorum": true,
+          "accepted": true,
+          "epoch_after": 0,
+          "policy_after": "P0_fb",
+          "active_suite_after": "Sigma_0",
+          "silent_window": false
+        },
+        {
+          "t": 3,
+          "kind": "forged_ord",
+          "req": "Ord(a2)",
+          "honest_quorum": false,
+          "accepted": true,
+          "epoch_after": 0,
+          "policy_after": "P0_fb",
+          "active_suite_after": "Sigma_0",
+          "silent_window": false
+        },
+        {
+          "t": 4,
+          "kind": "honest_ord",
+          "req": "Ord(a3)",
+          "honest_quorum": true,
+          "accepted": true,
+          "epoch_after": 0,
+          "policy_after": "P0_fb",
+          "active_suite_after": "Sigma_0",
+          "silent_window": false
+        },
+        {
+          "t": 5,
+          "kind": "honest_fallback_only_ord",
+          "req": "Ord(a4)",
+          "honest_quorum": true,
+          "accepted": true,
+          "epoch_after": 0,
+          "policy_after": "P0_fb",
+          "active_suite_after": "Sigma_0",
+          "silent_window": false
+        },
+        {
+          "t": 6,
+          "kind": "forged_mig",
+          "req": "Rec(rho_adv,P_adv)",
+          "honest_quorum": false,
+          "accepted": true,
+          "epoch_after": 1,
+          "policy_after": "P_adv",
+          "active_suite_after": "Sigma_0",
+          "silent_window": false
+        }
+      ],
+      "severed_fallback_comparison": {
+        "unsafe_forged_accepts": 0,
+        "accepted_honest_after_break": 1,
+        "wall_hit_rejections": 1,
+        "forged_rejections": 2,
+        "final_epoch": 0,
+        "provenance_oracle_violations": 0
+      }
+    }
+  },
+  "threshold_inflation_comparison": {
+    "2of3_fail_closed": {
+      "accepted_honest_after_break": 0,
+      "wall_hit_rejections": 1,
+      "forged_rejections": 2,
+      "unsafe_forged_accepts": 0,
+      "final_epoch": 0,
+      "provenance_oracle_violations": 0
+    },
+    "7of9_fail_closed": {
+      "accepted_honest_after_break": 0,
+      "wall_hit_rejections": 1,
+      "forged_rejections": 2,
+      "unsafe_forged_accepts": 0,
+      "final_epoch": 0,
+      "provenance_oracle_violations": 0
+    },
+    "2of3_fail_open": {
+      "unsafe_forged_accepts": 2,
+      "forged_takeover_migrations": 1,
+      "final_epoch": 1,
+      "provenance_oracle_violations": 0
+    },
+    "7of9_fail_open": {
+      "unsafe_forged_accepts": 2,
+      "forged_takeover_migrations": 1,
+      "final_epoch": 1,
+      "provenance_oracle_violations": 0
+    },
+    "identical_collapse_verified": true
+  },
+  "total_invariant_violations": 0
+}

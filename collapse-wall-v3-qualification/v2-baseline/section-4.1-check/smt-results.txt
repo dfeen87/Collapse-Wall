@@ -1,0 +1,15 @@
+Z3 version: 5.5.0
+safe iff A subset O minus OF: unsat
+O minus OF is safe: unsat
+safe reachable acceptance bounded by R minus OF: unsat
+maximum reachable set is realized by STAR: unsat
+instance characterization for STAR: unsat
+safe accepted instances lie in Bmax: unsat
+honest service bound: unsat
+honest service maximum realized by STAR: unsat
+under U=H union F, reachable maximum equals OH minus OF: unsat
+range and cover admit nonempty F: sat
+without cover the reachable equality can fail: sat
+safe policy need not maximize honest service: sat
+collapse excludes honest service for every safe policy: unsat
+partial separation: STAR serves some and excludes colliding honest observations: unsat
