@@ -1,0 +1,65 @@
+cff-version: 1.2.0
+message: "If you use this manuscript, formal proofs, or qualification artifacts, please cite them as below."
+title: "The Collapse Wall: Preserving Authority and Provenance Under Cryptographic Failure"
+version: "3.0.0"
+date-released: "2026-12-22"
+authors:
+  - family-names: Feeney
+    given-names: Don Michael
+    name-suffix: "Jr."
+    orcid: "https://orcid.org/0009-0003-1350-4160"
+    affiliation: "Independent Researcher"
+repository-code: "https://github.com/dfeen87/Collapse-Wall"
+url: "https://github.com/dfeen87/Collapse-Wall"
+license:
+  - MIT
+  - CC-BY-4.0
+abstract: >-
+  Cryptographic failures can affect confidentiality and authorization evidence
+  differently. We study an epoch-based authorization model in which
+  verification-valid evidence is distinguished from genuine principal intent.
+  Under a strong transcript-collapse assumption, every relevant honest,
+  suite-valid transcript in a broken regime has an observation-equivalent world
+  without an honest eligible quorum, forcing a safety-liveness Collapse Wall,
+  preventing predecessor-only in-band migration (Dead-Epoch Trap), and
+  contaminating silent-window history. Version 3.0 extends the symbolic core to a
+  quantitative total-variation safety-liveness frontier, primitive-level forging
+  and conjunctive anchoring bounds, and asynchronous fleet rolling cutovers with
+  quorum-dependent straggler windows, split-brain divergence, and a three-phase
+  conjunctive cutover barrier, accompanied by Lean 4.19.0 mechanizations,
+  Z3 5.5.0 obligations and negative mutation checks, deterministic simulators,
+  and a live RFC 8032 Ed25519 + NIST FIPS 204 ML-DSA-65 Rust execution harness.
+keywords:
+  - Cryptographic collapse
+  - temporal authorization
+  - epoch separation
+  - post-quantum migration
+  - governed recovery
+  - orthogonal anchoring
+  - fail-closed governance
+  - formal verification
+references:
+  - type: article
+    title: "Authorization across epochs: Preserving authority through renewal and recovery"
+    authors:
+      - family-names: Feeney
+        given-names: Don Michael
+        name-suffix: "Jr."
+        orcid: "https://orcid.org/0009-0003-1350-4160"
+    year: 2026
+    month: 12
+    identifiers:
+      - type: doi
+        value: "10.5281/zenodo.25505922"
+  - type: article
+    title: "Two-strand ledger–wallet pairing: Contextual post-quantum authorization, governed recovery, and mechanized SMT qualification without Bitcoin consensus changes"
+    authors:
+      - family-names: Feeney
+        given-names: Don Michael
+        name-suffix: "Jr."
+        orcid: "https://orcid.org/0009-0003-1350-4160"
+    year: 2026
+    month: 12
+    identifiers:
+      - type: doi
+        value: "10.5281/zenodo.25301291"

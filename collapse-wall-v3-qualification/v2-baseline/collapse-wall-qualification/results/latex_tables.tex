@@ -1,0 +1,133 @@
+% Auto-generated strictly from live qualification JSON outputs by scripts/run_all.py
+% Required LaTeX packages: \usepackage{booktabs,tabularx,amssymb}
+
+% ============================================================================
+% Table 1: Lean 4.19.0 Mechanized Declarations & Axiom Audit
+% ============================================================================
+\begin{table}[t]
+\centering
+\caption{Mechanized Lean 4 theorems and \texttt{\#print axioms} audit (\texttt{CollapseWall.lean}).}
+\label{tab:lean-audit}
+\small
+\begin{tabularx}{\linewidth}{@{}l X l c@{}}
+\toprule
+\textbf{Paper Target} & \textbf{Lean 4 Declaration} & \textbf{Axioms Used} & \textbf{Status} \\
+\midrule
+Thm 1 (core) & \texttt{collapse\_wall\_provenance\_forces\_halt} & None (constructive) & Verified (0 sorry) \\
+Thm 1 (dichotomy) & \texttt{collapse\_wall\_dichotomy} & propext, Classical.choice, Quot.sound & Verified (0 sorry) \\
+Cor 1 (silent window) & \texttt{silent\_window\_contamination} & None (constructive) & Verified (0 sorry) \\
+Thm 2 (self-migration) & \texttt{post\_break\_self\_migration\_impossible} & None (constructive) & Verified (0 sorry) \\
+Cor 2 (dead epoch) & \texttt{dead\_epoch\_absorbing} & propext & Verified (0 sorry) \\
+Thm 3 (necessity) & \texttt{orthogonal\_anchor\_necessary} & None (constructive) & Verified (0 sorry) \\
+Thm 3 (sufficiency) & \texttt{orthogonal\_anchor\_sufficient} & propext & Verified (0 sorry) \\
+Thm 4 (timing cliff) & \texttt{migrate\_break\_noncommute} & propext, Quot.sound & Verified (0 sorry) \\
+Prop 1 (fallback) & \texttt{fallback\_route\_collapses} & propext & Verified (0 sorry) \\
+Counterex 1 (threshold) & \texttt{threshold\_inflation\_ineffective} & None (constructive) & Verified (0 sorry) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================================
+% Table 2: Z3/SMT Bounded Obligation Suite (Z1a--Z4b)
+% ============================================================================
+\begin{table}[t]
+\centering
+\caption{Z3/SMT bounded verification obligations (10/10 verified, Z3 5.5.0).}
+\label{tab:smt-obligations}
+\small
+\begin{tabularx}{\linewidth}{@{}l l c c r X@{}}
+\toprule
+\textbf{ID} & \textbf{Obligation} & \textbf{Expected} & \textbf{Actual} & \textbf{Time (ms)} & \textbf{Established Result} \\
+\midrule
+\texttt{Z1a} & Threshold-inflation fallacy & \textsc{sat} & \textsc{sat} & 2.787 & 7-of-9 quorum satisfied by \texttt{valid\_s0} with 0 honest endorsements under \texttt{broken\_s0}. \\
+\texttt{Z1b} & In-band key-rotation illusion & \textsc{sat} & \textsc{sat} & 0.965 & Fail-open executor installs attacker policy $P_{\mathrm{adv}}$ under \texttt{broken\_s0} with 0 honest endorsements. \\
+\texttt{Z1c} & Fallback-path collapse & \textsc{sat} & \textsc{sat} & 0.243 & Disjunctive rule $(\Sigma_0 \land \Sigma_1) \lor \mathrm{fallback}(\Sigma_0)$ accepts forged request while $\Sigma_1$ is intact. \\
+\texttt{Z1d} & Re-wrapped audit fallacy & \textsc{sat} & \textsc{sat} & 0.491 & Post-$t_d$ re-wrapping yields identical audit verdict for honest and forged commits in $[t_b, t_d)$. \\
+\texttt{Z2a} & Timing cliff Order A & \textsc{sat} & \textsc{sat} & 0.967 & $t_{\mathrm{mig}} < t_b(\Sigma_0) < t_{\mathrm{exec}}$ satisfies both genuine provenance and honest liveness. \\
+\texttt{Z2b} & Timing cliff Order B & \textsc{unsat} & \textsc{unsat} & 0.426 & $t_b(\Sigma_0) \le t_{\mathrm{mig}}$ under single-suite $\Sigma_0$ cannot accept honest migration and reject forgery. \\
+\texttt{Z3a} & Orthogonal anchor survival & \textsc{sat} & \textsc{sat} & 0.423 & 3-suite graph with $\Sigma_0 \notin \mathrm{cl}(\Sigma_{\mathrm{aux}})$ and intact $\Sigma_{\mathrm{aux}}$ permits safe post-break recovery. \\
+\texttt{Z3b} & Dependent anchor collapse & \textsc{unsat} & \textsc{unsat} & 0.423 & 2-hop dependency $\Sigma_{\mathrm{aux}} \to \Sigma_{\mathrm{mid}} \to \Sigma_0$ ($\Sigma_0 \in \mathrm{cl}(\Sigma_{\mathrm{aux}})$) blocks safe recovery. \\
+\texttt{Z4a} & Silent-window re-wrap separation fails & \textsc{unsat} & \textsc{unsat} & 0.326 & Silent-window separation fails using only $\Sigma_0$ artifacts and post-$t_d$ re-wrapping. \\
+\texttt{Z4b} & Silent-window orthogonal witness separation succeeds & \textsc{sat} & \textsc{sat} & 0.590 & Silent-window separation succeeds using an unbroken contemporaneous orthogonal witness across $[t_b, t_d)$. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================================
+% Table 3: Bounded Reachable-State BFS Exploration (max epoch = 2)
+% ============================================================================
+\begin{table}[t]
+\centering
+\caption{Deterministic bounded reachable-state BFS exploration ($e_{\max}=2$).}
+\label{tab:sim-bfs}
+\small
+\begin{tabularx}{\linewidth}{@{}X r r r r r r r r@{}}
+\toprule
+\textbf{Regime / Policy Mode} & \textbf{States} & \textbf{Trans.} & \textbf{Hon.} & \textbf{Wall} & \textbf{Unsafe} & \textbf{Contam.} & \textbf{Safe Mig.} & \textbf{Viol.} \\
+\midrule
+\texttt{intact\_baseline} & 180 & 612 & 80 & 0 & 0 & 0 & 0 & 0 \\
+\texttt{broken\_detected\_fail\_closed} & 90 & 242 & 0 & 21 & 0 & 0 & 0 & 0 \\
+\texttt{broken\_silent\_fail\_closed} & 724 & 2000 & 188 & 0 & 292 & 432 & 0 & 0 \\
+\texttt{broken\_fail\_open} & 724 & 2000 & 188 & 0 & 292 & 0 & 0 & 0 \\
+\texttt{orderA\_migrate\_then\_break} & 540 & 1824 & 128 & 56 & 0 & 0 & 0 & 0 \\
+\texttt{hybrid\_orthogonal\_broken} & 360 & 1032 & 104 & 0 & 0 & 0 & 28 & 0 \\
+\texttt{hybrid\_dependent\_2hop\_broken} & 90 & 242 & 0 & 21 & 0 & 0 & 0 & 0 \\
+\texttt{disjunctive\_fallback\_broken} & 724 & 2000 & 188 & 0 & 292 & 0 & 0 & 0 \\
+\midrule
+\textbf{Total} & 3432 & 9952 & 876 & 98 & 876 & 432 & 28 & 0 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================================
+% Table 4: Deterministic Timeline & Parameter-Sweep Configurations
+% ============================================================================
+\begin{table}[t]
+\centering
+\caption{Deterministic simulator configurations (\texttt{cfg1}--\texttt{cfg7}) and threshold-inflation check.}
+\label{tab:sim-configs}
+\small
+\begin{tabularx}{\linewidth}{@{}X c r r r r r r@{}}
+\toprule
+\textbf{Configuration} & \textbf{Final $e$} & \textbf{Hon.\ Post-$t_b$} & \textbf{Wall Hits} & \textbf{Unsafe Acc.} & \textbf{Contam.} & \textbf{Safe Mig.} & \textbf{Viol.} \\
+\midrule
+\texttt{cfg1\_single\_fail\_closed\_orderA} & 1 & 1 & 0 & 0 & 0 & 0 & 0 \\
+\texttt{cfg2\_single\_fail\_closed\_orderB} & 0 & 0 & 2 & 0 & 0 & 0 & 0 \\
+\texttt{cfg4\_single\_fail\_open} & 1 & 0 & 0 & 4 & 0 & 0 & 0 \\
+\texttt{cfg5\_hybrid\_orthogonal} & 1 & 2 & 0 & 0 & 0 & 1 & 0 \\
+\texttt{cfg6\_hybrid\_dependent\_2hop} & 0 & 0 & 2 & 0 & 0 & 0 & 0 \\
+\texttt{cfg7\_hybrid\_disjunctive\_fallback} & 1 & 2 & 0 & 2 & 0 & 0 & 0 \\
+\texttt{cfg7\_severed\_fallback} & 0 & 1 & 1 & 0 & 0 & 0 & 0 \\
+\texttt{cfg3\_lag\_0} ($\Delta=0$) & 0 & 0 & 6 & 0 & 0 & 0 & 0 \\
+\texttt{cfg3\_lag\_1} ($\Delta=1$) & 0 & 1 & 5 & 1 & 2 & 0 & 0 \\
+\texttt{cfg3\_lag\_2} ($\Delta=2$) & 0 & 2 & 4 & 2 & 4 & 0 & 0 \\
+\texttt{cfg3\_lag\_3} ($\Delta=3$) & 0 & 3 & 3 & 3 & 6 & 0 & 0 \\
+\texttt{threshold\_2of3\_fail\_closed} & 0 & 0 & 1 & 0 & 0 & 0 & 0 \\
+\texttt{threshold\_7of9\_fail\_closed} & 0 & 0 & 1 & 0 & 0 & 0 & 0 \\
+\texttt{threshold\_2of3\_fail\_open} & 1 & 0 & 0 & 2 & 0 & 0 & 0 \\
+\texttt{threshold\_7of9\_fail\_open} & 1 & 0 & 0 & 2 & 0 & 0 & 0 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================================
+% Table 5: Worked 3-Timeline Comparison (Order A / Order B / Conjunctive Hybrid)
+% ============================================================================
+\begin{table}[t]
+\centering
+\caption{Worked 3-timeline comparison across Order A, Order B, and pre-bound conjunctive hybrid anchoring.}
+\label{tab:three-timelines}
+\small
+\begin{tabularx}{\linewidth}{@{}l X X X@{}}
+\toprule
+\textbf{Property} & \textbf{Order A (\texttt{cfg1})} & \textbf{Order B (\texttt{cfg2})} & \textbf{Conjunctive Hybrid (\texttt{cfg5})} \\
+\midrule
+Suite Binding & $\Sigma_0 \to \Sigma_1$ before $t_b=4$ & Single-suite $\Sigma_0$ at $t_b=2$ & $\Sigma_0 \land \Sigma_1$ ($\Sigma_0 \notin \mathrm{cl}(\Sigma_1)$) bound at $t=0$ \\
+Post-$t_b$ Honest Commits & 1 (under $\Sigma_1$) & 0 (Collapse Wall) & 2 (across break) \\
+Wall Hits (Honest Blocked) & 0 & 2 & 0 \\
+Unsafe Forged Accepts & 0 & 0 & 0 \\
+Post-$t_b$ Safe Migrations & 0 (already in $\Sigma_1$) & 0 (trapped) & 1 (safe upgrade) \\
+Final Epoch / Active Suite & $e=1$ / $\Sigma_1$ (intact) & $e=0$ / $\Sigma_0$ (dead epoch) & $e=1$ / $\Sigma_1$ (intact) \\
+\bottomrule
+\end{tabularx}
+\end{table}

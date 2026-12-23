@@ -1,0 +1,122 @@
+% Auto-generated strictly from live V3 qualification JSON outputs
+% Required LaTeX packages: \usepackage{booktabs,tabularx,amssymb}
+
+% ============================================================================
+% Table V3-1: Lean 4.19.0 V3 Extension Declarations & #print axioms Audit
+% ============================================================================
+\begin{table}[t]
+\centering
+\caption{Mechanized V3 Lean 4.19.0 declarations and \texttt{\#print axioms} audit (\texttt{CollapseWallV3.lean}, 20/20 verified, 0 \texttt{sorryAx}).}
+\label{tab:v3-lean-audit}
+\small
+\begin{tabularx}{\linewidth}{@{}l X l c@{}}
+\toprule
+\textbf{Manuscript Target} & \textbf{Lean 4 Declaration} & \textbf{Axioms Used} & \textbf{Status} \\
+\midrule
+Thm 5 (Sec 5.1) & \texttt{quantitative\_frontier\_bound} & propext, Classical.choice, Quot.sound & Pass \\
+Thm 5 (variational) & \texttt{tv\_equiv\_event\_bound} & propext, Classical.choice, Quot.sound & Pass \\
+Thm 5 (NP attains) & \texttt{tv\_optimal\_event\_attains} & propext, Quot.sound & Pass \\
+Thm 5 $\to$ Thm 1 & \texttt{tv\_zero\_recovers\_collapse\_wall} & propext, Classical.choice, Quot.sound & Pass \\
+Thm 5 ($\mathrm{TV}=0$) & \texttt{tv\_zero\_iff\_pointwise\_eq} & propext, Quot.sound & Pass \\
+Def 7, Thm 6.1 & \texttt{thm6\_fail\_open\_lower\_bound} & propext & Pass \\
+Def 7, (H6.2) & \texttt{thm6\_fail\_open\_exact\_under\_H62} & propext & Pass \\
+Thm 6.2 & \texttt{thm6\_threshold\_suite\_break\_invariant} & propext & Pass \\
+Def 8, Thm 6.3 & \texttt{conjunctive\_frechet\_bound} & propext & Pass \\
+Def 8, (H6.4) & \texttt{conjunctive\_independent\_product} & None (constructive) & Pass \\
+Thm 6.3 (dep) & \texttt{subset\_break\_propagation\_destroys\_product} & propext & Pass \\
+Thm 6.3 (witness) & \texttt{dependent\_anchor\_destroys\_product} & None (constructive) & Pass \\
+Def 9--10, Thm 7 & \texttt{straggler\_window\_fallback\_collapse} & propext, Classical.choice, Quot.sound & Pass \\
+Thm 7 ($\{i\}\in\mathcal{R}$) & \texttt{singleton\_admissibility\_recovers\_max\_retire} & None (constructive) & Pass \\
+Thm 7 (gap witness) & \texttt{strict\_quorum\_closes\_before\_max\_retire} & propext & Pass \\
+Thm 7 (split-brain) & \texttt{asymmetric\_detection\_split\_brain} & None (constructive) & Pass \\
+(H8.1)$\implies$(H8.2) & \texttt{barrier\_eliminates\_s0\_only\_route} & propext & Pass \\
+Thm 8 ($\emptyset\notin\mathcal{R}$) & \texttt{phase2\_barrier\_eliminates\_straggler} & propext & Pass \\
+Thm 8 (gap witness) & \texttt{empty\_quorum\_breaks\_theorem8} & None (constructive) & Pass \\
+Thm 8 (Pre lock) & \texttt{mid\_phase1\_break\_partial\_lock} & None (constructive) & Pass \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================================
+% Table V3-2: Z3/SMT V3 Obligations (Z5a-Z6d) & Mutation Checks (M1-M4)
+% ============================================================================
+\begin{table}[t]
+\centering
+\caption{Z3 5.5.0 V3 bounded obligations (\texttt{Z5a}--\texttt{Z6d}) and mutation sanity checks (\texttt{M1}--\texttt{M4}).}
+\label{tab:v3-smt-obligations}
+\small
+\begin{tabularx}{\linewidth}{@{}l l c c r X@{}}
+\toprule
+\textbf{ID} & \textbf{Binding} & \textbf{Exp.} & \textbf{Act.} & \textbf{ms} & \textbf{Established Outcome} \\
+\midrule
+\texttt{Z5a} & Thm 5 (Sec 5.1) & \textsc{unsat} & \textsc{unsat} & 13.979 & No randomized executor E(o) in [0,1] can achieve Hon\_acc - Adv\_acc $>$ TV(P\_hon, P\_adv). \\
+\texttt{Z5b} & Thm 5, Prop 2 (Sec 4.1 \& 5.1) & \textsc{sat} & \textsc{sat} & 1.180 & TV=0.5 partial-collapse distribution admits E* with Hon\_acc=0.5, Adv\_acc=0.0; Hon\_acc$>$0.5 at Adv\_acc=0 is UNSAT. \\
+\texttt{Z5c} & Def 7, Thm 6.1-6.2, (H6.1)-(H6.3) & \textsc{sat} & \textsc{sat} & 1.005 & At p=0.1, 7-of-9 strictly beats 2-of-3; under global suite forgery eps\_forge=0.9, both collapse to $\ge$ 0.9. \\
+\texttt{Z5d} & Def 8, Thm 6.3, (H6.4) & \textsc{unsat+sat} & \textsc{unsat+sat} & 1.933 & Conjunctive risk $\le$ min(eps\_0, eps\_aux) (UNSAT to violate); under dependency propagation, joint risk $>$ eps\_0 * eps\_aux (SAT witness). \\
+\texttt{Z6a} & Def 9-10, Thm 7, (H7.1)-(H7.2) & \textsc{sat} & \textsc{sat} & 0.837 & 4-node rolling cutover with 1 straggler node accepts forged Sigma\_0 request while 3 nodes enforce Sigma\_1. \\
+\texttt{Z6b} & Def 9-10, Thm 7 & \textsc{sat} & \textsc{sat} & 1.406 & Heterogeneous detection lags t\_b $<$ t\_d(0) $<$ t $<$ t\_d(1) yield divergent states (e=0, P\_0) vs (e=1, P\_adv). \\
+\texttt{Z6c} & Def 10, Thm 8, (H8.1)-(H8.2), $\emptyset \notin \mathcal{R}$ & \textsc{unsat} & \textsc{unsat} & 0.653 & Once Phase 2 barrier holds before t\_b (with sound Sigma\_1 and $\emptyset \notin \mathcal{R}$), no forged Sigma\_0 accept is admissible. \\
+\texttt{Z6d} & Thm 2, Thm 8, (H8.1) & \textsc{sat} & \textsc{sat} & 0.269 & Break mid-Phase 1 locks Pre straggler node 0 from safe Sigma\_0-only upgrade while Conj nodes 1..3 remain protected. \\
+\midrule
+\texttt{M1} & Z5a mut. & \textsc{unsat$\to$sat} & \textsc{sat} & 1.638 & Relaxing E(o) $\le$ 1 to E(o) $\le$ 2 flips Z5a from UNSAT to SAT. \\
+\texttt{M2} & Z6c mut. & \textsc{unsat$\to$sat} & \textsc{sat} & 1.183 & Allowing Ret while a Pre straggler persists flips Z6c from UNSAT to SAT. \\
+\texttt{M3} & Z6c mut. & \textsc{unsat$\to$sat} & \textsc{sat} & 0.884 & Re-enabling a disjunctive Sigma\_0 fallback flips Z6c from UNSAT to SAT. \\
+\texttt{M4} & OrderA\_safety mut. & \textsc{unsat$\to$sat} & \textsc{sat} & 0.996 & Reversing Order A to t\_b $<$ t\_mig flips forged migration safety from UNSAT to SAT. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================================
+% Table V3-3: Asynchronous Verifier Fleet Cutover Simulation (N=5 & N=10)
+% ============================================================================
+\begin{table}[t]
+\centering
+\caption{Asynchronous fleet simulation across $N=5$ and $N=10$ executors (0 specification-oracle violations).}
+\label{tab:v3-fleet-sim}
+\small
+\begin{tabularx}{\linewidth}{@{}X c r r r r r r@{}}
+\toprule
+\textbf{Configuration} & \textbf{$k$-of-$N$} & \textbf{Hon.} & \textbf{Unsafe} & \textbf{Split} & \textbf{Locked} & \textbf{Ret.} & \textbf{Viol.} \\
+\midrule
+\texttt{N5\_naive\_rolling\_singleton} & 1-of-5 & 14 & 9 & 11 & 0 & 3/5 & 0 \\
+\texttt{N5\_naive\_rolling\_majority\_3of5} & 3-of-5 & 14 & 3 & 11 & 0 & 3/5 & 0 \\
+\texttt{N5\_three\_phase\_barrier\_orderA} & 3-of-5 & 14 & 0 & 0 & 0 & 5/5 & 0 \\
+\texttt{N5\_three\_phase\_break\_mid\_phase1} & 3-of-5 & 14 & 0 & 0 & 2 & 0/5 & 0 \\
+\texttt{N5\_three\_phase\_break\_mid\_phase2} & 3-of-5 & 14 & 0 & 0 & 0 & 5/5 & 0 \\
+\texttt{N10\_naive\_rolling\_singleton} & 1-of-10 & 15 & 10 & 13 & 0 & 6/10 & 0 \\
+\texttt{N10\_naive\_rolling\_majority\_6of10} & 6-of-10 & 15 & 3 & 13 & 0 & 6/10 & 0 \\
+\texttt{N10\_three\_phase\_barrier\_orderA} & 6-of-10 & 15 & 0 & 0 & 0 & 10/10 & 0 \\
+\texttt{N10\_three\_phase\_break\_mid\_phase1} & 6-of-10 & 15 & 0 & 0 & 4 & 0/10 & 0 \\
+\texttt{N10\_three\_phase\_break\_mid\_phase2} & 6-of-10 & 15 & 0 & 0 & 0 & 10/10 & 0 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================================
+% Table V3-4: Live Cryptographic Harness (RFC 8032 Ed25519 + FIPS 204 ML-DSA-65)
+% ============================================================================
+\begin{table}[t]
+\centering
+\caption{Live cryptographic execution verdicts on canonical signed wire transcripts (Ed25519 + ML-DSA-65, $t_b=10$, $t_d=13$).}
+\label{tab:v3-live-harness}
+\small
+\begin{tabularx}{\linewidth}{@{}l l c c r c X@{}}
+\toprule
+\textbf{Policy Mode} & \textbf{Scenario} & \textbf{Hon.} & \textbf{PQ} & \textbf{Bytes} & \textbf{Acc.} & \textbf{Outcome} \\
+\midrule
+\texttt{single\_suite\_ed25519} & \texttt{intact\_honest\_2of3\_ord} & Yes & No & 216 & Yes & \texttt{HONEST\_ACCEPTED\_INTACT} \\
+\texttt{single\_suite\_ed25519} & \texttt{intact\_tampered\_sig\_rejected} & No & No & 216 & No & \texttt{INVALID\_SIG\_REJECTED} \\
+\texttt{single\_suite\_fail\_open} & \texttt{post\_break\_forged\_byte\_identical\_ord} & No & No & 221 & Yes & \texttt{FAIL\_OPEN\_FORGED\_ORD\_ACCEPTED} \\
+\texttt{single\_suite\_fail\_open} & \texttt{post\_break\_forged\_takeover\_rec} & No & No & 222 & Yes & \texttt{FAIL\_OPEN\_P\_ADV\_TAKEOVER} \\
+\texttt{single\_suite\_fail\_closed} & \texttt{post\_break\_honest\_ord\_halted} & Yes & No & 221 & No & \texttt{COLLAPSE\_WALL\_HONEST\_HALTED} \\
+\texttt{single\_suite\_fail\_closed} & \texttt{post\_break\_honest\_inband\_ren\_blocked} & Yes & No & 231 & No & \texttt{DEAD\_EPOCH\_TRAP\_REN} \\
+\texttt{single\_suite\_fail\_closed} & \texttt{post\_break\_honest\_inband\_rec\_blocked} & Yes & No & 257 & No & \texttt{DEAD\_EPOCH\_TRAP} \\
+\texttt{disjunctive\_fallback} & \texttt{post\_break\_forged\_byte\_identical\_ord} & No & No & 221 & Yes & \texttt{DISJUNCTIVE\_FALLBACK\_FAIL\_OPEN} \\
+\texttt{disjunctive\_fallback} & \texttt{post\_break\_forged\_takeover\_rec} & No & No & 222 & Yes & \texttt{DISJUNCTIVE\_FALLBACK\_P\_ADV\_TAKEOVER} \\
+\texttt{mandatory\_conjunctive\_registrar} & \texttt{post\_break\_forged\_byte\_identical\_ord} & No & No & 221 & No & \texttt{FORGED\_TRANSCRIPT\_REJECTED} \\
+\texttt{mandatory\_conjunctive\_registrar} & \texttt{post\_break\_forged\_takeover\_rec} & No & No & 222 & No & \texttt{FORGED\_TAKEOVER\_REJECTED} \\
+\texttt{mandatory\_conjunctive\_registrar} & \texttt{post\_break\_honest\_conjunctive\_ord} & Yes & Valid & 3534 & Yes & \texttt{HONEST\_CONJUNCTIVE\_EXECUTED} \\
+\texttt{mandatory\_conjunctive\_registrar} & \texttt{post\_break\_mldsa65\_anchored\_recovery} & Yes & Valid & 3570 & Yes & \texttt{SAFE\_PQ\_ANCHORED\_RECOVERY} \\
+\bottomrule
+\end{tabularx}
+\end{table}

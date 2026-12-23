@@ -1,0 +1,25 @@
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+'ObservationSeparation.safe_iff_sub_star' does not depend on any axioms
+'ObservationSeparation.safe_iff_policy_safe' does not depend on any axioms
+'ObservationSeparation.star_safe' does not depend on any axioms
+'ObservationSeparation.star_greatest' does not depend on any axioms
+'ObservationSeparation.safe_family' does not depend on any axioms
+'ObservationSeparation.star_instance_iff' does not depend on any axioms
+'ObservationSeparation.bmax_preimage' does not depend on any axioms
+'ObservationSeparation.safe_instances_bounded' does not depend on any axioms
+'ObservationSeparation.reachable_part' does not depend on any axioms
+'ObservationSeparation.served_bound' does not depend on any axioms
+'ObservationSeparation.star_served' does not depend on any axioms
+'ObservationSeparation.total_collision' does not depend on any axioms
+'ObservationSeparation.collision_rejected' does not depend on any axioms
+'ObservationSeparation.partial_separation' does not depend on any axioms
+'ObservationSeparation.empty_policy_safe' does not depend on any axioms
+'ObservationSeparation.empty_policy_not_served' does not depend on any axioms
+'ObservationSeparation.covered_reachable_eq' does not depend on any axioms
+'ObservationSeparation.unreachable_irrelevant' does not depend on any axioms
+'ObservationSeparation.example_not_cover' does not depend on any axioms
+'ObservationSeparation.example_reachable' depends on axioms: [propext, Quot.sound]
+'ObservationSeparation.example_smax' depends on axioms: [propext, Quot.sound]
+'ObservationSeparation.cover_counterexample' depends on axioms: [propext, Quot.sound]
+'ObservationSeparation.disjoint_collision' does not depend on any axioms
+Lean exit=0

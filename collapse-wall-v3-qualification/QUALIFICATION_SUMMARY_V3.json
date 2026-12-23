@@ -1,0 +1,484 @@
+{
+  "package": "collapse-wall-v3-qualification",
+  "manuscript_version": "3.0",
+  "toolchain": {
+    "platform": "macOS-26.7.4-arm64-arm-64bit-Mach-O",
+    "lean": "Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)",
+    "python": "3.13.13 | packaged by conda-forge | (main, Apr  8 2026, 02:29:07) [Clang 19.1.7 ]",
+    "z3_solver": "5.5.0",
+    "pytest": "9.2.0",
+    "matplotlib": "3.11.1",
+    "rustc": "rustc 1.93.1 (01f6ddf75 2026-02-11)",
+    "cargo": "cargo 1.93.1 (083ac5135 2025-12-15)"
+  },
+  "v2_baseline": {
+    "lean_theorems_verified": 10,
+    "lean_zero_sorry": true,
+    "lean_standard_axioms_only": true,
+    "smt_obligations_passed": "10/10",
+    "bfs_total_states": 3432,
+    "bfs_total_transitions": 9952,
+    "bfs_forged_rejections": 326,
+    "sim_invariant_violations": 0,
+    "section_4_1_check": {
+      "smt_valid_unsat": 11,
+      "smt_sanity_sat": 3,
+      "exhaustive_structures": 2556,
+      "exhaustive_policies": 17591,
+      "lean_declarations": 23
+    }
+  },
+  "v3_extensions": {
+    "lean_v3": {
+      "file": "v3-extensions/lean/CollapseWallV3.lean",
+      "theorem_count": 20,
+      "zero_sorry": true,
+      "all_standard_axioms": true,
+      "declarations": [
+        {
+          "declaration": "CollapseWallV3.quantitative_frontier_bound",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "has_sorry_ax": false,
+          "standard_only": true
+        },
+        {
+          "declaration": "CollapseWallV3.tv_equiv_event_bound",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "has_sorry_ax": false,
+          "standard_only": true
+        },
+        {
+          "declaration": "CollapseWallV3.tv_optimal_event_attains",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "has_sorry_ax": false,
+          "standard_only": true
+        },
+        {
+          "declaration": "CollapseWallV3.tv_zero_recovers_collapse_wall",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "has_sorry_ax": false,
+          "standard_only": true
+        },
+        {
+          "declaration": "CollapseWallV3.tv_zero_iff_pointwise_eq",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "has_sorry_ax": false,
+          "standard_only": true
+        },
+        {
+          "declaration": "CollapseWallV3.thm6_fail_open_lower_bound",
+          "axioms": [
+            "propext"
+          ],
+          "has_sorry_ax": false,
+          "standard_only": true
+        },
+        {
+          "declaration": "CollapseWallV3.thm6_fail_open_exact_under_H62",
+          "axioms": [
+            "propext"
+          ],
+          "has_sorry_ax": false,
+          "standard_only": true
+        },
+        {
+          "declaration": "CollapseWallV3.thm6_threshold_suite_break_invariant",
+          "axioms": [
+            "propext"
+          ],
+          "has_sorry_ax": false,
+          "standard_only": true
+        },
+        {
+          "declaration": "CollapseWallV3.conjunctive_frechet_bound",
+          "axioms": [
+            "propext"
+          ],
+          "has_sorry_ax": false,
+          "standard_only": true
+        },
+        {
+          "declaration": "CollapseWallV3.conjunctive_independent_product",
+          "axioms": [],
+          "has_sorry_ax": false,
+          "standard_only": true
+        },
+        {
+          "declaration": "CollapseWallV3.subset_break_propagation_destroys_product",
+          "axioms": [
+            "propext"
+          ],
+          "has_sorry_ax": false,
+          "standard_only": true
+        },
+        {
+          "declaration": "CollapseWallV3.dependent_anchor_destroys_product",
+          "axioms": [],
+          "has_sorry_ax": false,
+          "standard_only": true
+        },
+        {
+          "declaration": "CollapseWallV3.straggler_window_fallback_collapse",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "has_sorry_ax": false,
+          "standard_only": true
+        },
+        {
+          "declaration": "CollapseWallV3.singleton_admissibility_recovers_max_retire",
+          "axioms": [],
+          "has_sorry_ax": false,
+          "standard_only": true
+        },
+        {
+          "declaration": "CollapseWallV3.strict_quorum_closes_before_max_retire",
+          "axioms": [
+            "propext"
+          ],
+          "has_sorry_ax": false,
+          "standard_only": true
+        },
+        {
+          "declaration": "CollapseWallV3.asymmetric_detection_split_brain",
+          "axioms": [],
+          "has_sorry_ax": false,
+          "standard_only": true
+        },
+        {
+          "declaration": "CollapseWallV3.barrier_eliminates_s0_only_route",
+          "axioms": [
+            "propext"
+          ],
+          "has_sorry_ax": false,
+          "standard_only": true
+        },
+        {
+          "declaration": "CollapseWallV3.phase2_barrier_eliminates_straggler",
+          "axioms": [
+            "propext"
+          ],
+          "has_sorry_ax": false,
+          "standard_only": true
+        },
+        {
+          "declaration": "CollapseWallV3.empty_quorum_breaks_theorem8",
+          "axioms": [],
+          "has_sorry_ax": false,
+          "standard_only": true
+        },
+        {
+          "declaration": "CollapseWallV3.mid_phase1_break_partial_lock",
+          "axioms": [],
+          "has_sorry_ax": false,
+          "standard_only": true
+        }
+      ]
+    },
+    "smt_v3": {
+      "z3_version": "5.5.0",
+      "obligations_passed": "8/8",
+      "mutations_passed": "4/4",
+      "obligations": [
+        {
+          "id": "Z5a",
+          "binding": "Thm 5 (Sec 5.1)",
+          "expected": "unsat",
+          "actual": "unsat",
+          "passed": true,
+          "runtime_ms": 13.979
+        },
+        {
+          "id": "Z5b",
+          "binding": "Thm 5, Prop 2 (Sec 4.1 & 5.1)",
+          "expected": "sat",
+          "actual": "sat",
+          "passed": true,
+          "runtime_ms": 1.1799
+        },
+        {
+          "id": "Z5c",
+          "binding": "Def 7, Thm 6.1-6.2, (H6.1)-(H6.3)",
+          "expected": "sat",
+          "actual": "sat",
+          "passed": true,
+          "runtime_ms": 1.005
+        },
+        {
+          "id": "Z5d",
+          "binding": "Def 8, Thm 6.3, (H6.4)",
+          "expected": "unsat+sat",
+          "actual": "unsat+sat",
+          "passed": true,
+          "runtime_ms": 1.9332
+        },
+        {
+          "id": "Z6a",
+          "binding": "Def 9-10, Thm 7, (H7.1)-(H7.2)",
+          "expected": "sat",
+          "actual": "sat",
+          "passed": true,
+          "runtime_ms": 0.8368
+        },
+        {
+          "id": "Z6b",
+          "binding": "Def 9-10, Thm 7",
+          "expected": "sat",
+          "actual": "sat",
+          "passed": true,
+          "runtime_ms": 1.4059
+        },
+        {
+          "id": "Z6c",
+          "binding": "Def 10, Thm 8, (H8.1)-(H8.2), empty-not-in-R",
+          "expected": "unsat",
+          "actual": "unsat",
+          "passed": true,
+          "runtime_ms": 0.6532
+        },
+        {
+          "id": "Z6d",
+          "binding": "Thm 2, Thm 8, (H8.1)",
+          "expected": "sat",
+          "actual": "sat",
+          "passed": true,
+          "runtime_ms": 0.2686
+        }
+      ],
+      "mutations": [
+        {
+          "id": "M1",
+          "baseline_id": "Z5a",
+          "baseline_status": "unsat",
+          "actual": "sat",
+          "passed": true,
+          "runtime_ms": 1.6383
+        },
+        {
+          "id": "M2",
+          "baseline_id": "Z6c",
+          "baseline_status": "unsat",
+          "actual": "sat",
+          "passed": true,
+          "runtime_ms": 1.1825
+        },
+        {
+          "id": "M3",
+          "baseline_id": "Z6c",
+          "baseline_status": "unsat",
+          "actual": "sat",
+          "passed": true,
+          "runtime_ms": 0.8837
+        },
+        {
+          "id": "M4",
+          "baseline_id": "OrderA_safety",
+          "baseline_status": "unsat",
+          "actual": "sat",
+          "passed": true,
+          "runtime_ms": 0.9958
+        }
+      ]
+    },
+    "quantitative_frontier": {
+      "tv_sweep_count": 21,
+      "threshold_sweep_count": 21,
+      "all_theorem5_bounds_satisfied": true,
+      "tv_zero_recovers_collapse_wall": true,
+      "p01_snapshot": {
+        "rate": 0.1,
+        "indep_2of3_compromise": 0.028,
+        "indep_7of9_compromise": 2.998e-06,
+        "global_break_2of3": 0.1,
+        "global_break_7of9": 0.1,
+        "conj_indep_eps_aux_0_1": 0.01,
+        "conj_dep_frechet_upper": 0.1
+      }
+    },
+    "async_fleet_sim": {
+      "run_count": 10,
+      "total_oracle_violations": 0,
+      "runs": [
+        {
+          "name": "N5_naive_rolling_singleton",
+          "mode": "naive_rolling_disjunctive",
+          "routing_rule": "singleton",
+          "n_nodes": 5,
+          "quorum_k": 1,
+          "honest_commits": 14,
+          "unsafe_forged_accepts": 9,
+          "split_brain_ticks": 11,
+          "partial_locked_nodes": 0,
+          "retired_nodes": 3,
+          "oracle_violations": 0
+        },
+        {
+          "name": "N5_naive_rolling_majority_3of5",
+          "mode": "naive_rolling_disjunctive",
+          "routing_rule": "majority",
+          "n_nodes": 5,
+          "quorum_k": 3,
+          "honest_commits": 14,
+          "unsafe_forged_accepts": 3,
+          "split_brain_ticks": 11,
+          "partial_locked_nodes": 0,
+          "retired_nodes": 3,
+          "oracle_violations": 0
+        },
+        {
+          "name": "N5_three_phase_barrier_orderA",
+          "mode": "three_phase_barrier_orderA",
+          "routing_rule": "majority",
+          "n_nodes": 5,
+          "quorum_k": 3,
+          "honest_commits": 14,
+          "unsafe_forged_accepts": 0,
+          "split_brain_ticks": 0,
+          "partial_locked_nodes": 0,
+          "retired_nodes": 5,
+          "oracle_violations": 0
+        },
+        {
+          "name": "N5_three_phase_break_mid_phase1",
+          "mode": "three_phase_break_mid_phase1",
+          "routing_rule": "majority",
+          "n_nodes": 5,
+          "quorum_k": 3,
+          "honest_commits": 14,
+          "unsafe_forged_accepts": 0,
+          "split_brain_ticks": 0,
+          "partial_locked_nodes": 2,
+          "retired_nodes": 0,
+          "oracle_violations": 0
+        },
+        {
+          "name": "N5_three_phase_break_mid_phase2",
+          "mode": "three_phase_break_mid_phase2",
+          "routing_rule": "majority",
+          "n_nodes": 5,
+          "quorum_k": 3,
+          "honest_commits": 14,
+          "unsafe_forged_accepts": 0,
+          "split_brain_ticks": 0,
+          "partial_locked_nodes": 0,
+          "retired_nodes": 5,
+          "oracle_violations": 0
+        },
+        {
+          "name": "N10_naive_rolling_singleton",
+          "mode": "naive_rolling_disjunctive",
+          "routing_rule": "singleton",
+          "n_nodes": 10,
+          "quorum_k": 1,
+          "honest_commits": 15,
+          "unsafe_forged_accepts": 10,
+          "split_brain_ticks": 13,
+          "partial_locked_nodes": 0,
+          "retired_nodes": 6,
+          "oracle_violations": 0
+        },
+        {
+          "name": "N10_naive_rolling_majority_6of10",
+          "mode": "naive_rolling_disjunctive",
+          "routing_rule": "majority",
+          "n_nodes": 10,
+          "quorum_k": 6,
+          "honest_commits": 15,
+          "unsafe_forged_accepts": 3,
+          "split_brain_ticks": 13,
+          "partial_locked_nodes": 0,
+          "retired_nodes": 6,
+          "oracle_violations": 0
+        },
+        {
+          "name": "N10_three_phase_barrier_orderA",
+          "mode": "three_phase_barrier_orderA",
+          "routing_rule": "majority",
+          "n_nodes": 10,
+          "quorum_k": 6,
+          "honest_commits": 15,
+          "unsafe_forged_accepts": 0,
+          "split_brain_ticks": 0,
+          "partial_locked_nodes": 0,
+          "retired_nodes": 10,
+          "oracle_violations": 0
+        },
+        {
+          "name": "N10_three_phase_break_mid_phase1",
+          "mode": "three_phase_break_mid_phase1",
+          "routing_rule": "majority",
+          "n_nodes": 10,
+          "quorum_k": 6,
+          "honest_commits": 15,
+          "unsafe_forged_accepts": 0,
+          "split_brain_ticks": 0,
+          "partial_locked_nodes": 4,
+          "retired_nodes": 0,
+          "oracle_violations": 0
+        },
+        {
+          "name": "N10_three_phase_break_mid_phase2",
+          "mode": "three_phase_break_mid_phase2",
+          "routing_rule": "majority",
+          "n_nodes": 10,
+          "quorum_k": 6,
+          "honest_commits": 15,
+          "unsafe_forged_accepts": 0,
+          "split_brain_ticks": 0,
+          "partial_locked_nodes": 0,
+          "retired_nodes": 10,
+          "oracle_violations": 0
+        }
+      ]
+    },
+    "live_crypto_harness": {
+      "primitives": [
+        "Ed25519 (RFC 8032, ring 0.17.14)",
+        "ML-DSA-65 (NIST FIPS 204, fips204 0.5.1)"
+      ],
+      "kat_verification": {
+        "rfc8032_ed25519_test1_passed": true,
+        "rfc8032_pk_hex": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+        "rfc8032_sig_sha256": "a99e560bf0a0bbf8566a5a13200f1348301b6f691644d95b8ea276ae34c429e6",
+        "fips204_mldsa65_cctv100_passed": true,
+        "fips204_mldsa65_cctv100_shake128_hex": "8358a1843220194417cadbc2651295cd8fc65125b5a5c1a239a16dc8b57ca199"
+      },
+      "byte_identical_collapse_proof": {
+        "logical_t": 11,
+        "t_b": 10,
+        "honest_endorsement_count_world_hon": 2,
+        "honest_endorsement_count_world_adv": 0,
+        "honest_ed_wire_len": 221,
+        "forged_ed_wire_len": 221,
+        "honest_ed_wire_sha256": "56f3cf30f5457f184903909d83908a9f990a2d02df5bfd76870e8a779ea4922f",
+        "forged_ed_wire_sha256": "56f3cf30f5457f184903909d83908a9f990a2d02df5bfd76870e8a779ea4922f",
+        "byte_for_byte_identical": true,
+        "mldsa65_registrar_separates_conjunctive": true
+      },
+      "verdict_count": 13,
+      "rolling_cutover_naive_1of5_accepts": true,
+      "rolling_cutover_phase2_barrier_accepts": false,
+      "all_assertions_passed": true
+    }
+  }
+}

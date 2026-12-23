@@ -1,0 +1,3401 @@
+{
+  "model": "quantitative_frontier_v3",
+  "tv_sweep_count": 21,
+  "threshold_sweep_count": 21,
+  "all_theorem5_bounds_satisfied": true,
+  "tv_zero_recovers_collapse_wall": true,
+  "p01_snapshot": {
+    "rate": 0.1,
+    "indep_2of3_compromise": 0.028,
+    "indep_7of9_compromise": 2.998e-06,
+    "global_break_2of3": 0.1,
+    "global_break_7of9": 0.1,
+    "conj_indep_eps_aux_0_1": 0.01,
+    "conj_dep_frechet_upper": 0.1
+  },
+  "tv_sweep": [
+    {
+      "tv": 0.0,
+      "p_hon": [
+        0.0,
+        0.5,
+        0.5,
+        0.0
+      ],
+      "p_adv": [
+        0.0,
+        0.5,
+        0.5,
+        0.0
+      ],
+      "s_max_zero_false_accept_hon_rate": 0.0,
+      "max_advantage_gap": 0.0,
+      "theorem5_bound_satisfied": true,
+      "roc_vertices": [
+        {
+          "adv_accept": 0.0,
+          "hon_accept": 0.0,
+          "advantage_gap": 0.0
+        },
+        {
+          "adv_accept": 0.0,
+          "hon_accept": 0.0,
+          "advantage_gap": 0.0
+        },
+        {
+          "adv_accept": 0.5,
+          "hon_accept": 0.5,
+          "advantage_gap": 0.0
+        },
+        {
+          "adv_accept": 1.0,
+          "hon_accept": 1.0,
+          "advantage_gap": 0.0
+        },
+        {
+          "adv_accept": 1.0,
+          "hon_accept": 1.0,
+          "advantage_gap": 0.0
+        }
+      ],
+      "budget_grid": [
+        {
+          "alpha_adv_budget": 0.0,
+          "max_hon_accept": 0.0,
+          "gap": 0.0
+        },
+        {
+          "alpha_adv_budget": 0.05,
+          "max_hon_accept": 0.05,
+          "gap": 0.0
+        },
+        {
+          "alpha_adv_budget": 0.1,
+          "max_hon_accept": 0.1,
+          "gap": 0.0
+        },
+        {
+          "alpha_adv_budget": 0.15,
+          "max_hon_accept": 0.15,
+          "gap": 0.0
+        },
+        {
+          "alpha_adv_budget": 0.2,
+          "max_hon_accept": 0.2,
+          "gap": 0.0
+        },
+        {
+          "alpha_adv_budget": 0.25,
+          "max_hon_accept": 0.25,
+          "gap": 0.0
+        },
+        {
+          "alpha_adv_budget": 0.3,
+          "max_hon_accept": 0.3,
+          "gap": 0.0
+        },
+        {
+          "alpha_adv_budget": 0.35,
+          "max_hon_accept": 0.35,
+          "gap": 0.0
+        },
+        {
+          "alpha_adv_budget": 0.4,
+          "max_hon_accept": 0.4,
+          "gap": 0.0
+        },
+        {
+          "alpha_adv_budget": 0.45,
+          "max_hon_accept": 0.45,
+          "gap": 0.0
+        },
+        {
+          "alpha_adv_budget": 0.5,
+          "max_hon_accept": 0.5,
+          "gap": 0.0
+        },
+        {
+          "alpha_adv_budget": 0.55,
+          "max_hon_accept": 0.55,
+          "gap": 0.0
+        },
+        {
+          "alpha_adv_budget": 0.6,
+          "max_hon_accept": 0.6,
+          "gap": 0.0
+        },
+        {
+          "alpha_adv_budget": 0.65,
+          "max_hon_accept": 0.65,
+          "gap": 0.0
+        },
+        {
+          "alpha_adv_budget": 0.7,
+          "max_hon_accept": 0.7,
+          "gap": 0.0
+        },
+        {
+          "alpha_adv_budget": 0.75,
+          "max_hon_accept": 0.75,
+          "gap": 0.0
+        },
+        {
+          "alpha_adv_budget": 0.8,
+          "max_hon_accept": 0.8,
+          "gap": 0.0
+        },
+        {
+          "alpha_adv_budget": 0.85,
+          "max_hon_accept": 0.85,
+          "gap": 0.0
+        },
+        {
+          "alpha_adv_budget": 0.9,
+          "max_hon_accept": 0.9,
+          "gap": 0.0
+        },
+        {
+          "alpha_adv_budget": 0.95,
+          "max_hon_accept": 0.95,
+          "gap": 0.0
+        },
+        {
+          "alpha_adv_budget": 1.0,
+          "max_hon_accept": 1.0,
+          "gap": 0.0
+        }
+      ]
+    },
+    {
+      "tv": 0.05,
+      "p_hon": [
+        0.025,
+        0.5,
+        0.475,
+        0.0
+      ],
+      "p_adv": [
+        0.0,
+        0.475,
+        0.5,
+        0.025
+      ],
+      "s_max_zero_false_accept_hon_rate": 0.025,
+      "max_advantage_gap": 0.05,
+      "theorem5_bound_satisfied": true,
+      "roc_vertices": [
+        {
+          "adv_accept": 0.0,
+          "hon_accept": 0.0,
+          "advantage_gap": 0.0
+        },
+        {
+          "adv_accept": 0.0,
+          "hon_accept": 0.025,
+          "advantage_gap": 0.025
+        },
+        {
+          "adv_accept": 0.475,
+          "hon_accept": 0.525,
+          "advantage_gap": 0.05
+        },
+        {
+          "adv_accept": 0.975,
+          "hon_accept": 1.0,
+          "advantage_gap": 0.025
+        },
+        {
+          "adv_accept": 1.0,
+          "hon_accept": 1.0,
+          "advantage_gap": 0.0
+        }
+      ],
+      "budget_grid": [
+        {
+          "alpha_adv_budget": 0.0,
+          "max_hon_accept": 0.025,
+          "gap": 0.025
+        },
+        {
+          "alpha_adv_budget": 0.05,
+          "max_hon_accept": 0.07763158,
+          "gap": 0.02763158
+        },
+        {
+          "alpha_adv_budget": 0.1,
+          "max_hon_accept": 0.13026316,
+          "gap": 0.03026316
+        },
+        {
+          "alpha_adv_budget": 0.15,
+          "max_hon_accept": 0.18289474,
+          "gap": 0.03289474
+        },
+        {
+          "alpha_adv_budget": 0.2,
+          "max_hon_accept": 0.23552632,
+          "gap": 0.03552632
+        },
+        {
+          "alpha_adv_budget": 0.25,
+          "max_hon_accept": 0.28815789,
+          "gap": 0.03815789
+        },
+        {
+          "alpha_adv_budget": 0.3,
+          "max_hon_accept": 0.34078947,
+          "gap": 0.04078947
+        },
+        {
+          "alpha_adv_budget": 0.35,
+          "max_hon_accept": 0.39342105,
+          "gap": 0.04342105
+        },
+        {
+          "alpha_adv_budget": 0.4,
+          "max_hon_accept": 0.44605263,
+          "gap": 0.04605263
+        },
+        {
+          "alpha_adv_budget": 0.45,
+          "max_hon_accept": 0.49868421,
+          "gap": 0.04868421
+        },
+        {
+          "alpha_adv_budget": 0.5,
+          "max_hon_accept": 0.54875,
+          "gap": 0.04875
+        },
+        {
+          "alpha_adv_budget": 0.55,
+          "max_hon_accept": 0.59625,
+          "gap": 0.04625
+        },
+        {
+          "alpha_adv_budget": 0.6,
+          "max_hon_accept": 0.64375,
+          "gap": 0.04375
+        },
+        {
+          "alpha_adv_budget": 0.65,
+          "max_hon_accept": 0.69125,
+          "gap": 0.04125
+        },
+        {
+          "alpha_adv_budget": 0.7,
+          "max_hon_accept": 0.73875,
+          "gap": 0.03875
+        },
+        {
+          "alpha_adv_budget": 0.75,
+          "max_hon_accept": 0.78625,
+          "gap": 0.03625
+        },
+        {
+          "alpha_adv_budget": 0.8,
+          "max_hon_accept": 0.83375,
+          "gap": 0.03375
+        },
+        {
+          "alpha_adv_budget": 0.85,
+          "max_hon_accept": 0.88125,
+          "gap": 0.03125
+        },
+        {
+          "alpha_adv_budget": 0.9,
+          "max_hon_accept": 0.92875,
+          "gap": 0.02875
+        },
+        {
+          "alpha_adv_budget": 0.95,
+          "max_hon_accept": 0.97625,
+          "gap": 0.02625
+        },
+        {
+          "alpha_adv_budget": 1.0,
+          "max_hon_accept": 1.0,
+          "gap": 0.0
+        }
+      ]
+    },
+    {
+      "tv": 0.1,
+      "p_hon": [
+        0.05,
+        0.5,
+        0.45,
+        0.0
+      ],
+      "p_adv": [
+        0.0,
+        0.45,
+        0.5,
+        0.05
+      ],
+      "s_max_zero_false_accept_hon_rate": 0.05,
+      "max_advantage_gap": 0.1,
+      "theorem5_bound_satisfied": true,
+      "roc_vertices": [
+        {
+          "adv_accept": 0.0,
+          "hon_accept": 0.0,
+          "advantage_gap": 0.0
+        },
+        {
+          "adv_accept": 0.0,
+          "hon_accept": 0.05,
+          "advantage_gap": 0.05
+        },
+        {
+          "adv_accept": 0.45,
+          "hon_accept": 0.55,
+          "advantage_gap": 0.1
+        },
+        {
+          "adv_accept": 0.95,
+          "hon_accept": 1.0,
+          "advantage_gap": 0.05
+        },
+        {
+          "adv_accept": 1.0,
+          "hon_accept": 1.0,
+          "advantage_gap": 0.0
+        }
+      ],
+      "budget_grid": [
+        {
+          "alpha_adv_budget": 0.0,
+          "max_hon_accept": 0.05,
+          "gap": 0.05
+        },
+        {
+          "alpha_adv_budget": 0.05,
+          "max_hon_accept": 0.10555556,
+          "gap": 0.05555556
+        },
+        {
+          "alpha_adv_budget": 0.1,
+          "max_hon_accept": 0.16111111,
+          "gap": 0.06111111
+        },
+        {
+          "alpha_adv_budget": 0.15,
+          "max_hon_accept": 0.21666667,
+          "gap": 0.06666667
+        },
+        {
+          "alpha_adv_budget": 0.2,
+          "max_hon_accept": 0.27222222,
+          "gap": 0.07222222
+        },
+        {
+          "alpha_adv_budget": 0.25,
+          "max_hon_accept": 0.32777778,
+          "gap": 0.07777778
+        },
+        {
+          "alpha_adv_budget": 0.3,
+          "max_hon_accept": 0.38333333,
+          "gap": 0.08333333
+        },
+        {
+          "alpha_adv_budget": 0.35,
+          "max_hon_accept": 0.43888889,
+          "gap": 0.08888889
+        },
+        {
+          "alpha_adv_budget": 0.4,
+          "max_hon_accept": 0.49444444,
+          "gap": 0.09444444
+        },
+        {
+          "alpha_adv_budget": 0.45,
+          "max_hon_accept": 0.55,
+          "gap": 0.1
+        },
+        {
+          "alpha_adv_budget": 0.5,
+          "max_hon_accept": 0.595,
+          "gap": 0.095
+        },
+        {
+          "alpha_adv_budget": 0.55,
+          "max_hon_accept": 0.64,
+          "gap": 0.09
+        },
+        {
+          "alpha_adv_budget": 0.6,
+          "max_hon_accept": 0.685,
+          "gap": 0.085
+        },
+        {
+          "alpha_adv_budget": 0.65,
+          "max_hon_accept": 0.73,
+          "gap": 0.08
+        },
+        {
+          "alpha_adv_budget": 0.7,
+          "max_hon_accept": 0.775,
+          "gap": 0.075
+        },
+        {
+          "alpha_adv_budget": 0.75,
+          "max_hon_accept": 0.82,
+          "gap": 0.07
+        },
+        {
+          "alpha_adv_budget": 0.8,
+          "max_hon_accept": 0.865,
+          "gap": 0.065
+        },
+        {
+          "alpha_adv_budget": 0.85,
+          "max_hon_accept": 0.91,
+          "gap": 0.06
+        },
+        {
+          "alpha_adv_budget": 0.9,
+          "max_hon_accept": 0.955,
+          "gap": 0.055
+        },
+        {
+          "alpha_adv_budget": 0.95,
+          "max_hon_accept": 1.0,
+          "gap": 0.05
+        },
+        {
+          "alpha_adv_budget": 1.0,
+          "max_hon_accept": 1.0,
+          "gap": 0.0
+        }
+      ]
+    },
+    {
+      "tv": 0.15,
+      "p_hon": [
+        0.075,
+        0.5,
+        0.425,
+        0.0
+      ],
+      "p_adv": [
+        0.0,
+        0.425,
+        0.5,
+        0.075
+      ],
+      "s_max_zero_false_accept_hon_rate": 0.075,
+      "max_advantage_gap": 0.15,
+      "theorem5_bound_satisfied": true,
+      "roc_vertices": [
+        {
+          "adv_accept": 0.0,
+          "hon_accept": 0.0,
+          "advantage_gap": 0.0
+        },
+        {
+          "adv_accept": 0.0,
+          "hon_accept": 0.075,
+          "advantage_gap": 0.075
+        },
+        {
+          "adv_accept": 0.425,
+          "hon_accept": 0.575,
+          "advantage_gap": 0.15
+        },
+        {
+          "adv_accept": 0.925,
+          "hon_accept": 1.0,
+          "advantage_gap": 0.075
+        },
+        {
+          "adv_accept": 1.0,
+          "hon_accept": 1.0,
+          "advantage_gap": 0.0
+        }
+      ],
+      "budget_grid": [
+        {
+          "alpha_adv_budget": 0.0,
+          "max_hon_accept": 0.075,
+          "gap": 0.075
+        },
+        {
+          "alpha_adv_budget": 0.05,
+          "max_hon_accept": 0.13382353,
+          "gap": 0.08382353
+        },
+        {
+          "alpha_adv_budget": 0.1,
+          "max_hon_accept": 0.19264706,
+          "gap": 0.09264706
+        },
+        {
+          "alpha_adv_budget": 0.15,
+          "max_hon_accept": 0.25147059,
+          "gap": 0.10147059
+        },
+        {
+          "alpha_adv_budget": 0.2,
+          "max_hon_accept": 0.31029412,
+          "gap": 0.11029412
+        },
+        {
+          "alpha_adv_budget": 0.25,
+          "max_hon_accept": 0.36911765,
+          "gap": 0.11911765
+        },
+        {
+          "alpha_adv_budget": 0.3,
+          "max_hon_accept": 0.42794118,
+          "gap": 0.12794118
+        },
+        {
+          "alpha_adv_budget": 0.35,
+          "max_hon_accept": 0.48676471,
+          "gap": 0.13676471
+        },
+        {
+          "alpha_adv_budget": 0.4,
+          "max_hon_accept": 0.54558824,
+          "gap": 0.14558824
+        },
+        {
+          "alpha_adv_budget": 0.45,
+          "max_hon_accept": 0.59625,
+          "gap": 0.14625
+        },
+        {
+          "alpha_adv_budget": 0.5,
+          "max_hon_accept": 0.63875,
+          "gap": 0.13875
+        },
+        {
+          "alpha_adv_budget": 0.55,
+          "max_hon_accept": 0.68125,
+          "gap": 0.13125
+        },
+        {
+          "alpha_adv_budget": 0.6,
+          "max_hon_accept": 0.72375,
+          "gap": 0.12375
+        },
+        {
+          "alpha_adv_budget": 0.65,
+          "max_hon_accept": 0.76625,
+          "gap": 0.11625
+        },
+        {
+          "alpha_adv_budget": 0.7,
+          "max_hon_accept": 0.80875,
+          "gap": 0.10875
+        },
+        {
+          "alpha_adv_budget": 0.75,
+          "max_hon_accept": 0.85125,
+          "gap": 0.10125
+        },
+        {
+          "alpha_adv_budget": 0.8,
+          "max_hon_accept": 0.89375,
+          "gap": 0.09375
+        },
+        {
+          "alpha_adv_budget": 0.85,
+          "max_hon_accept": 0.93625,
+          "gap": 0.08625
+        },
+        {
+          "alpha_adv_budget": 0.9,
+          "max_hon_accept": 0.97875,
+          "gap": 0.07875
+        },
+        {
+          "alpha_adv_budget": 0.95,
+          "max_hon_accept": 1.0,
+          "gap": 0.05
+        },
+        {
+          "alpha_adv_budget": 1.0,
+          "max_hon_accept": 1.0,
+          "gap": 0.0
+        }
+      ]
+    },
+    {
+      "tv": 0.2,
+      "p_hon": [
+        0.1,
+        0.5,
+        0.4,
+        0.0
+      ],
+      "p_adv": [
+        0.0,
+        0.4,
+        0.5,
+        0.1
+      ],
+      "s_max_zero_false_accept_hon_rate": 0.1,
+      "max_advantage_gap": 0.2,
+      "theorem5_bound_satisfied": true,
+      "roc_vertices": [
+        {
+          "adv_accept": 0.0,
+          "hon_accept": 0.0,
+          "advantage_gap": 0.0
+        },
+        {
+          "adv_accept": 0.0,
+          "hon_accept": 0.1,
+          "advantage_gap": 0.1
+        },
+        {
+          "adv_accept": 0.4,
+          "hon_accept": 0.6,
+          "advantage_gap": 0.2
+        },
+        {
+          "adv_accept": 0.9,
+          "hon_accept": 1.0,
+          "advantage_gap": 0.1
+        },
+        {
+          "adv_accept": 1.0,
+          "hon_accept": 1.0,
+          "advantage_gap": 0.0
+        }
+      ],
+      "budget_grid": [
+        {
+          "alpha_adv_budget": 0.0,
+          "max_hon_accept": 0.1,
+          "gap": 0.1
+        },
+        {
+          "alpha_adv_budget": 0.05,
+          "max_hon_accept": 0.1625,
+          "gap": 0.1125
+        },
+        {
+          "alpha_adv_budget": 0.1,
+          "max_hon_accept": 0.225,
+          "gap": 0.125
+        },
+        {
+          "alpha_adv_budget": 0.15,
+          "max_hon_accept": 0.2875,
+          "gap": 0.1375
+        },
+        {
+          "alpha_adv_budget": 0.2,
+          "max_hon_accept": 0.35,
+          "gap": 0.15
+        },
+        {
+          "alpha_adv_budget": 0.25,
+          "max_hon_accept": 0.4125,
+          "gap": 0.1625
+        },
+        {
+          "alpha_adv_budget": 0.3,
+          "max_hon_accept": 0.475,
+          "gap": 0.175
+        },
+        {
+          "alpha_adv_budget": 0.35,
+          "max_hon_accept": 0.5375,
+          "gap": 0.1875
+        },
+        {
+          "alpha_adv_budget": 0.4,
+          "max_hon_accept": 0.6,
+          "gap": 0.2
+        },
+        {
+          "alpha_adv_budget": 0.45,
+          "max_hon_accept": 0.64,
+          "gap": 0.19
+        },
+        {
+          "alpha_adv_budget": 0.5,
+          "max_hon_accept": 0.68,
+          "gap": 0.18
+        },
+        {
+          "alpha_adv_budget": 0.55,
+          "max_hon_accept": 0.72,
+          "gap": 0.17
+        },
+        {
+          "alpha_adv_budget": 0.6,
+          "max_hon_accept": 0.76,
+          "gap": 0.16
+        },
+        {
+          "alpha_adv_budget": 0.65,
+          "max_hon_accept": 0.8,
+          "gap": 0.15
+        },
+        {
+          "alpha_adv_budget": 0.7,
+          "max_hon_accept": 0.84,
+          "gap": 0.14
+        },
+        {
+          "alpha_adv_budget": 0.75,
+          "max_hon_accept": 0.88,
+          "gap": 0.13
+        },
+        {
+          "alpha_adv_budget": 0.8,
+          "max_hon_accept": 0.92,
+          "gap": 0.12
+        },
+        {
+          "alpha_adv_budget": 0.85,
+          "max_hon_accept": 0.96,
+          "gap": 0.11
+        },
+        {
+          "alpha_adv_budget": 0.9,
+          "max_hon_accept": 1.0,
+          "gap": 0.1
+        },
+        {
+          "alpha_adv_budget": 0.95,
+          "max_hon_accept": 1.0,
+          "gap": 0.05
+        },
+        {
+          "alpha_adv_budget": 1.0,
+          "max_hon_accept": 1.0,
+          "gap": 0.0
+        }
+      ]
+    },
+    {
+      "tv": 0.25,
+      "p_hon": [
+        0.125,
+        0.5,
+        0.375,
+        0.0
+      ],
+      "p_adv": [
+        0.0,
+        0.375,
+        0.5,
+        0.125
+      ],
+      "s_max_zero_false_accept_hon_rate": 0.125,
+      "max_advantage_gap": 0.25,
+      "theorem5_bound_satisfied": true,
+      "roc_vertices": [
+        {
+          "adv_accept": 0.0,
+          "hon_accept": 0.0,
+          "advantage_gap": 0.0
+        },
+        {
+          "adv_accept": 0.0,
+          "hon_accept": 0.125,
+          "advantage_gap": 0.125
+        },
+        {
+          "adv_accept": 0.375,
+          "hon_accept": 0.625,
+          "advantage_gap": 0.25
+        },
+        {
+          "adv_accept": 0.875,
+          "hon_accept": 1.0,
+          "advantage_gap": 0.125
+        },
+        {
+          "adv_accept": 1.0,
+          "hon_accept": 1.0,
+          "advantage_gap": 0.0
+        }
+      ],
+      "budget_grid": [
+        {
+          "alpha_adv_budget": 0.0,
+          "max_hon_accept": 0.125,
+          "gap": 0.125
+        },
+        {
+          "alpha_adv_budget": 0.05,
+          "max_hon_accept": 0.19166667,
+          "gap": 0.14166667
+        },
+        {
+          "alpha_adv_budget": 0.1,
+          "max_hon_accept": 0.25833333,
+          "gap": 0.15833333
+        },
+        {
+          "alpha_adv_budget": 0.15,
+          "max_hon_accept": 0.325,
+          "gap": 0.175
+        },
+        {
+          "alpha_adv_budget": 0.2,
+          "max_hon_accept": 0.39166667,
+          "gap": 0.19166667
+        },
+        {
+          "alpha_adv_budget": 0.25,
+          "max_hon_accept": 0.45833333,
+          "gap": 0.20833333
+        },
+        {
+          "alpha_adv_budget": 0.3,
+          "max_hon_accept": 0.525,
+          "gap": 0.225
+        },
+        {
+          "alpha_adv_budget": 0.35,
+          "max_hon_accept": 0.59166667,
+          "gap": 0.24166667
+        },
+        {
+          "alpha_adv_budget": 0.4,
+          "max_hon_accept": 0.64375,
+          "gap": 0.24375
+        },
+        {
+          "alpha_adv_budget": 0.45,
+          "max_hon_accept": 0.68125,
+          "gap": 0.23125
+        },
+        {
+          "alpha_adv_budget": 0.5,
+          "max_hon_accept": 0.71875,
+          "gap": 0.21875
+        },
+        {
+          "alpha_adv_budget": 0.55,
+          "max_hon_accept": 0.75625,
+          "gap": 0.20625
+        },
+        {
+          "alpha_adv_budget": 0.6,
+          "max_hon_accept": 0.79375,
+          "gap": 0.19375
+        },
+        {
+          "alpha_adv_budget": 0.65,
+          "max_hon_accept": 0.83125,
+          "gap": 0.18125
+        },
+        {
+          "alpha_adv_budget": 0.7,
+          "max_hon_accept": 0.86875,
+          "gap": 0.16875
+        },
+        {
+          "alpha_adv_budget": 0.75,
+          "max_hon_accept": 0.90625,
+          "gap": 0.15625
+        },
+        {
+          "alpha_adv_budget": 0.8,
+          "max_hon_accept": 0.94375,
+          "gap": 0.14375
+        },
+        {
+          "alpha_adv_budget": 0.85,
+          "max_hon_accept": 0.98125,
+          "gap": 0.13125
+        },
+        {
+          "alpha_adv_budget": 0.9,
+          "max_hon_accept": 1.0,
+          "gap": 0.1
+        },
+        {
+          "alpha_adv_budget": 0.95,
+          "max_hon_accept": 1.0,
+          "gap": 0.05
+        },
+        {
+          "alpha_adv_budget": 1.0,
+          "max_hon_accept": 1.0,
+          "gap": 0.0
+        }
+      ]
+    },
+    {
+      "tv": 0.3,
+      "p_hon": [
+        0.15,
+        0.5,
+        0.35,
+        0.0
+      ],
+      "p_adv": [
+        0.0,
+        0.35,
+        0.5,
+        0.15
+      ],
+      "s_max_zero_false_accept_hon_rate": 0.15,
+      "max_advantage_gap": 0.3,
+      "theorem5_bound_satisfied": true,
+      "roc_vertices": [
+        {
+          "adv_accept": 0.0,
+          "hon_accept": 0.0,
+          "advantage_gap": 0.0
+        },
+        {
+          "adv_accept": 0.0,
+          "hon_accept": 0.15,
+          "advantage_gap": 0.15
+        },
+        {
+          "adv_accept": 0.35,
+          "hon_accept": 0.65,
+          "advantage_gap": 0.3
+        },
+        {
+          "adv_accept": 0.85,
+          "hon_accept": 1.0,
+          "advantage_gap": 0.15
+        },
+        {
+          "adv_accept": 1.0,
+          "hon_accept": 1.0,
+          "advantage_gap": 0.0
+        }
+      ],
+      "budget_grid": [
+        {
+          "alpha_adv_budget": 0.0,
+          "max_hon_accept": 0.15,
+          "gap": 0.15
+        },
+        {
+          "alpha_adv_budget": 0.05,
+          "max_hon_accept": 0.22142857,
+          "gap": 0.17142857
+        },
+        {
+          "alpha_adv_budget": 0.1,
+          "max_hon_accept": 0.29285714,
+          "gap": 0.19285714
+        },
+        {
+          "alpha_adv_budget": 0.15,
+          "max_hon_accept": 0.36428571,
+          "gap": 0.21428571
+        },
+        {
+          "alpha_adv_budget": 0.2,
+          "max_hon_accept": 0.43571429,
+          "gap": 0.23571429
+        },
+        {
+          "alpha_adv_budget": 0.25,
+          "max_hon_accept": 0.50714286,
+          "gap": 0.25714286
+        },
+        {
+          "alpha_adv_budget": 0.3,
+          "max_hon_accept": 0.57857143,
+          "gap": 0.27857143
+        },
+        {
+          "alpha_adv_budget": 0.35,
+          "max_hon_accept": 0.65,
+          "gap": 0.3
+        },
+        {
+          "alpha_adv_budget": 0.4,
+          "max_hon_accept": 0.685,
+          "gap": 0.285
+        },
+        {
+          "alpha_adv_budget": 0.45,
+          "max_hon_accept": 0.72,
+          "gap": 0.27
+        },
+        {
+          "alpha_adv_budget": 0.5,
+          "max_hon_accept": 0.755,
+          "gap": 0.255
+        },
+        {
+          "alpha_adv_budget": 0.55,
+          "max_hon_accept": 0.79,
+          "gap": 0.24
+        },
+        {
+          "alpha_adv_budget": 0.6,
+          "max_hon_accept": 0.825,
+          "gap": 0.225
+        },
+        {
+          "alpha_adv_budget": 0.65,
+          "max_hon_accept": 0.86,
+          "gap": 0.21
+        },
+        {
+          "alpha_adv_budget": 0.7,
+          "max_hon_accept": 0.895,
+          "gap": 0.195
+        },
+        {
+          "alpha_adv_budget": 0.75,
+          "max_hon_accept": 0.93,
+          "gap": 0.18
+        },
+        {
+          "alpha_adv_budget": 0.8,
+          "max_hon_accept": 0.965,
+          "gap": 0.165
+        },
+        {
+          "alpha_adv_budget": 0.85,
+          "max_hon_accept": 1.0,
+          "gap": 0.15
+        },
+        {
+          "alpha_adv_budget": 0.9,
+          "max_hon_accept": 1.0,
+          "gap": 0.1
+        },
+        {
+          "alpha_adv_budget": 0.95,
+          "max_hon_accept": 1.0,
+          "gap": 0.05
+        },
+        {
+          "alpha_adv_budget": 1.0,
+          "max_hon_accept": 1.0,
+          "gap": 0.0
+        }
+      ]
+    },
+    {
+      "tv": 0.35,
+      "p_hon": [
+        0.175,
+        0.5,
+        0.325,
+        0.0
+      ],
+      "p_adv": [
+        0.0,
+        0.325,
+        0.5,
+        0.175
+      ],
+      "s_max_zero_false_accept_hon_rate": 0.175,
+      "max_advantage_gap": 0.35,
+      "theorem5_bound_satisfied": true,
+      "roc_vertices": [
+        {
+          "adv_accept": 0.0,
+          "hon_accept": 0.0,
+          "advantage_gap": 0.0
+        },
+        {
+          "adv_accept": 0.0,
+          "hon_accept": 0.175,
+          "advantage_gap": 0.175
+        },
+        {
+          "adv_accept": 0.325,
+          "hon_accept": 0.675,
+          "advantage_gap": 0.35
+        },
+        {
+          "adv_accept": 0.825,
+          "hon_accept": 1.0,
+          "advantage_gap": 0.175
+        },
+        {
+          "adv_accept": 1.0,
+          "hon_accept": 1.0,
+          "advantage_gap": 0.0
+        }
+      ],
+      "budget_grid": [
+        {
+          "alpha_adv_budget": 0.0,
+          "max_hon_accept": 0.175,
+          "gap": 0.175
+        },
+        {
+          "alpha_adv_budget": 0.05,
+          "max_hon_accept": 0.25192308,
+          "gap": 0.20192308
+        },
+        {
+          "alpha_adv_budget": 0.1,
+          "max_hon_accept": 0.32884615,
+          "gap": 0.22884615
+        },
+        {
+          "alpha_adv_budget": 0.15,
+          "max_hon_accept": 0.40576923,
+          "gap": 0.25576923
+        },
+        {
+          "alpha_adv_budget": 0.2,
+          "max_hon_accept": 0.48269231,
+          "gap": 0.28269231
+        },
+        {
+          "alpha_adv_budget": 0.25,
+          "max_hon_accept": 0.55961538,
+          "gap": 0.30961538
+        },
+        {
+          "alpha_adv_budget": 0.3,
+          "max_hon_accept": 0.63653846,
+          "gap": 0.33653846
+        },
+        {
+          "alpha_adv_budget": 0.35,
+          "max_hon_accept": 0.69125,
+          "gap": 0.34125
+        },
+        {
+          "alpha_adv_budget": 0.4,
+          "max_hon_accept": 0.72375,
+          "gap": 0.32375
+        },
+        {
+          "alpha_adv_budget": 0.45,
+          "max_hon_accept": 0.75625,
+          "gap": 0.30625
+        },
+        {
+          "alpha_adv_budget": 0.5,
+          "max_hon_accept": 0.78875,
+          "gap": 0.28875
+        },
+        {
+          "alpha_adv_budget": 0.55,
+          "max_hon_accept": 0.82125,
+          "gap": 0.27125
+        },
+        {
+          "alpha_adv_budget": 0.6,
+          "max_hon_accept": 0.85375,
+          "gap": 0.25375
+        },
+        {
+          "alpha_adv_budget": 0.65,
+          "max_hon_accept": 0.88625,
+          "gap": 0.23625
+        },
+        {
+          "alpha_adv_budget": 0.7,
+          "max_hon_accept": 0.91875,
+          "gap": 0.21875
+        },
+        {
+          "alpha_adv_budget": 0.75,
+          "max_hon_accept": 0.95125,
+          "gap": 0.20125
+        },
+        {
+          "alpha_adv_budget": 0.8,
+          "max_hon_accept": 0.98375,
+          "gap": 0.18375
+        },
+        {
+          "alpha_adv_budget": 0.85,
+          "max_hon_accept": 1.0,
+          "gap": 0.15
+        },
+        {
+          "alpha_adv_budget": 0.9,
+          "max_hon_accept": 1.0,
+          "gap": 0.1
+        },
+        {
+          "alpha_adv_budget": 0.95,
+          "max_hon_accept": 1.0,
+          "gap": 0.05
+        },
+        {
+          "alpha_adv_budget": 1.0,
+          "max_hon_accept": 1.0,
+          "gap": 0.0
+        }
+      ]
+    },
+    {
+      "tv": 0.4,
+      "p_hon": [
+        0.2,
+        0.5,
+        0.3,
+        0.0
+      ],
+      "p_adv": [
+        0.0,
+        0.3,
+        0.5,
+        0.2
+      ],
+      "s_max_zero_false_accept_hon_rate": 0.2,
+      "max_advantage_gap": 0.4,
+      "theorem5_bound_satisfied": true,
+      "roc_vertices": [
+        {
+          "adv_accept": 0.0,
+          "hon_accept": 0.0,
+          "advantage_gap": 0.0
+        },
+        {
+          "adv_accept": 0.0,
+          "hon_accept": 0.2,
+          "advantage_gap": 0.2
+        },
+        {
+          "adv_accept": 0.3,
+          "hon_accept": 0.7,
+          "advantage_gap": 0.4
+        },
+        {
+          "adv_accept": 0.8,
+          "hon_accept": 1.0,
+          "advantage_gap": 0.2
+        },
+        {
+          "adv_accept": 1.0,
+          "hon_accept": 1.0,
+          "advantage_gap": 0.0
+        }
+      ],
+      "budget_grid": [
+        {
+          "alpha_adv_budget": 0.0,
+          "max_hon_accept": 0.2,
+          "gap": 0.2
+        },
+        {
+          "alpha_adv_budget": 0.05,
+          "max_hon_accept": 0.28333333,
+          "gap": 0.23333333
+        },
+        {
+          "alpha_adv_budget": 0.1,
+          "max_hon_accept": 0.36666667,
+          "gap": 0.26666667
+        },
+        {
+          "alpha_adv_budget": 0.15,
+          "max_hon_accept": 0.45,
+          "gap": 0.3
+        },
+        {
+          "alpha_adv_budget": 0.2,
+          "max_hon_accept": 0.53333333,
+          "gap": 0.33333333
+        },
+        {
+          "alpha_adv_budget": 0.25,
+          "max_hon_accept": 0.61666667,
+          "gap": 0.36666667
+        },
+        {
+          "alpha_adv_budget": 0.3,
+          "max_hon_accept": 0.7,
+          "gap": 0.4
+        },
+        {
+          "alpha_adv_budget": 0.35,
+          "max_hon_accept": 0.73,
+          "gap": 0.38
+        },
+        {
+          "alpha_adv_budget": 0.4,
+          "max_hon_accept": 0.76,
+          "gap": 0.36
+        },
+        {
+          "alpha_adv_budget": 0.45,
+          "max_hon_accept": 0.79,
+          "gap": 0.34
+        },
+        {
+          "alpha_adv_budget": 0.5,
+          "max_hon_accept": 0.82,
+          "gap": 0.32
+        },
+        {
+          "alpha_adv_budget": 0.55,
+          "max_hon_accept": 0.85,
+          "gap": 0.3
+        },
+        {
+          "alpha_adv_budget": 0.6,
+          "max_hon_accept": 0.88,
+          "gap": 0.28
+        },
+        {
+          "alpha_adv_budget": 0.65,
+          "max_hon_accept": 0.91,
+          "gap": 0.26
+        },
+        {
+          "alpha_adv_budget": 0.7,
+          "max_hon_accept": 0.94,
+          "gap": 0.24
+        },
+        {
+          "alpha_adv_budget": 0.75,
+          "max_hon_accept": 0.97,
+          "gap": 0.22
+        },
+        {
+          "alpha_adv_budget": 0.8,
+          "max_hon_accept": 1.0,
+          "gap": 0.2
+        },
+        {
+          "alpha_adv_budget": 0.85,
+          "max_hon_accept": 1.0,
+          "gap": 0.15
+        },
+        {
+          "alpha_adv_budget": 0.9,
+          "max_hon_accept": 1.0,
+          "gap": 0.1
+        },
+        {
+          "alpha_adv_budget": 0.95,
+          "max_hon_accept": 1.0,
+          "gap": 0.05
+        },
+        {
+          "alpha_adv_budget": 1.0,
+          "max_hon_accept": 1.0,
+          "gap": 0.0
+        }
+      ]
+    },
+    {
+      "tv": 0.45,
+      "p_hon": [
+        0.225,
+        0.5,
+        0.275,
+        0.0
+      ],
+      "p_adv": [
+        0.0,
+        0.275,
+        0.5,
+        0.225
+      ],
+      "s_max_zero_false_accept_hon_rate": 0.225,
+      "max_advantage_gap": 0.45,
+      "theorem5_bound_satisfied": true,
+      "roc_vertices": [
+        {
+          "adv_accept": 0.0,
+          "hon_accept": 0.0,
+          "advantage_gap": 0.0
+        },
+        {
+          "adv_accept": 0.0,
+          "hon_accept": 0.225,
+          "advantage_gap": 0.225
+        },
+        {
+          "adv_accept": 0.275,
+          "hon_accept": 0.725,
+          "advantage_gap": 0.45
+        },
+        {
+          "adv_accept": 0.775,
+          "hon_accept": 1.0,
+          "advantage_gap": 0.225
+        },
+        {
+          "adv_accept": 1.0,
+          "hon_accept": 1.0,
+          "advantage_gap": 0.0
+        }
+      ],
+      "budget_grid": [
+        {
+          "alpha_adv_budget": 0.0,
+          "max_hon_accept": 0.225,
+          "gap": 0.225
+        },
+        {
+          "alpha_adv_budget": 0.05,
+          "max_hon_accept": 0.31590909,
+          "gap": 0.26590909
+        },
+        {
+          "alpha_adv_budget": 0.1,
+          "max_hon_accept": 0.40681818,
+          "gap": 0.30681818
+        },
+        {
+          "alpha_adv_budget": 0.15,
+          "max_hon_accept": 0.49772727,
+          "gap": 0.34772727
+        },
+        {
+          "alpha_adv_budget": 0.2,
+          "max_hon_accept": 0.58863636,
+          "gap": 0.38863636
+        },
+        {
+          "alpha_adv_budget": 0.25,
+          "max_hon_accept": 0.67954545,
+          "gap": 0.42954545
+        },
+        {
+          "alpha_adv_budget": 0.3,
+          "max_hon_accept": 0.73875,
+          "gap": 0.43875
+        },
+        {
+          "alpha_adv_budget": 0.35,
+          "max_hon_accept": 0.76625,
+          "gap": 0.41625
+        },
+        {
+          "alpha_adv_budget": 0.4,
+          "max_hon_accept": 0.79375,
+          "gap": 0.39375
+        },
+        {
+          "alpha_adv_budget": 0.45,
+          "max_hon_accept": 0.82125,
+          "gap": 0.37125
+        },
+        {
+          "alpha_adv_budget": 0.5,
+          "max_hon_accept": 0.84875,
+          "gap": 0.34875
+        },
+        {
+          "alpha_adv_budget": 0.55,
+          "max_hon_accept": 0.87625,
+          "gap": 0.32625
+        },
+        {
+          "alpha_adv_budget": 0.6,
+          "max_hon_accept": 0.90375,
+          "gap": 0.30375
+        },
+        {
+          "alpha_adv_budget": 0.65,
+          "max_hon_accept": 0.93125,
+          "gap": 0.28125
+        },
+        {
+          "alpha_adv_budget": 0.7,
+          "max_hon_accept": 0.95875,
+          "gap": 0.25875
+        },
+        {
+          "alpha_adv_budget": 0.75,
+          "max_hon_accept": 0.98625,
+          "gap": 0.23625
+        },
+        {
+          "alpha_adv_budget": 0.8,
+          "max_hon_accept": 1.0,
+          "gap": 0.2
+        },
+        {
+          "alpha_adv_budget": 0.85,
+          "max_hon_accept": 1.0,
+          "gap": 0.15
+        },
+        {
+          "alpha_adv_budget": 0.9,
+          "max_hon_accept": 1.0,
+          "gap": 0.1
+        },
+        {
+          "alpha_adv_budget": 0.95,
+          "max_hon_accept": 1.0,
+          "gap": 0.05
+        },
+        {
+          "alpha_adv_budget": 1.0,
+          "max_hon_accept": 1.0,
+          "gap": 0.0
+        }
+      ]
+    },
+    {
+      "tv": 0.5,
+      "p_hon": [
+        0.25,
+        0.5,
+        0.25,
+        0.0
+      ],
+      "p_adv": [
+        0.0,
+        0.25,
+        0.5,
+        0.25
+      ],
+      "s_max_zero_false_accept_hon_rate": 0.25,
+      "max_advantage_gap": 0.5,
+      "theorem5_bound_satisfied": true,
+      "roc_vertices": [
+        {
+          "adv_accept": 0.0,
+          "hon_accept": 0.0,
+          "advantage_gap": 0.0
+        },
+        {
+          "adv_accept": 0.0,
+          "hon_accept": 0.25,
+          "advantage_gap": 0.25
+        },
+        {
+          "adv_accept": 0.25,
+          "hon_accept": 0.75,
+          "advantage_gap": 0.5
+        },
+        {
+          "adv_accept": 0.75,
+          "hon_accept": 1.0,
+          "advantage_gap": 0.25
+        },
+        {
+          "adv_accept": 1.0,
+          "hon_accept": 1.0,
+          "advantage_gap": 0.0
+        }
+      ],
+      "budget_grid": [
+        {
+          "alpha_adv_budget": 0.0,
+          "max_hon_accept": 0.25,
+          "gap": 0.25
+        },
+        {
+          "alpha_adv_budget": 0.05,
+          "max_hon_accept": 0.35,
+          "gap": 0.3
+        },
+        {
+          "alpha_adv_budget": 0.1,
+          "max_hon_accept": 0.45,
+          "gap": 0.35
+        },
+        {
+          "alpha_adv_budget": 0.15,
+          "max_hon_accept": 0.55,
+          "gap": 0.4
+        },
+        {
+          "alpha_adv_budget": 0.2,
+          "max_hon_accept": 0.65,
+          "gap": 0.45
+        },
+        {
+          "alpha_adv_budget": 0.25,
+          "max_hon_accept": 0.75,
+          "gap": 0.5
+        },
+        {
+          "alpha_adv_budget": 0.3,
+          "max_hon_accept": 0.775,
+          "gap": 0.475
+        },
+        {
+          "alpha_adv_budget": 0.35,
+          "max_hon_accept": 0.8,
+          "gap": 0.45
+        },
+        {
+          "alpha_adv_budget": 0.4,
+          "max_hon_accept": 0.825,
+          "gap": 0.425
+        },
+        {
+          "alpha_adv_budget": 0.45,
+          "max_hon_accept": 0.85,
+          "gap": 0.4
+        },
+        {
+          "alpha_adv_budget": 0.5,
+          "max_hon_accept": 0.875,
+          "gap": 0.375
+        },
+        {
+          "alpha_adv_budget": 0.55,
+          "max_hon_accept": 0.9,
+          "gap": 0.35
+        },
+        {
+          "alpha_adv_budget": 0.6,
+          "max_hon_accept": 0.925,
+          "gap": 0.325
+        },
+        {
+          "alpha_adv_budget": 0.65,
+          "max_hon_accept": 0.95,
+          "gap": 0.3
+        },
+        {
+          "alpha_adv_budget": 0.7,
+          "max_hon_accept": 0.975,
+          "gap": 0.275
+        },
+        {
+          "alpha_adv_budget": 0.75,
+          "max_hon_accept": 1.0,
+          "gap": 0.25
+        },
+        {
+          "alpha_adv_budget": 0.8,
+          "max_hon_accept": 1.0,
+          "gap": 0.2
+        },
+        {
+          "alpha_adv_budget": 0.85,
+          "max_hon_accept": 1.0,
+          "gap": 0.15
+        },
+        {
+          "alpha_adv_budget": 0.9,
+          "max_hon_accept": 1.0,
+          "gap": 0.1
+        },
+        {
+          "alpha_adv_budget": 0.95,
+          "max_hon_accept": 1.0,
+          "gap": 0.05
+        },
+        {
+          "alpha_adv_budget": 1.0,
+          "max_hon_accept": 1.0,
+          "gap": 0.0
+        }
+      ]
+    },
+    {
+      "tv": 0.55,
+      "p_hon": [
+        0.275,
+        0.5,
+        0.225,
+        0.0
+      ],
+      "p_adv": [
+        0.0,
+        0.225,
+        0.5,
+        0.275
+      ],
+      "s_max_zero_false_accept_hon_rate": 0.275,
+      "max_advantage_gap": 0.55,
+      "theorem5_bound_satisfied": true,
+      "roc_vertices": [
+        {
+          "adv_accept": 0.0,
+          "hon_accept": 0.0,
+          "advantage_gap": 0.0
+        },
+        {
+          "adv_accept": 0.0,
+          "hon_accept": 0.275,
+          "advantage_gap": 0.275
+        },
+        {
+          "adv_accept": 0.225,
+          "hon_accept": 0.775,
+          "advantage_gap": 0.55
+        },
+        {
+          "adv_accept": 0.725,
+          "hon_accept": 1.0,
+          "advantage_gap": 0.275
+        },
+        {
+          "adv_accept": 1.0,
+          "hon_accept": 1.0,
+          "advantage_gap": 0.0
+        }
+      ],
+      "budget_grid": [
+        {
+          "alpha_adv_budget": 0.0,
+          "max_hon_accept": 0.275,
+          "gap": 0.275
+        },
+        {
+          "alpha_adv_budget": 0.05,
+          "max_hon_accept": 0.38611111,
+          "gap": 0.33611111
+        },
+        {
+          "alpha_adv_budget": 0.1,
+          "max_hon_accept": 0.49722222,
+          "gap": 0.39722222
+        },
+        {
+          "alpha_adv_budget": 0.15,
+          "max_hon_accept": 0.60833333,
+          "gap": 0.45833333
+        },
+        {
+          "alpha_adv_budget": 0.2,
+          "max_hon_accept": 0.71944444,
+          "gap": 0.51944444
+        },
+        {
+          "alpha_adv_budget": 0.25,
+          "max_hon_accept": 0.78625,
+          "gap": 0.53625
+        },
+        {
+          "alpha_adv_budget": 0.3,
+          "max_hon_accept": 0.80875,
+          "gap": 0.50875
+        },
+        {
+          "alpha_adv_budget": 0.35,
+          "max_hon_accept": 0.83125,
+          "gap": 0.48125
+        },
+        {
+          "alpha_adv_budget": 0.4,
+          "max_hon_accept": 0.85375,
+          "gap": 0.45375
+        },
+        {
+          "alpha_adv_budget": 0.45,
+          "max_hon_accept": 0.87625,
+          "gap": 0.42625
+        },
+        {
+          "alpha_adv_budget": 0.5,
+          "max_hon_accept": 0.89875,
+          "gap": 0.39875
+        },
+        {
+          "alpha_adv_budget": 0.55,
+          "max_hon_accept": 0.92125,
+          "gap": 0.37125
+        },
+        {
+          "alpha_adv_budget": 0.6,
+          "max_hon_accept": 0.94375,
+          "gap": 0.34375
+        },
+        {
+          "alpha_adv_budget": 0.65,
+          "max_hon_accept": 0.96625,
+          "gap": 0.31625
+        },
+        {
+          "alpha_adv_budget": 0.7,
+          "max_hon_accept": 0.98875,
+          "gap": 0.28875
+        },
+        {
+          "alpha_adv_budget": 0.75,
+          "max_hon_accept": 1.0,
+          "gap": 0.25
+        },
+        {
+          "alpha_adv_budget": 0.8,
+          "max_hon_accept": 1.0,
+          "gap": 0.2
+        },
+        {
+          "alpha_adv_budget": 0.85,
+          "max_hon_accept": 1.0,
+          "gap": 0.15
+        },
+        {
+          "alpha_adv_budget": 0.9,
+          "max_hon_accept": 1.0,
+          "gap": 0.1
+        },
+        {
+          "alpha_adv_budget": 0.95,
+          "max_hon_accept": 1.0,
+          "gap": 0.05
+        },
+        {
+          "alpha_adv_budget": 1.0,
+          "max_hon_accept": 1.0,
+          "gap": 0.0
+        }
+      ]
+    },
+    {
+      "tv": 0.6,
+      "p_hon": [
+        0.3,
+        0.5,
+        0.2,
+        0.0
+      ],
+      "p_adv": [
+        0.0,
+        0.2,
+        0.5,
+        0.3
+      ],
+      "s_max_zero_false_accept_hon_rate": 0.3,
+      "max_advantage_gap": 0.6,
+      "theorem5_bound_satisfied": true,
+      "roc_vertices": [
+        {
+          "adv_accept": 0.0,
+          "hon_accept": 0.0,
+          "advantage_gap": 0.0
+        },
+        {
+          "adv_accept": 0.0,
+          "hon_accept": 0.3,
+          "advantage_gap": 0.3
+        },
+        {
+          "adv_accept": 0.2,
+          "hon_accept": 0.8,
+          "advantage_gap": 0.6
+        },
+        {
+          "adv_accept": 0.7,
+          "hon_accept": 1.0,
+          "advantage_gap": 0.3
+        },
+        {
+          "adv_accept": 1.0,
+          "hon_accept": 1.0,
+          "advantage_gap": 0.0
+        }
+      ],
+      "budget_grid": [
+        {
+          "alpha_adv_budget": 0.0,
+          "max_hon_accept": 0.3,
+          "gap": 0.3
+        },
+        {
+          "alpha_adv_budget": 0.05,
+          "max_hon_accept": 0.425,
+          "gap": 0.375
+        },
+        {
+          "alpha_adv_budget": 0.1,
+          "max_hon_accept": 0.55,
+          "gap": 0.45
+        },
+        {
+          "alpha_adv_budget": 0.15,
+          "max_hon_accept": 0.675,
+          "gap": 0.525
+        },
+        {
+          "alpha_adv_budget": 0.2,
+          "max_hon_accept": 0.8,
+          "gap": 0.6
+        },
+        {
+          "alpha_adv_budget": 0.25,
+          "max_hon_accept": 0.82,
+          "gap": 0.57
+        },
+        {
+          "alpha_adv_budget": 0.3,
+          "max_hon_accept": 0.84,
+          "gap": 0.54
+        },
+        {
+          "alpha_adv_budget": 0.35,
+          "max_hon_accept": 0.86,
+          "gap": 0.51
+        },
+        {
+          "alpha_adv_budget": 0.4,
+          "max_hon_accept": 0.88,
+          "gap": 0.48
+        },
+        {
+          "alpha_adv_budget": 0.45,
+          "max_hon_accept": 0.9,
+          "gap": 0.45
+        },
+        {
+          "alpha_adv_budget": 0.5,
+          "max_hon_accept": 0.92,
+          "gap": 0.42
+        },
+        {
+          "alpha_adv_budget": 0.55,
+          "max_hon_accept": 0.94,
+          "gap": 0.39
+        },
+        {
+          "alpha_adv_budget": 0.6,
+          "max_hon_accept": 0.96,
+          "gap": 0.36
+        },
+        {
+          "alpha_adv_budget": 0.65,
+          "max_hon_accept": 0.98,
+          "gap": 0.33
+        },
+        {
+          "alpha_adv_budget": 0.7,
+          "max_hon_accept": 1.0,
+          "gap": 0.3
+        },
+        {
+          "alpha_adv_budget": 0.75,
+          "max_hon_accept": 1.0,
+          "gap": 0.25
+        },
+        {
+          "alpha_adv_budget": 0.8,
+          "max_hon_accept": 1.0,
+          "gap": 0.2
+        },
+        {
+          "alpha_adv_budget": 0.85,
+          "max_hon_accept": 1.0,
+          "gap": 0.15
+        },
+        {
+          "alpha_adv_budget": 0.9,
+          "max_hon_accept": 1.0,
+          "gap": 0.1
+        },
+        {
+          "alpha_adv_budget": 0.95,
+          "max_hon_accept": 1.0,
+          "gap": 0.05
+        },
+        {
+          "alpha_adv_budget": 1.0,
+          "max_hon_accept": 1.0,
+          "gap": 0.0
+        }
+      ]
+    },
+    {
+      "tv": 0.65,
+      "p_hon": [
+        0.325,
+        0.5,
+        0.175,
+        0.0
+      ],
+      "p_adv": [
+        0.0,
+        0.175,
+        0.5,
+        0.325
+      ],
+      "s_max_zero_false_accept_hon_rate": 0.325,
+      "max_advantage_gap": 0.65,
+      "theorem5_bound_satisfied": true,
+      "roc_vertices": [
+        {
+          "adv_accept": 0.0,
+          "hon_accept": 0.0,
+          "advantage_gap": 0.0
+        },
+        {
+          "adv_accept": 0.0,
+          "hon_accept": 0.325,
+          "advantage_gap": 0.325
+        },
+        {
+          "adv_accept": 0.175,
+          "hon_accept": 0.825,
+          "advantage_gap": 0.65
+        },
+        {
+          "adv_accept": 0.675,
+          "hon_accept": 1.0,
+          "advantage_gap": 0.325
+        },
+        {
+          "adv_accept": 1.0,
+          "hon_accept": 1.0,
+          "advantage_gap": 0.0
+        }
+      ],
+      "budget_grid": [
+        {
+          "alpha_adv_budget": 0.0,
+          "max_hon_accept": 0.325,
+          "gap": 0.325
+        },
+        {
+          "alpha_adv_budget": 0.05,
+          "max_hon_accept": 0.46785714,
+          "gap": 0.41785714
+        },
+        {
+          "alpha_adv_budget": 0.1,
+          "max_hon_accept": 0.61071429,
+          "gap": 0.51071429
+        },
+        {
+          "alpha_adv_budget": 0.15,
+          "max_hon_accept": 0.75357143,
+          "gap": 0.60357143
+        },
+        {
+          "alpha_adv_budget": 0.2,
+          "max_hon_accept": 0.83375,
+          "gap": 0.63375
+        },
+        {
+          "alpha_adv_budget": 0.25,
+          "max_hon_accept": 0.85125,
+          "gap": 0.60125
+        },
+        {
+          "alpha_adv_budget": 0.3,
+          "max_hon_accept": 0.86875,
+          "gap": 0.56875
+        },
+        {
+          "alpha_adv_budget": 0.35,
+          "max_hon_accept": 0.88625,
+          "gap": 0.53625
+        },
+        {
+          "alpha_adv_budget": 0.4,
+          "max_hon_accept": 0.90375,
+          "gap": 0.50375
+        },
+        {
+          "alpha_adv_budget": 0.45,
+          "max_hon_accept": 0.92125,
+          "gap": 0.47125
+        },
+        {
+          "alpha_adv_budget": 0.5,
+          "max_hon_accept": 0.93875,
+          "gap": 0.43875
+        },
+        {
+          "alpha_adv_budget": 0.55,
+          "max_hon_accept": 0.95625,
+          "gap": 0.40625
+        },
+        {
+          "alpha_adv_budget": 0.6,
+          "max_hon_accept": 0.97375,
+          "gap": 0.37375
+        },
+        {
+          "alpha_adv_budget": 0.65,
+          "max_hon_accept": 0.99125,
+          "gap": 0.34125
+        },
+        {
+          "alpha_adv_budget": 0.7,
+          "max_hon_accept": 1.0,
+          "gap": 0.3
+        },
+        {
+          "alpha_adv_budget": 0.75,
+          "max_hon_accept": 1.0,
+          "gap": 0.25
+        },
+        {
+          "alpha_adv_budget": 0.8,
+          "max_hon_accept": 1.0,
+          "gap": 0.2
+        },
+        {
+          "alpha_adv_budget": 0.85,
+          "max_hon_accept": 1.0,
+          "gap": 0.15
+        },
+        {
+          "alpha_adv_budget": 0.9,
+          "max_hon_accept": 1.0,
+          "gap": 0.1
+        },
+        {
+          "alpha_adv_budget": 0.95,
+          "max_hon_accept": 1.0,
+          "gap": 0.05
+        },
+        {
+          "alpha_adv_budget": 1.0,
+          "max_hon_accept": 1.0,
+          "gap": 0.0
+        }
+      ]
+    },
+    {
+      "tv": 0.7,
+      "p_hon": [
+        0.35,
+        0.5,
+        0.15,
+        0.0
+      ],
+      "p_adv": [
+        0.0,
+        0.15,
+        0.5,
+        0.35
+      ],
+      "s_max_zero_false_accept_hon_rate": 0.35,
+      "max_advantage_gap": 0.7,
+      "theorem5_bound_satisfied": true,
+      "roc_vertices": [
+        {
+          "adv_accept": 0.0,
+          "hon_accept": 0.0,
+          "advantage_gap": 0.0
+        },
+        {
+          "adv_accept": 0.0,
+          "hon_accept": 0.35,
+          "advantage_gap": 0.35
+        },
+        {
+          "adv_accept": 0.15,
+          "hon_accept": 0.85,
+          "advantage_gap": 0.7
+        },
+        {
+          "adv_accept": 0.65,
+          "hon_accept": 1.0,
+          "advantage_gap": 0.35
+        },
+        {
+          "adv_accept": 1.0,
+          "hon_accept": 1.0,
+          "advantage_gap": 0.0
+        }
+      ],
+      "budget_grid": [
+        {
+          "alpha_adv_budget": 0.0,
+          "max_hon_accept": 0.35,
+          "gap": 0.35
+        },
+        {
+          "alpha_adv_budget": 0.05,
+          "max_hon_accept": 0.51666667,
+          "gap": 0.46666667
+        },
+        {
+          "alpha_adv_budget": 0.1,
+          "max_hon_accept": 0.68333333,
+          "gap": 0.58333333
+        },
+        {
+          "alpha_adv_budget": 0.15,
+          "max_hon_accept": 0.85,
+          "gap": 0.7
+        },
+        {
+          "alpha_adv_budget": 0.2,
+          "max_hon_accept": 0.865,
+          "gap": 0.665
+        },
+        {
+          "alpha_adv_budget": 0.25,
+          "max_hon_accept": 0.88,
+          "gap": 0.63
+        },
+        {
+          "alpha_adv_budget": 0.3,
+          "max_hon_accept": 0.895,
+          "gap": 0.595
+        },
+        {
+          "alpha_adv_budget": 0.35,
+          "max_hon_accept": 0.91,
+          "gap": 0.56
+        },
+        {
+          "alpha_adv_budget": 0.4,
+          "max_hon_accept": 0.925,
+          "gap": 0.525
+        },
+        {
+          "alpha_adv_budget": 0.45,
+          "max_hon_accept": 0.94,
+          "gap": 0.49
+        },
+        {
+          "alpha_adv_budget": 0.5,
+          "max_hon_accept": 0.955,
+          "gap": 0.455
+        },
+        {
+          "alpha_adv_budget": 0.55,
+          "max_hon_accept": 0.97,
+          "gap": 0.42
+        },
+        {
+          "alpha_adv_budget": 0.6,
+          "max_hon_accept": 0.985,
+          "gap": 0.385
+        },
+        {
+          "alpha_adv_budget": 0.65,
+          "max_hon_accept": 1.0,
+          "gap": 0.35
+        },
+        {
+          "alpha_adv_budget": 0.7,
+          "max_hon_accept": 1.0,
+          "gap": 0.3
+        },
+        {
+          "alpha_adv_budget": 0.75,
+          "max_hon_accept": 1.0,
+          "gap": 0.25
+        },
+        {
+          "alpha_adv_budget": 0.8,
+          "max_hon_accept": 1.0,
+          "gap": 0.2
+        },
+        {
+          "alpha_adv_budget": 0.85,
+          "max_hon_accept": 1.0,
+          "gap": 0.15
+        },
+        {
+          "alpha_adv_budget": 0.9,
+          "max_hon_accept": 1.0,
+          "gap": 0.1
+        },
+        {
+          "alpha_adv_budget": 0.95,
+          "max_hon_accept": 1.0,
+          "gap": 0.05
+        },
+        {
+          "alpha_adv_budget": 1.0,
+          "max_hon_accept": 1.0,
+          "gap": 0.0
+        }
+      ]
+    },
+    {
+      "tv": 0.75,
+      "p_hon": [
+        0.375,
+        0.5,
+        0.125,
+        0.0
+      ],
+      "p_adv": [
+        0.0,
+        0.125,
+        0.5,
+        0.375
+      ],
+      "s_max_zero_false_accept_hon_rate": 0.375,
+      "max_advantage_gap": 0.75,
+      "theorem5_bound_satisfied": true,
+      "roc_vertices": [
+        {
+          "adv_accept": 0.0,
+          "hon_accept": 0.0,
+          "advantage_gap": 0.0
+        },
+        {
+          "adv_accept": 0.0,
+          "hon_accept": 0.375,
+          "advantage_gap": 0.375
+        },
+        {
+          "adv_accept": 0.125,
+          "hon_accept": 0.875,
+          "advantage_gap": 0.75
+        },
+        {
+          "adv_accept": 0.625,
+          "hon_accept": 1.0,
+          "advantage_gap": 0.375
+        },
+        {
+          "adv_accept": 1.0,
+          "hon_accept": 1.0,
+          "advantage_gap": 0.0
+        }
+      ],
+      "budget_grid": [
+        {
+          "alpha_adv_budget": 0.0,
+          "max_hon_accept": 0.375,
+          "gap": 0.375
+        },
+        {
+          "alpha_adv_budget": 0.05,
+          "max_hon_accept": 0.575,
+          "gap": 0.525
+        },
+        {
+          "alpha_adv_budget": 0.1,
+          "max_hon_accept": 0.775,
+          "gap": 0.675
+        },
+        {
+          "alpha_adv_budget": 0.15,
+          "max_hon_accept": 0.88125,
+          "gap": 0.73125
+        },
+        {
+          "alpha_adv_budget": 0.2,
+          "max_hon_accept": 0.89375,
+          "gap": 0.69375
+        },
+        {
+          "alpha_adv_budget": 0.25,
+          "max_hon_accept": 0.90625,
+          "gap": 0.65625
+        },
+        {
+          "alpha_adv_budget": 0.3,
+          "max_hon_accept": 0.91875,
+          "gap": 0.61875
+        },
+        {
+          "alpha_adv_budget": 0.35,
+          "max_hon_accept": 0.93125,
+          "gap": 0.58125
+        },
+        {
+          "alpha_adv_budget": 0.4,
+          "max_hon_accept": 0.94375,
+          "gap": 0.54375
+        },
+        {
+          "alpha_adv_budget": 0.45,
+          "max_hon_accept": 0.95625,
+          "gap": 0.50625
+        },
+        {
+          "alpha_adv_budget": 0.5,
+          "max_hon_accept": 0.96875,
+          "gap": 0.46875
+        },
+        {
+          "alpha_adv_budget": 0.55,
+          "max_hon_accept": 0.98125,
+          "gap": 0.43125
+        },
+        {
+          "alpha_adv_budget": 0.6,
+          "max_hon_accept": 0.99375,
+          "gap": 0.39375
+        },
+        {
+          "alpha_adv_budget": 0.65,
+          "max_hon_accept": 1.0,
+          "gap": 0.35
+        },
+        {
+          "alpha_adv_budget": 0.7,
+          "max_hon_accept": 1.0,
+          "gap": 0.3
+        },
+        {
+          "alpha_adv_budget": 0.75,
+          "max_hon_accept": 1.0,
+          "gap": 0.25
+        },
+        {
+          "alpha_adv_budget": 0.8,
+          "max_hon_accept": 1.0,
+          "gap": 0.2
+        },
+        {
+          "alpha_adv_budget": 0.85,
+          "max_hon_accept": 1.0,
+          "gap": 0.15
+        },
+        {
+          "alpha_adv_budget": 0.9,
+          "max_hon_accept": 1.0,
+          "gap": 0.1
+        },
+        {
+          "alpha_adv_budget": 0.95,
+          "max_hon_accept": 1.0,
+          "gap": 0.05
+        },
+        {
+          "alpha_adv_budget": 1.0,
+          "max_hon_accept": 1.0,
+          "gap": 0.0
+        }
+      ]
+    },
+    {
+      "tv": 0.8,
+      "p_hon": [
+        0.4,
+        0.5,
+        0.1,
+        0.0
+      ],
+      "p_adv": [
+        0.0,
+        0.1,
+        0.5,
+        0.4
+      ],
+      "s_max_zero_false_accept_hon_rate": 0.4,
+      "max_advantage_gap": 0.8,
+      "theorem5_bound_satisfied": true,
+      "roc_vertices": [
+        {
+          "adv_accept": 0.0,
+          "hon_accept": 0.0,
+          "advantage_gap": 0.0
+        },
+        {
+          "adv_accept": 0.0,
+          "hon_accept": 0.4,
+          "advantage_gap": 0.4
+        },
+        {
+          "adv_accept": 0.1,
+          "hon_accept": 0.9,
+          "advantage_gap": 0.8
+        },
+        {
+          "adv_accept": 0.6,
+          "hon_accept": 1.0,
+          "advantage_gap": 0.4
+        },
+        {
+          "adv_accept": 1.0,
+          "hon_accept": 1.0,
+          "advantage_gap": 0.0
+        }
+      ],
+      "budget_grid": [
+        {
+          "alpha_adv_budget": 0.0,
+          "max_hon_accept": 0.4,
+          "gap": 0.4
+        },
+        {
+          "alpha_adv_budget": 0.05,
+          "max_hon_accept": 0.65,
+          "gap": 0.6
+        },
+        {
+          "alpha_adv_budget": 0.1,
+          "max_hon_accept": 0.9,
+          "gap": 0.8
+        },
+        {
+          "alpha_adv_budget": 0.15,
+          "max_hon_accept": 0.91,
+          "gap": 0.76
+        },
+        {
+          "alpha_adv_budget": 0.2,
+          "max_hon_accept": 0.92,
+          "gap": 0.72
+        },
+        {
+          "alpha_adv_budget": 0.25,
+          "max_hon_accept": 0.93,
+          "gap": 0.68
+        },
+        {
+          "alpha_adv_budget": 0.3,
+          "max_hon_accept": 0.94,
+          "gap": 0.64
+        },
+        {
+          "alpha_adv_budget": 0.35,
+          "max_hon_accept": 0.95,
+          "gap": 0.6
+        },
+        {
+          "alpha_adv_budget": 0.4,
+          "max_hon_accept": 0.96,
+          "gap": 0.56
+        },
+        {
+          "alpha_adv_budget": 0.45,
+          "max_hon_accept": 0.97,
+          "gap": 0.52
+        },
+        {
+          "alpha_adv_budget": 0.5,
+          "max_hon_accept": 0.98,
+          "gap": 0.48
+        },
+        {
+          "alpha_adv_budget": 0.55,
+          "max_hon_accept": 0.99,
+          "gap": 0.44
+        },
+        {
+          "alpha_adv_budget": 0.6,
+          "max_hon_accept": 1.0,
+          "gap": 0.4
+        },
+        {
+          "alpha_adv_budget": 0.65,
+          "max_hon_accept": 1.0,
+          "gap": 0.35
+        },
+        {
+          "alpha_adv_budget": 0.7,
+          "max_hon_accept": 1.0,
+          "gap": 0.3
+        },
+        {
+          "alpha_adv_budget": 0.75,
+          "max_hon_accept": 1.0,
+          "gap": 0.25
+        },
+        {
+          "alpha_adv_budget": 0.8,
+          "max_hon_accept": 1.0,
+          "gap": 0.2
+        },
+        {
+          "alpha_adv_budget": 0.85,
+          "max_hon_accept": 1.0,
+          "gap": 0.15
+        },
+        {
+          "alpha_adv_budget": 0.9,
+          "max_hon_accept": 1.0,
+          "gap": 0.1
+        },
+        {
+          "alpha_adv_budget": 0.95,
+          "max_hon_accept": 1.0,
+          "gap": 0.05
+        },
+        {
+          "alpha_adv_budget": 1.0,
+          "max_hon_accept": 1.0,
+          "gap": 0.0
+        }
+      ]
+    },
+    {
+      "tv": 0.85,
+      "p_hon": [
+        0.425,
+        0.5,
+        0.075,
+        0.0
+      ],
+      "p_adv": [
+        0.0,
+        0.075,
+        0.5,
+        0.425
+      ],
+      "s_max_zero_false_accept_hon_rate": 0.425,
+      "max_advantage_gap": 0.85,
+      "theorem5_bound_satisfied": true,
+      "roc_vertices": [
+        {
+          "adv_accept": 0.0,
+          "hon_accept": 0.0,
+          "advantage_gap": 0.0
+        },
+        {
+          "adv_accept": 0.0,
+          "hon_accept": 0.425,
+          "advantage_gap": 0.425
+        },
+        {
+          "adv_accept": 0.075,
+          "hon_accept": 0.925,
+          "advantage_gap": 0.85
+        },
+        {
+          "adv_accept": 0.575,
+          "hon_accept": 1.0,
+          "advantage_gap": 0.425
+        },
+        {
+          "adv_accept": 1.0,
+          "hon_accept": 1.0,
+          "advantage_gap": 0.0
+        }
+      ],
+      "budget_grid": [
+        {
+          "alpha_adv_budget": 0.0,
+          "max_hon_accept": 0.425,
+          "gap": 0.425
+        },
+        {
+          "alpha_adv_budget": 0.05,
+          "max_hon_accept": 0.75833333,
+          "gap": 0.70833333
+        },
+        {
+          "alpha_adv_budget": 0.1,
+          "max_hon_accept": 0.92875,
+          "gap": 0.82875
+        },
+        {
+          "alpha_adv_budget": 0.15,
+          "max_hon_accept": 0.93625,
+          "gap": 0.78625
+        },
+        {
+          "alpha_adv_budget": 0.2,
+          "max_hon_accept": 0.94375,
+          "gap": 0.74375
+        },
+        {
+          "alpha_adv_budget": 0.25,
+          "max_hon_accept": 0.95125,
+          "gap": 0.70125
+        },
+        {
+          "alpha_adv_budget": 0.3,
+          "max_hon_accept": 0.95875,
+          "gap": 0.65875
+        },
+        {
+          "alpha_adv_budget": 0.35,
+          "max_hon_accept": 0.96625,
+          "gap": 0.61625
+        },
+        {
+          "alpha_adv_budget": 0.4,
+          "max_hon_accept": 0.97375,
+          "gap": 0.57375
+        },
+        {
+          "alpha_adv_budget": 0.45,
+          "max_hon_accept": 0.98125,
+          "gap": 0.53125
+        },
+        {
+          "alpha_adv_budget": 0.5,
+          "max_hon_accept": 0.98875,
+          "gap": 0.48875
+        },
+        {
+          "alpha_adv_budget": 0.55,
+          "max_hon_accept": 0.99625,
+          "gap": 0.44625
+        },
+        {
+          "alpha_adv_budget": 0.6,
+          "max_hon_accept": 1.0,
+          "gap": 0.4
+        },
+        {
+          "alpha_adv_budget": 0.65,
+          "max_hon_accept": 1.0,
+          "gap": 0.35
+        },
+        {
+          "alpha_adv_budget": 0.7,
+          "max_hon_accept": 1.0,
+          "gap": 0.3
+        },
+        {
+          "alpha_adv_budget": 0.75,
+          "max_hon_accept": 1.0,
+          "gap": 0.25
+        },
+        {
+          "alpha_adv_budget": 0.8,
+          "max_hon_accept": 1.0,
+          "gap": 0.2
+        },
+        {
+          "alpha_adv_budget": 0.85,
+          "max_hon_accept": 1.0,
+          "gap": 0.15
+        },
+        {
+          "alpha_adv_budget": 0.9,
+          "max_hon_accept": 1.0,
+          "gap": 0.1
+        },
+        {
+          "alpha_adv_budget": 0.95,
+          "max_hon_accept": 1.0,
+          "gap": 0.05
+        },
+        {
+          "alpha_adv_budget": 1.0,
+          "max_hon_accept": 1.0,
+          "gap": 0.0
+        }
+      ]
+    },
+    {
+      "tv": 0.9,
+      "p_hon": [
+        0.45,
+        0.5,
+        0.05,
+        0.0
+      ],
+      "p_adv": [
+        0.0,
+        0.05,
+        0.5,
+        0.45
+      ],
+      "s_max_zero_false_accept_hon_rate": 0.45,
+      "max_advantage_gap": 0.9,
+      "theorem5_bound_satisfied": true,
+      "roc_vertices": [
+        {
+          "adv_accept": 0.0,
+          "hon_accept": 0.0,
+          "advantage_gap": 0.0
+        },
+        {
+          "adv_accept": 0.0,
+          "hon_accept": 0.45,
+          "advantage_gap": 0.45
+        },
+        {
+          "adv_accept": 0.05,
+          "hon_accept": 0.95,
+          "advantage_gap": 0.9
+        },
+        {
+          "adv_accept": 0.55,
+          "hon_accept": 1.0,
+          "advantage_gap": 0.45
+        },
+        {
+          "adv_accept": 1.0,
+          "hon_accept": 1.0,
+          "advantage_gap": 0.0
+        }
+      ],
+      "budget_grid": [
+        {
+          "alpha_adv_budget": 0.0,
+          "max_hon_accept": 0.45,
+          "gap": 0.45
+        },
+        {
+          "alpha_adv_budget": 0.05,
+          "max_hon_accept": 0.95,
+          "gap": 0.9
+        },
+        {
+          "alpha_adv_budget": 0.1,
+          "max_hon_accept": 0.955,
+          "gap": 0.855
+        },
+        {
+          "alpha_adv_budget": 0.15,
+          "max_hon_accept": 0.96,
+          "gap": 0.81
+        },
+        {
+          "alpha_adv_budget": 0.2,
+          "max_hon_accept": 0.965,
+          "gap": 0.765
+        },
+        {
+          "alpha_adv_budget": 0.25,
+          "max_hon_accept": 0.97,
+          "gap": 0.72
+        },
+        {
+          "alpha_adv_budget": 0.3,
+          "max_hon_accept": 0.975,
+          "gap": 0.675
+        },
+        {
+          "alpha_adv_budget": 0.35,
+          "max_hon_accept": 0.98,
+          "gap": 0.63
+        },
+        {
+          "alpha_adv_budget": 0.4,
+          "max_hon_accept": 0.985,
+          "gap": 0.585
+        },
+        {
+          "alpha_adv_budget": 0.45,
+          "max_hon_accept": 0.99,
+          "gap": 0.54
+        },
+        {
+          "alpha_adv_budget": 0.5,
+          "max_hon_accept": 0.995,
+          "gap": 0.495
+        },
+        {
+          "alpha_adv_budget": 0.55,
+          "max_hon_accept": 1.0,
+          "gap": 0.45
+        },
+        {
+          "alpha_adv_budget": 0.6,
+          "max_hon_accept": 1.0,
+          "gap": 0.4
+        },
+        {
+          "alpha_adv_budget": 0.65,
+          "max_hon_accept": 1.0,
+          "gap": 0.35
+        },
+        {
+          "alpha_adv_budget": 0.7,
+          "max_hon_accept": 1.0,
+          "gap": 0.3
+        },
+        {
+          "alpha_adv_budget": 0.75,
+          "max_hon_accept": 1.0,
+          "gap": 0.25
+        },
+        {
+          "alpha_adv_budget": 0.8,
+          "max_hon_accept": 1.0,
+          "gap": 0.2
+        },
+        {
+          "alpha_adv_budget": 0.85,
+          "max_hon_accept": 1.0,
+          "gap": 0.15
+        },
+        {
+          "alpha_adv_budget": 0.9,
+          "max_hon_accept": 1.0,
+          "gap": 0.1
+        },
+        {
+          "alpha_adv_budget": 0.95,
+          "max_hon_accept": 1.0,
+          "gap": 0.05
+        },
+        {
+          "alpha_adv_budget": 1.0,
+          "max_hon_accept": 1.0,
+          "gap": 0.0
+        }
+      ]
+    },
+    {
+      "tv": 0.95,
+      "p_hon": [
+        0.475,
+        0.5,
+        0.025,
+        0.0
+      ],
+      "p_adv": [
+        0.0,
+        0.025,
+        0.5,
+        0.475
+      ],
+      "s_max_zero_false_accept_hon_rate": 0.475,
+      "max_advantage_gap": 0.95,
+      "theorem5_bound_satisfied": true,
+      "roc_vertices": [
+        {
+          "adv_accept": 0.0,
+          "hon_accept": 0.0,
+          "advantage_gap": 0.0
+        },
+        {
+          "adv_accept": 0.0,
+          "hon_accept": 0.475,
+          "advantage_gap": 0.475
+        },
+        {
+          "adv_accept": 0.025,
+          "hon_accept": 0.975,
+          "advantage_gap": 0.95
+        },
+        {
+          "adv_accept": 0.525,
+          "hon_accept": 1.0,
+          "advantage_gap": 0.475
+        },
+        {
+          "adv_accept": 1.0,
+          "hon_accept": 1.0,
+          "advantage_gap": 0.0
+        }
+      ],
+      "budget_grid": [
+        {
+          "alpha_adv_budget": 0.0,
+          "max_hon_accept": 0.475,
+          "gap": 0.475
+        },
+        {
+          "alpha_adv_budget": 0.05,
+          "max_hon_accept": 0.97625,
+          "gap": 0.92625
+        },
+        {
+          "alpha_adv_budget": 0.1,
+          "max_hon_accept": 0.97875,
+          "gap": 0.87875
+        },
+        {
+          "alpha_adv_budget": 0.15,
+          "max_hon_accept": 0.98125,
+          "gap": 0.83125
+        },
+        {
+          "alpha_adv_budget": 0.2,
+          "max_hon_accept": 0.98375,
+          "gap": 0.78375
+        },
+        {
+          "alpha_adv_budget": 0.25,
+          "max_hon_accept": 0.98625,
+          "gap": 0.73625
+        },
+        {
+          "alpha_adv_budget": 0.3,
+          "max_hon_accept": 0.98875,
+          "gap": 0.68875
+        },
+        {
+          "alpha_adv_budget": 0.35,
+          "max_hon_accept": 0.99125,
+          "gap": 0.64125
+        },
+        {
+          "alpha_adv_budget": 0.4,
+          "max_hon_accept": 0.99375,
+          "gap": 0.59375
+        },
+        {
+          "alpha_adv_budget": 0.45,
+          "max_hon_accept": 0.99625,
+          "gap": 0.54625
+        },
+        {
+          "alpha_adv_budget": 0.5,
+          "max_hon_accept": 0.99875,
+          "gap": 0.49875
+        },
+        {
+          "alpha_adv_budget": 0.55,
+          "max_hon_accept": 1.0,
+          "gap": 0.45
+        },
+        {
+          "alpha_adv_budget": 0.6,
+          "max_hon_accept": 1.0,
+          "gap": 0.4
+        },
+        {
+          "alpha_adv_budget": 0.65,
+          "max_hon_accept": 1.0,
+          "gap": 0.35
+        },
+        {
+          "alpha_adv_budget": 0.7,
+          "max_hon_accept": 1.0,
+          "gap": 0.3
+        },
+        {
+          "alpha_adv_budget": 0.75,
+          "max_hon_accept": 1.0,
+          "gap": 0.25
+        },
+        {
+          "alpha_adv_budget": 0.8,
+          "max_hon_accept": 1.0,
+          "gap": 0.2
+        },
+        {
+          "alpha_adv_budget": 0.85,
+          "max_hon_accept": 1.0,
+          "gap": 0.15
+        },
+        {
+          "alpha_adv_budget": 0.9,
+          "max_hon_accept": 1.0,
+          "gap": 0.1
+        },
+        {
+          "alpha_adv_budget": 0.95,
+          "max_hon_accept": 1.0,
+          "gap": 0.05
+        },
+        {
+          "alpha_adv_budget": 1.0,
+          "max_hon_accept": 1.0,
+          "gap": 0.0
+        }
+      ]
+    },
+    {
+      "tv": 1.0,
+      "p_hon": [
+        0.5,
+        0.5,
+        0.0,
+        0.0
+      ],
+      "p_adv": [
+        0.0,
+        0.0,
+        0.5,
+        0.5
+      ],
+      "s_max_zero_false_accept_hon_rate": 0.5,
+      "max_advantage_gap": 1.0,
+      "theorem5_bound_satisfied": true,
+      "roc_vertices": [
+        {
+          "adv_accept": 0.0,
+          "hon_accept": 0.0,
+          "advantage_gap": 0.0
+        },
+        {
+          "adv_accept": 0.0,
+          "hon_accept": 0.5,
+          "advantage_gap": 0.5
+        },
+        {
+          "adv_accept": 0.0,
+          "hon_accept": 1.0,
+          "advantage_gap": 1.0
+        },
+        {
+          "adv_accept": 0.5,
+          "hon_accept": 1.0,
+          "advantage_gap": 0.5
+        },
+        {
+          "adv_accept": 1.0,
+          "hon_accept": 1.0,
+          "advantage_gap": 0.0
+        }
+      ],
+      "budget_grid": [
+        {
+          "alpha_adv_budget": 0.0,
+          "max_hon_accept": 0.5,
+          "gap": 0.5
+        },
+        {
+          "alpha_adv_budget": 0.05,
+          "max_hon_accept": 1.0,
+          "gap": 0.95
+        },
+        {
+          "alpha_adv_budget": 0.1,
+          "max_hon_accept": 1.0,
+          "gap": 0.9
+        },
+        {
+          "alpha_adv_budget": 0.15,
+          "max_hon_accept": 1.0,
+          "gap": 0.85
+        },
+        {
+          "alpha_adv_budget": 0.2,
+          "max_hon_accept": 1.0,
+          "gap": 0.8
+        },
+        {
+          "alpha_adv_budget": 0.25,
+          "max_hon_accept": 1.0,
+          "gap": 0.75
+        },
+        {
+          "alpha_adv_budget": 0.3,
+          "max_hon_accept": 1.0,
+          "gap": 0.7
+        },
+        {
+          "alpha_adv_budget": 0.35,
+          "max_hon_accept": 1.0,
+          "gap": 0.65
+        },
+        {
+          "alpha_adv_budget": 0.4,
+          "max_hon_accept": 1.0,
+          "gap": 0.6
+        },
+        {
+          "alpha_adv_budget": 0.45,
+          "max_hon_accept": 1.0,
+          "gap": 0.55
+        },
+        {
+          "alpha_adv_budget": 0.5,
+          "max_hon_accept": 1.0,
+          "gap": 0.5
+        },
+        {
+          "alpha_adv_budget": 0.55,
+          "max_hon_accept": 1.0,
+          "gap": 0.45
+        },
+        {
+          "alpha_adv_budget": 0.6,
+          "max_hon_accept": 1.0,
+          "gap": 0.4
+        },
+        {
+          "alpha_adv_budget": 0.65,
+          "max_hon_accept": 1.0,
+          "gap": 0.35
+        },
+        {
+          "alpha_adv_budget": 0.7,
+          "max_hon_accept": 1.0,
+          "gap": 0.3
+        },
+        {
+          "alpha_adv_budget": 0.75,
+          "max_hon_accept": 1.0,
+          "gap": 0.25
+        },
+        {
+          "alpha_adv_budget": 0.8,
+          "max_hon_accept": 1.0,
+          "gap": 0.2
+        },
+        {
+          "alpha_adv_budget": 0.85,
+          "max_hon_accept": 1.0,
+          "gap": 0.15
+        },
+        {
+          "alpha_adv_budget": 0.9,
+          "max_hon_accept": 1.0,
+          "gap": 0.1
+        },
+        {
+          "alpha_adv_budget": 0.95,
+          "max_hon_accept": 1.0,
+          "gap": 0.05
+        },
+        {
+          "alpha_adv_budget": 1.0,
+          "max_hon_accept": 1.0,
+          "gap": 0.0
+        }
+      ]
+    }
+  ],
+  "threshold_and_anchor_sweep": [
+    {
+      "rate": 0.0,
+      "indep_2of3_compromise": 0.0,
+      "indep_7of9_compromise": 0.0,
+      "global_break_2of3": 0.0,
+      "global_break_7of9": 0.0,
+      "conj_indep_eps_aux_0_1": 0.0,
+      "conj_dep_frechet_upper": 0.0
+    },
+    {
+      "rate": 0.05,
+      "indep_2of3_compromise": 0.00725,
+      "indep_7of9_compromise": 2.57e-08,
+      "global_break_2of3": 0.05,
+      "global_break_7of9": 0.05,
+      "conj_indep_eps_aux_0_1": 0.005,
+      "conj_dep_frechet_upper": 0.05
+    },
+    {
+      "rate": 0.1,
+      "indep_2of3_compromise": 0.028,
+      "indep_7of9_compromise": 2.998e-06,
+      "global_break_2of3": 0.1,
+      "global_break_7of9": 0.1,
+      "conj_indep_eps_aux_0_1": 0.01,
+      "conj_dep_frechet_upper": 0.1
+    },
+    {
+      "rate": 0.15,
+      "indep_2of3_compromise": 0.06075,
+      "indep_7of9_compromise": 4.64396e-05,
+      "global_break_2of3": 0.15,
+      "global_break_7of9": 0.15,
+      "conj_indep_eps_aux_0_1": 0.015,
+      "conj_dep_frechet_upper": 0.1
+    },
+    {
+      "rate": 0.2,
+      "indep_2of3_compromise": 0.104,
+      "indep_7of9_compromise": 0.000313856,
+      "global_break_2of3": 0.2,
+      "global_break_7of9": 0.2,
+      "conj_indep_eps_aux_0_1": 0.02,
+      "conj_dep_frechet_upper": 0.1
+    },
+    {
+      "rate": 0.25,
+      "indep_2of3_compromise": 0.15625,
+      "indep_7of9_compromise": 0.0013427734,
+      "global_break_2of3": 0.25,
+      "global_break_7of9": 0.25,
+      "conj_indep_eps_aux_0_1": 0.025,
+      "conj_dep_frechet_upper": 0.1
+    },
+    {
+      "rate": 0.3,
+      "indep_2of3_compromise": 0.216,
+      "indep_7of9_compromise": 0.004290894,
+      "global_break_2of3": 0.3,
+      "global_break_7of9": 0.3,
+      "conj_indep_eps_aux_0_1": 0.03,
+      "conj_dep_frechet_upper": 0.1
+    },
+    {
+      "rate": 0.35,
+      "indep_2of3_compromise": 0.28175,
+      "indep_7of9_compromise": 0.0111821698,
+      "global_break_2of3": 0.35,
+      "global_break_7of9": 0.35,
+      "conj_indep_eps_aux_0_1": 0.035,
+      "conj_dep_frechet_upper": 0.1
+    },
+    {
+      "rate": 0.4,
+      "indep_2of3_compromise": 0.352,
+      "indep_7of9_compromise": 0.025034752,
+      "global_break_2of3": 0.4,
+      "global_break_7of9": 0.4,
+      "conj_indep_eps_aux_0_1": 0.04,
+      "conj_dep_frechet_upper": 0.1
+    },
+    {
+      "rate": 0.45,
+      "indep_2of3_compromise": 0.42525,
+      "indep_7of9_compromise": 0.0497727712,
+      "global_break_2of3": 0.45,
+      "global_break_7of9": 0.45,
+      "conj_indep_eps_aux_0_1": 0.045,
+      "conj_dep_frechet_upper": 0.1
+    },
+    {
+      "rate": 0.5,
+      "indep_2of3_compromise": 0.5,
+      "indep_7of9_compromise": 0.08984375,
+      "global_break_2of3": 0.5,
+      "global_break_7of9": 0.5,
+      "conj_indep_eps_aux_0_1": 0.05,
+      "conj_dep_frechet_upper": 0.1
+    },
+    {
+      "rate": 0.55,
+      "indep_2of3_compromise": 0.57475,
+      "indep_7of9_compromise": 0.14950314,
+      "global_break_2of3": 0.55,
+      "global_break_7of9": 0.55,
+      "conj_indep_eps_aux_0_1": 0.055,
+      "conj_dep_frechet_upper": 0.1
+    },
+    {
+      "rate": 0.6,
+      "indep_2of3_compromise": 0.648,
+      "indep_7of9_compromise": 0.231787008,
+      "global_break_2of3": 0.6,
+      "global_break_7of9": 0.6,
+      "conj_indep_eps_aux_0_1": 0.06,
+      "conj_dep_frechet_upper": 0.1
+    },
+    {
+      "rate": 0.65,
+      "indep_2of3_compromise": 0.71825,
+      "indep_7of9_compromise": 0.3372732789,
+      "global_break_2of3": 0.65,
+      "global_break_7of9": 0.65,
+      "conj_indep_eps_aux_0_1": 0.065,
+      "conj_dep_frechet_upper": 0.1
+    },
+    {
+      "rate": 0.7,
+      "indep_2of3_compromise": 0.784,
+      "indep_7of9_compromise": 0.462831166,
+      "global_break_2of3": 0.7,
+      "global_break_7of9": 0.7,
+      "conj_indep_eps_aux_0_1": 0.07,
+      "conj_dep_frechet_upper": 0.1
+    },
+    {
+      "rate": 0.75,
+      "indep_2of3_compromise": 0.84375,
+      "indep_7of9_compromise": 0.6006774902,
+      "global_break_2of3": 0.75,
+      "global_break_7of9": 0.75,
+      "conj_indep_eps_aux_0_1": 0.075,
+      "conj_dep_frechet_upper": 0.1
+    },
+    {
+      "rate": 0.8,
+      "indep_2of3_compromise": 0.896,
+      "indep_7of9_compromise": 0.738197504,
+      "global_break_2of3": 0.8,
+      "global_break_7of9": 0.8,
+      "conj_indep_eps_aux_0_1": 0.08,
+      "conj_dep_frechet_upper": 0.1
+    },
+    {
+      "rate": 0.85,
+      "indep_2of3_compromise": 0.93925,
+      "indep_7of9_compromise": 0.8591465966,
+      "global_break_2of3": 0.85,
+      "global_break_7of9": 0.85,
+      "conj_indep_eps_aux_0_1": 0.085,
+      "conj_dep_frechet_upper": 0.1
+    },
+    {
+      "rate": 0.9,
+      "indep_2of3_compromise": 0.972,
+      "indep_7of9_compromise": 0.947027862,
+      "global_break_2of3": 0.9,
+      "global_break_7of9": 0.9,
+      "conj_indep_eps_aux_0_1": 0.09,
+      "conj_dep_frechet_upper": 0.1
+    },
+    {
+      "rate": 0.95,
+      "indep_2of3_compromise": 0.99275,
+      "indep_7of9_compromise": 0.9916389605,
+      "global_break_2of3": 0.95,
+      "global_break_7of9": 0.95,
+      "conj_indep_eps_aux_0_1": 0.095,
+      "conj_dep_frechet_upper": 0.1
+    },
+    {
+      "rate": 1.0,
+      "indep_2of3_compromise": 1.0,
+      "indep_7of9_compromise": 1.0,
+      "global_break_2of3": 1.0,
+      "global_break_7of9": 1.0,
+      "conj_indep_eps_aux_0_1": 0.1,
+      "conj_dep_frechet_upper": 0.1
+    }
+  ]
+}

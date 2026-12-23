@@ -1,0 +1,22 @@
+\subsection{Observation separation}
+Fix a universe $\mathcal{U}$ of admissible decision instances and an observation map $\pi:\mathcal{U}\to\mathcal{O}$ containing every input available to the executor, including the relevant request and context. Let $H,F\subseteq\mathcal{U}$ denote selected classes of instances with and without the required honest quorum, respectively, and put $O_H=\pi(H)$ and $O_F=\pi(F)$. The set-theoretic statements permit arbitrary $H$ and $F$, including overlaps or uncovered instances. If they are the complete with/without classes for a single fixed quorum predicate, they are disjoint and cover $\mathcal U$; their images can still overlap. For a deterministic acceptance set $A\subseteq\mathcal{O}$, universal provenance safety over the specified $F$ is $A\cap O_F=\varnothing$. Thus the honestly served observations obey $A\cap O_H\subseteq O_H\setminus O_F$.
+
+Write $S_{\max}:=O_H\setminus O_F$ for the ideal maximum of honestly served observations, not necessarily the executor's entire accepted set. If $O_H\subseteq O_F$, no honest observation can be served under universal safety in this model. If both $O_H\cap O_F$ and $O_H\setminus O_F$ are nonempty, ideal safe service is possible for some but not all honest observations. Surviving evidence included in the observation map may distinguish previously colliding instances, but continuity over time also requires reachability and operational conditions; these set relations alone neither quantify evidence degradation nor establish such continuity.
+
+\begin{proposition}[Full safe acceptance]
+Fix $\mathcal U$, $\pi$, and $F$, and put $R:=\pi(\mathcal U)$. Among all deterministic observation policies on $\mathcal O$, the safe acceptance sets are exactly $\mathcal P(\mathcal O\setminus O_F)$. The greatest is $A^{\mathrm{safe}}_{\max}:=\mathcal O\setminus O_F$; its reachable part is $R\setminus O_F$. The corresponding greatest safe set of accepted decision instances is
+\[
+B_{\max}:=\{\,u\in\mathcal U:\pi^{-1}(\{\pi(u)\})\cap F=\varnothing\,\}.
+\]
+If $\mathcal U=H\cup F$, then $R\setminus O_F=S_{\max}$; otherwise $S_{\max}$ need not be the full reachable maximum.
+\end{proposition}
+\begin{proof}
+Safety holds exactly when $A\cap O_F=\varnothing$, equivalently $A\subseteq\mathcal O\setminus O_F$. An observation is excluded exactly when its preimage intersects $F$, giving the instance characterization. If $\mathcal U=H\cup F$, then $R=O_H\cup O_F$, yielding the final equality.
+\end{proof}
+\begin{samepage}
+This characterizes the family of safe policies, not a particular executor's actual $A$: the latter requires its decision rule, while evaluating the bound requires a specified $F$ and $\pi$. Behavior on $\mathcal O\setminus R$ has no effect on admissible instances. In a restricted policy class, a smaller greatest safe set, or no greatest element, may exist.
+
+\end{samepage}
+
+Two small examples clarify the hypotheses. Let $\mathcal U=\mathcal O=\{h,f,u\}$, let $\pi$ be the identity, and take $H=\{h\}$ and $F=\{f\}$. Then $R\setminus O_F=\{h,u\}$ but $S_{\max}=O_H\setminus O_F=\{h\}$: the uncovered instance $u$ yields an additional safe reachable observation. Thus the equality can fail without the cover, although the cover is sufficient rather than necessary in every individual model. Also, even when $H\cap F=\varnothing$, a common observation $\pi(h)=\pi(f)$ for $h\in H$ and $f\in F$ is excluded by every safe policy. Disjoint instance classes alone do not imply separable observations.
+
