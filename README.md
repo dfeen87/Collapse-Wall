@@ -5,14 +5,14 @@
 📄 **[Read the Frozen 32-Page Paper (PDF)](The_Collapse_Wall_v3.0.pdf)** · 📋 **[Post-Audit Resolution](POST_AUDIT_RESOLUTION.md)** · 📦 **[Qualification Bundle](collapse-wall-v3-qualification/README.md)**
 
 [![CI](https://github.com/dfeen87/Collapse-Wall/actions/workflows/ci.yml/badge.svg)](https://github.com/dfeen87/Collapse-Wall/actions/workflows/ci.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25547745.svg)](https://doi.org/10.5281/zenodo.25547745)
 ![Lean 4.19.0](https://img.shields.io/badge/Lean_4.19.0-30%2B23_Declarations_%7C_0_sorry-brightgreen)
 ![Z3 5.5.0](https://img.shields.io/badge/Z3_5.5.0-18%2B14_Obligations_%7C_4%2F4_Mutations-blue)
 ![Rust Harness](https://img.shields.io/badge/Rust_Harness-RFC_8032_Ed25519_%2B_NIST_FIPS_204_ML--DSA--65-orange)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0003--1350--4160-A6CE39)](https://orcid.org/0009-0003-1350-4160)
 [![License](https://img.shields.io/badge/License-MIT_%2F_CC_BY_4.0-lightgrey)](LICENSE)
-<!-- Zenodo V3 Concept / Version DOI badge (uncomment once minted):
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
--->
+
+> **Version 3.0 Zenodo DOI:** Version 3.0 of the paper is archived at [https://doi.org/10.5281/zenodo.25547745](https://doi.org/10.5281/zenodo.25547745).
 
 ---
 
@@ -153,6 +153,7 @@ Prior to freezing [`The_Collapse_Wall_v3.0.pdf`](The_Collapse_Wall_v3.0.pdf), th
 
 ## Companion Works & Citation
 
+* **The Collapse Wall (Version 3.0):** Don Michael Feeney, Jr., *The Collapse Wall: Preserving Authority and Provenance Under Cryptographic Failure* (Version 3.0, Dec 22, 2026). DOI: [10.5281/zenodo.25547745](https://doi.org/10.5281/zenodo.25547745)
 * **Authorization Across Epochs:** Don Michael Feeney, Jr., *Authorization across epochs: Preserving authority through renewal and recovery* (Preprint v1, Dec 21, 2026). DOI: [10.5281/zenodo.25505922](https://doi.org/10.5281/zenodo.25505922)
 * **Two-Strand Ledger–Wallet Pairing:** Don Michael Feeney, Jr., *Two-strand ledger–wallet pairing: Contextual post-quantum authorization, governed recovery, and mechanized SMT qualification without Bitcoin consensus changes* (Manuscript V4.2, Dec 16, 2026). DOI: [10.5281/zenodo.25301291](https://doi.org/10.5281/zenodo.25301291)
 
@@ -162,6 +163,7 @@ Prior to freezing [`The_Collapse_Wall_v3.0.pdf`](The_Collapse_Wall_v3.0.pdf), th
   title        = {The Collapse Wall: Preserving Authority and Provenance Under Cryptographic Failure},
   year         = {2026},
   month        = dec,
+  doi          = {10.5281/zenodo.25547745},
   note         = {Version 3.0, December 22, 2026; ORCID: 0009-0003-1350-4160},
   howpublished = {\url{https://github.com/dfeen87/Collapse-Wall}}
 }

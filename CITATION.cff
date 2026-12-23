@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "If you use this manuscript, formal proofs, or qualification artifacts, please cite them as below."
 title: "The Collapse Wall: Preserving Authority and Provenance Under Cryptographic Failure"
 version: "3.0.0"
+doi: "10.5281/zenodo.25547745"
 date-released: "2026-12-22"
 authors:
   - family-names: Feeney
