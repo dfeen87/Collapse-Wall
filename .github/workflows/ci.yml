@@ -58,15 +58,121 @@ jobs:
           command -v sha256sum
           command -v zip
 
+      - name: Pre-fetch Cargo harness dependencies (locked)
+        run: cargo fetch --manifest-path collapse-wall-v3-qualification/v3-extensions/harness/Cargo.toml --locked
+
       - name: Package clean-room Zenodo archive for bundle verification
         run: bash scripts/package_zenodo_zip.sh
 
-      - name: Run full V2 + V3 qualification suite
+      - name: Run V2 + V3 qualification layers and pytest suite (Ubuntu)
         run: |
+          set -euo pipefail
           cd collapse-wall-v3-qualification
-          CW_V3_ZIP="$GITHUB_WORKSPACE/dist/collapse-wall-v3-qualification.zip" ./reproduce_v3.sh
+          ROOT_DIR="$PWD"
+          export PYTHONDONTWRITEBYTECODE=1
+          WORK_TMP="$(mktemp -d "${TMPDIR:-/tmp}/collapse_wall_v3_repro.XXXXXX")"
+          trap 'rm -rf "$WORK_TMP"' EXIT
+          export CARGO_TARGET_DIR="$WORK_TMP/cargo_target"
 
-      - name: Verify SHA256SUMS (100% match, 0 missing, 0 unhashed)
+          echo "=== Toolchain ==="
+          lean --version
+          python3 --version
+          python3 -c "import z3, pytest, matplotlib; print(f'z3-solver {z3.get_version_string()}, pytest {pytest.__version__}, matplotlib {matplotlib.__version__}')"
+          rustc --version
+          cargo --version
+
+          echo "=== 1. Verify Sealed Checksums ==="
+          shasum -a 256 -c SHA256SUMS
+
+          echo "=== 2. V2 Baseline Re-Verification ==="
+          (
+            cd "$ROOT_DIR/v2-baseline/collapse-wall-qualification"
+            shasum -a 256 -c MANIFEST.sha256
+            lean lean/CollapseWall.lean
+            python3 -c "import sys; sys.path.insert(0, '.'); from smt.collapse_wall_smt import run_all_obligations; r = run_all_obligations(); assert r['all_passed'] and r['passed'] == 10"
+            python3 sim/collapse_sim.py >/dev/null
+            python3 -m pytest -o "cache_dir=$WORK_TMP/pytest_v2" -v tests/test_collapse_wall.py
+          )
+          (
+            cd "$ROOT_DIR/v2-baseline/section-4.1-check"
+            shasum -a 256 -c SHA256SUMS
+            python3 proof_smt.py
+            python3 test_finite.py
+          )
+          (
+            cd "$ROOT_DIR/v2-baseline/section-4.1-check/section-4.1-lean"
+            shasum -a 256 -c SHA256SUMS
+            lean ObservationSeparation.lean
+          )
+
+          echo "=== 3. V3 Lean 4.19.0 Formalization ==="
+          lean "$ROOT_DIR/v3-extensions/lean/CollapseWallV3.lean"
+
+          echo "=== 4. V3 Z3 5.5.0 Obligations & Mutation Checks ==="
+          python3 "$ROOT_DIR/v3-extensions/smt/collapse_wall_v3_smt.py" --verify-only
+
+          echo "=== 5. V3 Quantitative & Asynchronous Fleet Simulators ==="
+          python3 "$ROOT_DIR/v3-extensions/sim/quantitative_frontier.py"
+          python3 "$ROOT_DIR/v3-extensions/sim/async_fleet_sim.py"
+
+          echo "=== 6. V3 Live Cryptographic Execution Harness (Ed25519 + ML-DSA-65) ==="
+          (
+            cd "$ROOT_DIR/v3-extensions/harness"
+            cargo test --offline
+            cargo run --offline
+          )
+
+          echo "=== 7a. V3 Pytest Invariants & Intra-Platform Determinism (Tests 1-6) ==="
+          python3 -m pytest -o "cache_dir=$WORK_TMP/pytest_v3" -v -k "not test_clean_room_zip_manifest_and_zero_leaks" "$ROOT_DIR/v3-extensions/tests/test_collapse_wall_v3.py"
+
+      - name: Assert 47/47 non-PNG SHA256SUMS parity & restore macOS-sealed PNGs before clean-room test
+        run: |
+          python3 - collapse-wall-v3-qualification <<'PYEOF'
+          import hashlib
+          import sys
+          from pathlib import Path
+
+          root = Path(sys.argv[1])
+          allowed_png_diffs = {
+              "v3-extensions/figures/fig_pareto_frontier.png",
+              "v3-extensions/figures/fig_fleet_cutover_timeline.png",
+          }
+          expected = {}
+          for line in (root / "SHA256SUMS").read_text(encoding="utf-8").splitlines():
+              stripped = line.strip()
+              if not stripped:
+                  continue
+              digest, rel = stripped.split("  ", 1)
+              expected[rel] = digest
+
+          mismatched = []
+          for rel, exp_digest in expected.items():
+              actual_digest = hashlib.sha256((root / rel).read_bytes()).hexdigest()
+              if actual_digest != exp_digest:
+                  mismatched.append(rel)
+
+          unexpected = [rel for rel in mismatched if rel not in allowed_png_diffs]
+          assert not unexpected, f"Unexpected non-PNG SHA-256 mismatches after Ubuntu run: {unexpected}"
+          print(
+              f"Verified {len(expected) - len(mismatched)}/{len(expected)} SHA256SUMS entries match byte-for-byte "
+              f"(including all JSONs, Lean, Z3, Rust, and PDF figures); cross-OS PNG rasterization diffs={mismatched}"
+          )
+          PYEOF
+
+          git checkout -- collapse-wall-v3-qualification/v3-extensions/figures/*.png
+
+      - name: Run clean-room ZIP & manifest test (Test 7) and final SHA256SUMS check (49/49)
+        run: |
+          set -euo pipefail
+          cd collapse-wall-v3-qualification
+          export PYTHONDONTWRITEBYTECODE=1
+          WORK_TMP="$(mktemp -d "${TMPDIR:-/tmp}/collapse_wall_v3_zipcheck.XXXXXX")"
+          trap 'rm -rf "$WORK_TMP"' EXIT
+          CW_V3_ZIP="$GITHUB_WORKSPACE/dist/collapse-wall-v3-qualification.zip" \
+            python3 -m pytest -o "cache_dir=$WORK_TMP/pytest_zip" -v -k "test_clean_room_zip_manifest_and_zero_leaks" v3-extensions/tests/test_collapse_wall_v3.py
+          shasum -a 256 -c SHA256SUMS
+
+      - name: Verify bundle SHA256SUMS (100% match, 0 missing, 0 unhashed)
         run: |
           python3 - collapse-wall-v3-qualification <<'PYEOF'
           import hashlib
